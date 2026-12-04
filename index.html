@@ -99,8 +99,9 @@
   /* ---------- Papers ---------- */
   .paper {
     display: grid;
-    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
     gap: 56px;
+    align-items: start;
     padding: 40px 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -108,8 +109,8 @@
   .paper figure { margin: 0; }
   .paper figure a { display: block; background: var(--frame); border-radius: 4px; overflow: hidden; }
   .paper figure a + a { margin-top: 12px; }
-  .paper figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-  .paper figure img.cover { object-fit: cover; }
+  .paper figure img { width: 100%; height: auto; }
+  .paper figure img.cover { aspect-ratio: 16 / 10; object-fit: cover; }
   .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
   .paper .body { font-size: 1.02rem; }
   .meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
@@ -152,9 +153,9 @@
   .shot { margin: 0; }
   .shot a { display: block; border-radius: 4px; overflow: hidden; }
   .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .shot a.second { margin-top: 12px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 14px; }
 
-  .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; margin-top: 28px; align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; margin-top: 28px; align-items: start; }
   .split p { margin: 0 0 12px; }
   .split p strong { font-weight: 600; }
 
@@ -361,8 +362,10 @@
           <p><strong>Results.</strong> In 2026 the team received a record 124 applications, 62 of them to Aerodynamics. I selected 12 new members through a written test and interviews, then trained new and existing members in OpenFOAM: workshops open to all departments, followed by work in pairs or one to one.</p>
         </div>
         <figure class="shot">
-          <a href="img/nico-presenting.jpg"><img src="img/nico-presenting.jpg" alt="Niccolò Pattofatto presenting Fly-Mi to students" loading="lazy"></a>
-          <a href="img/outreach-stand.jpg" class="second"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
+          <div class="pair">
+            <a href="img/nico_presenting.JPG"><img src="img/nico_presenting.JPG" alt="Niccolò Pattofatto presenting Fly-Mi to students" loading="lazy" onerror="this.parentNode.remove()"></a>
+            <a href="img/outreach-stand.jpg"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
+          </div>
           <figcaption>Presenting Fly-Mi, October 2026; the team's stand, September 2026.</figcaption>
         </figure>
       </div>
