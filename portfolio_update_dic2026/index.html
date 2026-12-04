@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Niccolò Pattofatto · Computational Aerodynamics</title>
+<meta name="description" content="Niccolò Pattofatto, BSc Aerospace Engineering at Politecnico di Milano. Technical reports and papers on CFD and simulation automation.">
+<meta property="og:title" content="Niccolò Pattofatto · Computational Aerodynamics">
+<meta property="og:description" content="Technical reports and papers on CFD and simulation automation, Fly-Mi EUROAVIA Milano.">
+<meta property="og:image" content="https://npattofatto.github.io/portfolio/img/hemera-cfd-cruise.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #090c12;
+    --ink: #eef1f5;
+    --body: #c7cdd7;
+    --muted: #858e9c;
+    --rule: #1a202b;
+    --frame: #11161e;
+    --line: #3a4352;
+    --accent: #b4ccf2;
+    --display: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --serif: var(--display);
+    --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--body); font: 400 16.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  img { display: block; max-width: 100%; }
+
+  .wrap { max-width: 1560px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 72px); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 72px;
+    align-items: stretch;
+    padding: 72px 0 48px;
+  }
+  .hero h1 {
+    font: 300 clamp(2.8rem, 5.4vw, 4.4rem)/1.0 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .hero .role { font-size: 1.05rem; color: var(--muted); margin: 0 0 26px; }
+  .hero .intro { margin: 0 0 26px; font-size: 1.05rem; }
+  .hero .links { display: flex; gap: 26px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
+  .hero figure { margin: 0; display: flex; flex-direction: column; }
+  /* the photo takes exactly the height of the name, text and links */
+  .hero figure img { flex: 1 1 0; min-height: 0; width: 100%; height: 0; object-fit: cover; object-position: center 40%; border-radius: 2px; }
+  .hero figcaption, .tile figcaption, .shot figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+  /* ---------- Photo band under the hero ---------- */
+  .band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 8px; }
+  .tile { margin: 0; }
+  .tile a { display: block; position: relative; border-radius: 2px; overflow: hidden; }
+  .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(17, 21, 26, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.95);
+  }
+  .play::after {
+    content: ""; position: absolute; left: 20px; top: 15px;
+    border-style: solid; border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .tile a:hover .play { background: var(--accent); }
+  .tile video { display: none; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+  .tile.has-video video { display: block; }
+  .tile.has-video a { display: none; }
+
+  /* ---------- Sections ---------- */
+  section { padding-top: 72px; }
+  section > h2 {
+    font: 300 1.9rem/1.15 var(--display);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .section-note { color: var(--muted); margin: 6px 0 0; }
+
+  /* ---------- Papers ---------- */
+  .paper {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 56px;
+    align-items: start;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .paper:last-child { border-bottom: 0; padding-bottom: 0; }
+  .paper figure { margin: 0; }
+  .paper figure a { display: block; background: var(--frame); border-radius: 2px; overflow: hidden; }
+  .paper figure a + a { margin-top: 12px; }
+  .paper figure img { width: 100%; height: auto; }
+  .paper figure img.cover { aspect-ratio: 16 / 10; object-fit: cover; }
+  .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .paper .body { font-size: 1.02rem; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin: 0 0 6px; }
+  .paper h3 { font: 400 1.5rem/1.22 var(--display); letter-spacing: -0.02em; margin: 0 0 6px; color: var(--ink); }
+  .authors { font-size: 0.9rem; color: var(--muted); margin: 0 0 18px; }
+  .paper p.text { margin: 0 0 12px; }
+  .paper p.text strong { font-weight: 500; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn {
+    display: inline-block; font-size: 0.9rem; font-weight: 500;
+    padding: 8px 18px; border: 1px solid var(--line); border-radius: 2px; color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.quiet { border-color: var(--rule); color: var(--muted); }
+  .btn.quiet:hover { border-color: var(--accent); background: transparent; color: var(--accent); }
+
+  /* ---------- Runner demo ---------- */
+  .term { background: #121212; border: 1px solid #2a2a2a; border-radius: 8px 8px 2px 2px; overflow: hidden; }
+  .term-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 34px; background: #2b2b2b; border-bottom: 1px solid #1d1d1d; }
+  .term-bar span { font: 700 13px "Ubuntu Mono", "DejaVu Sans Mono", monospace; color: #d8d8d8; }
+  .term-win { position: absolute; right: 10px; top: 9px; display: flex; gap: 8px; }
+  .term-win i { width: 16px; height: 16px; border-radius: 50%; background: #3c3c3c; }
+  .term pre { margin: 0; padding: 10px 12px 12px; height: 26em; overflow: hidden; font: 13.5px/1.45 "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", monospace; color: #d3d7cf; white-space: pre-wrap; }
+  .term .g { color: #8ae234; font-weight: 700; } .term .b { color: #729fcf; font-weight: 700; }
+  .term .d { color: #9a9a9a; } .term .w { color: #ffffff; } .term .ok { color: #8ae234; }
+  .replay { display: block; margin: 8px 0 0 auto; font: 500 0.8rem var(--sans); color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+  .replay:hover { color: var(--accent); }
+  .bot { margin-top: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px 12px 12px 2px; background: var(--frame); opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
+  .bot.show { opacity: 1; transform: none; }
+  .bot-name { font-size: 0.82rem; font-weight: 500; color: var(--accent); margin: 0 0 8px; }
+  .bot-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bot-imgs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; background: var(--bg); }
+  .bot-text { font-size: 0.85rem; margin: 8px 0 4px; }
+  .bot table { border-collapse: collapse; font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .bot td { padding: 1px 12px 1px 0; }
+  .bot tr:first-child td { color: var(--muted); }
+  .bot tr:last-child td { font-weight: 500; color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .bot { transition: none; } }
+
+  /* ---------- Building and outreach ---------- */
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .shot { margin: 0; }
+  .shot a { display: block; border-radius: 2px; overflow: hidden; }
+  .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 14px; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; margin-top: 28px; align-items: start; }
+  .split p { margin: 0 0 12px; }
+  .split p strong { font-weight: 500; color: var(--ink); }
+
+  /* ---------- Courses ---------- */
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; }
+  .course { display: flex; flex-direction: column; align-items: flex-start; }
+  .course a.preview { align-self: stretch;
+     display: block; background: var(--frame); border-radius: 2px; overflow: hidden; padding: 14px; }
+  .course img { width: 100%; aspect-ratio: 1.41 / 1; object-fit: contain; }
+  .course h3 { font: 400 1.12rem/1.3 var(--display); letter-spacing: -0.01em; margin: 16px 0 4px; color: var(--ink); }
+  .course .meta { margin-bottom: 10px; }
+  .course p.text { font-size: 0.93rem; margin: 0 0 14px; flex: 1; }
+
+  footer { margin: 88px 0 0; padding: 22px 0 48px; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); }
+
+  /* ---------- Smaller screens ---------- */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+    .hero figure img { flex: none; height: auto; aspect-ratio: 4 / 3; }
+    .band { grid-template-columns: repeat(2, 1fr); }
+    .paper { grid-template-columns: 1fr; gap: 20px; }
+    .paper figure { max-width: 560px; }
+    .split { grid-template-columns: 1fr; gap: 24px; }
+    .courses { grid-template-columns: 1fr; gap: 40px; }
+    .course { max-width: 420px; }
+  }
+  @media (max-width: 520px) {
+    .row3 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div>
+      <h1>Niccolò Pattofatto</h1>
+      <p class="role">BSc Aerospace Engineering, Politecnico di Milano. Head of Aerodynamics, Fly-Mi EUROAVIA Milano.</p>
+      <p class="intro">Third-year Aerospace Engineering student at Politecnico di Milano (29.64/30, Top Freshmen Award), focused on computational aerodynamics and multi-fidelity modeling. I taught myself CFD, brought it into the design loop of Fly-Mi, a 100-member student UAV team, by building an automated pipeline, and took it from my laptop to Italy's national supercomputing center as Principal Investigator. Fly-Mi has been my ground for research, design, teamwork and leadership; I now lead its Aerodynamics Department.</p>
+      <ul class="links">
+        <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
+        <li><a href="#papers">Reports and papers</a></li>
+      </ul>
+    </div>
+    <figure>
+      <img src="img/nico_stand.JPEG" alt="Niccolò Pattofatto at a Fly-Mi stand between the aircraft O.L.I.V.I.A. and Heméra">
+      <figcaption>With O.L.I.V.I.A. (left) and Heméra (right), Fly-Mi's 2025 and 2026 aircraft.</figcaption>
+    </figure>
+  </header>
+
+  <!-- Photo band: Heméra, from the lab to the competition -->
+  <div class="band">
+    <figure class="tile" id="acc-clip">
+      <video muted loop playsinline preload="none" poster="img/acc-hemera-flight.jpg" aria-label="Heméra flying at the Air Cargo Challenge 2026"></video>
+      <a href="https://www.youtube.com/watch?v=9HWKb_E5wDY&amp;t=7221s" target="_blank" rel="noopener" aria-label="Watch Heméra's competition flight on the organisers' YouTube livestream">
+        <img src="img/acc-hemera-flight.jpg" alt="Heméra in flight at the Air Cargo Challenge 2026">
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <figcaption>Heméra's competition flight, Air Cargo Challenge 2026 (organisers' livestream).</figcaption>
+    </figure>
+    <figure class="tile">
+      <a href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Niccolò Pattofatto and two Fly-Mi members working on Heméra in the DAER lab"></a>
+      <figcaption>Working on Heméra in the DAER lab, spring 2026.</figcaption>
+    </figure>
+    <figure class="tile">
+      <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly"></a>
+      <figcaption>Fuselage and wing in assembly.</figcaption>
+    </figure>
+    <figure class="tile">
+      <a href="img/acc-hemera-landing.jpg"><img src="img/acc-hemera-landing.jpg" alt="Heméra landing at the Air Cargo Challenge 2026 in Stuttgart"></a>
+      <figcaption>Landing at the competition in Stuttgart, July 2026.</figcaption>
+    </figure>
+  </div>
+
+  <main>
+
+    <!-- Papers -->
+    <section id="papers">
+      <h2>Reports and papers</h2>
+
+      <article class="paper">
+        <figure>
+          <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
+          <a href="img/hemera-flight.jpg"><img class="cover" src="img/hemera-flight.jpg" alt="Heméra in flight" loading="lazy"></a>
+          <figcaption>Surface pressure on Heméra at the cruise design point; the aircraft in flight.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Technical report, October 2026, 61 pages</p>
+          <h3>Heméra: Aerodynamic Design through CFD</h3>
+          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="text"><strong>My role.</strong> Sole author; work done in my second year of the BSc. I led the campaign, built the meshing and numerical setup and ran the 42 simulations; five polar points computed by other members of the department are credited as such.</p>
+          <p class="text">The CFD campaign that brought aerodynamics into the design decisions of Heméra, Fly-Mi's aircraft for the Air Cargo Challenge 2026. Steady RANS simulations in OpenFOAM, run on a laptop, were used to choose the fuselage, to analyze the wing and high-lift devices, and to study the complete aircraft in cruise, at high incidence and at takeoff.</p>
+          <p class="text"><strong>Results.</strong> The fuselage candidates differed by less than 1% in total drag, two thirds of it friction, so the tail cone was chosen for flow quality, not for a drag figure: it removes a vortex pair from the aft body. Retracting the landing gear cut cruise drag by 13.6%. The report states the resolution of each comparison and its limits: a fully turbulent model where the boundary layer is probably partly laminar, and a two-level mesh study.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2026_Hemera_CFD_report.pdf">Read the report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper">
+        <figure>
+          <div class="term" id="runner-demo" aria-label="Replay of a runner session">
+            <div class="term-bar"><span>user@workstation: ~/OpenFOAM/run</span><div class="term-win" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <pre id="runner-out"></pre>
+          </div>
+          <button type="button" class="replay" id="runner-replay">Replay</button>
+          <div class="bot" id="runner-bot" aria-live="polite">
+            <p class="bot-name">Runner notification</p>
+            <div class="bot-imgs">
+              <img src="img/runner-convergence.jpg" alt="Force and moment coefficients settling on a plateau" loading="lazy">
+              <img src="img/runner-wake.jpg" alt="Total pressure in the symmetry plane showing the wake of Heméra at cruise" loading="lazy">
+            </div>
+            <p class="bot-text">Cruise_a_-1.32 converged. Mean of the last 200 iterations:</p>
+            <table>
+              <tr><td></td><td>CL</td><td>CD</td><td>Cm</td></tr>
+              <tr><td>wing</td><td>0.11065</td><td>0.013382</td><td>−0.05651</td></tr>
+              <tr><td>fuselage</td><td>0.01601</td><td>0.003071</td><td>+0.00317</td></tr>
+              <tr><td>V-tail</td><td>−0.02533</td><td>0.002255</td><td>+0.06194</td></tr>
+              <tr><td>aircraft</td><td>0.10134</td><td>0.018708</td><td>+0.00860</td></tr>
+            </table>
+          </div>
+          <figcaption>Simplified replay of a runner session, ending with the notification it sends. Coefficients, convergence plot and wake image come from runs documented in the Heméra CFD report.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Technical report, November 2026, 25 pages</p>
+          <h3>Runner: an Interactive, Unattended Case Manager for OpenFOAM</h3>
+          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="text"><strong>My role.</strong> Sole author; designed in my second year of the BSc. I designed the runner end to end (architecture, logic, functions, fail-safes and the convergence criterion), directed LLM tools to write the code and validated every version on real cases.</p>
+          <p class="text">A case manager for OpenFOAM that takes a simulation from the CAD parts to averaged coefficients, plots and images without intervention, and stops the solver only when the forces, not just the residuals, have converged. I built it to run cases of 15 to 17 million cells unattended on a laptop, each taking an hour to mesh and six to twelve hours to solve.</p>
+          <p class="text"><strong>Results.</strong> Runs stopped on residuals alone ended with the lift coefficient still varying by 4–9%, too much to compare designs that differ by less than 1%. With my criterion (residuals below a threshold, plus slope and range of the force coefficients over the last 200 iterations), the variation at cruise fell from 3.8% to 0.1% on the same condition, for 7–8 hours per case instead of about 6. The criterion establishes iterative convergence, not accuracy, and the report says so.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2026_Runner_report.pdf">Read the report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper">
+        <figure>
+          <a href="img/flymi-team-2026.jpg"><img class="cover" src="img/flymi-team-2026.jpg" alt="Members of Fly-Mi EUROAVIA Milano in a lecture hall at Politecnico di Milano" loading="lazy"></a>
+          <a href="img/hemera-team-field.jpg"><img class="cover" src="img/hemera-team-field.jpg" alt="The Fly-Mi team on the flying field behind Heméra" loading="lazy"></a>
+          <figcaption>The Fly-Mi team; the team with Heméra on the flying field.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Competition technical report, May 2026, 34 pages</p>
+          <h3>Air Cargo Challenge 2026: Technical Report, Team 12, Heméra</h3>
+          <p class="authors">Fly-Mi EUROAVIA Milano, Politecnico di Milano</p>
+          <p class="text"><strong>My role.</strong> Member of the Aerodynamics Department, in my second year of the BSc. The fuselage CFD and the polar in the aerodynamic design chapter come from the campaign I led, documented in the CFD report above.</p>
+          <p class="text">The design report the team submitted to the Air Cargo Challenge 2026, from project management and conceptual design to flight mechanics, aerodynamics, structures, electronics and propulsion. It is here for context: it shows the aircraft my simulations served.</p>
+          <p class="text"><strong>Results.</strong> Heméra, a twin-motor cargo UAV with a retractable main landing gear and a V-tail: 5.2 kg maximum takeoff mass, 40% payload fraction, sized for a 40 m takeoff and a 35 m/s top speed.</p>
+          <div class="actions">
+            <a class="btn" href="papers/FlyMi_2026_Hemera_ACC_Technical_Report.pdf">Read the report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper">
+        <figure>
+          <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
+          <a href="img/f1-floor-vanes.jpg"><img src="img/f1-floor-vanes.jpg" alt="Detail of the floor vanes modeled in CATIA" loading="lazy"></a>
+          <figcaption>Pressure distribution on the car with the floor vanes; detail of the vanes.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Research paper, independent project, September 2025, 29 pages</p>
+          <h3>Improving the Downforce of a Flat-Floor Formula 1 Car</h3>
+          <p class="authors">N. Pattofatto</p>
+          <p class="text"><strong>My role.</strong> Sole author of an independent study, done in the summer after my first year of the BSc, after a first OpenFOAM course (CFD Direct) and the Formula 1 Aerodynamics Program (Aero CAP, Motorsport Engineer). Invited to present it at the Aero CAP Round Table, an online webinar open to recruiters and students, in October 2025.</p>
+          <p class="text">Floor vanes that use the flow entering under a 2016 flat-floor Formula 1 car: they create low-pressure regions beneath the floor and push the front-wheel wake outboard, keeping its losses away from the diffuser. I developed them in OpenFOAM on the open-source PERRINN car, then modeled the final geometry in 3DEXPERIENCE CATIA and ran it on Bramble CFD.</p>
+          <p class="text"><strong>Results.</strong> Two sets of three vanes raised the downforce coefficient from 2.964 to 3.348, about 13%, for under 2% more drag (1.157 to 1.177). A second vane set, better aligned with the flow, gave no further downforce, and the one run with a curled flap at the floor edge lost downforce. With only three final runs, I could not establish whether a different flap would help.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Read the paper (PDF)</a>
+            <a class="btn quiet" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides (PDF)</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Building Heméra -->
+    <section>
+      <h2>Building Heméra</h2>
+      <p class="section-note">Carbon-fibre parts laminated in a clean room and assembled in the DAER experimental lab at Politecnico di Milano, spring 2026.</p>
+      <div class="row3">
+        <figure class="shot">
+          <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
+          <figcaption>Fuselage lay-up.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
+          <figcaption>Vacuum bagging before the cure.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
+          <figcaption>Wing tip section.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Outreach -->
+    <section>
+      <h2>Outreach and recruitment</h2>
+      <div class="split">
+        <div>
+          <p><strong>My role.</strong> As Head of Aerodynamics, in my third year of the BSc, I present Fly-Mi to other students and run the recruitment of my department: at the team's stands at university fairs, in recruitment talks to classes of more than 100 BSc and MSc students, and to high-school students at the DAER summer school.</p>
+          <p><strong>Results.</strong> In 2026 the team received a record 124 applications, 62 of them to Aerodynamics. I selected 12 new members through a written test and interviews, then trained new and existing members in OpenFOAM: workshops open to all departments, followed by work in pairs or one to one.</p>
+        </div>
+        <figure class="shot">
+          <div class="pair">
+            <a href="img/nico_presenting.JPG"><img src="img/nico_presenting.JPG" alt="Niccolò Pattofatto presenting Fly-Mi to students" loading="lazy" onerror="this.parentNode.remove()"></a>
+            <a href="img/outreach-stand.jpg"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
+          </div>
+          <figcaption>Presenting Fly-Mi, October 2026; the team's stand, September 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section>
+      <h2>Courses and certificates</h2>
+      <div class="courses">
+        <div class="course">
+          <a class="preview" href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf"><img src="img/cert-cfddirect-essential.jpg" alt="Certificate of completion, OpenFOAM: Essential CFD, CFD Direct, 23 to 25 June 2025" loading="lazy"></a>
+          <h3>OpenFOAM: Essential CFD</h3>
+          <p class="meta">CFD Direct, live online, June 2025</p>
+          <p class="text">A three-day course by CFD Direct, the company of OpenFOAM's core developers, on the general operation of OpenFOAM: meshing, case setup, running and post-processing a simulation. I took it before starting the Formula 1 study above.</p>
+          <a class="btn quiet" href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf">Certificate (PDF)</a>
+        </div>
+        <div class="course">
+          <a class="preview" href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf"><img src="img/cert-aerocap.jpg" alt="Certificate of completion, Aerodynamics Career Accelerator Program, Motorsport Engineer, issued 12 September 2025" loading="lazy"></a>
+          <h3>Aerodynamics Career Accelerator Program (Aero CAP)</h3>
+          <p class="meta">Motorsport Engineer, six weeks, summer 2025</p>
+          <p class="text">A Formula 1 aerodynamics course taught by David Felis, former Haas and Williams F1 aerodynamicist: performance metrics, aero maps, underfloor and wheel-wake management, with CATIA 3DEXPERIENCE for design and Bramble CFD for simulation. I used both tools in the Formula 1 study above.</p>
+          <a class="btn quiet" href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf">Certificate (PDF)</a>
+        </div>
+        <div class="course">
+          <a class="preview" href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf"><img src="img/cert-cfddirect-applied.jpg" alt="Certificate of completion, OpenFOAM: Applied CFD, CFD Direct, 24 to 26 September 2025" loading="lazy"></a>
+          <h3>OpenFOAM: Applied CFD</h3>
+          <p class="meta">CFD Direct, live online, September 2025</p>
+          <p class="text">The follow-up course, on applying OpenFOAM to more complex cases: multiphase (VoF), compressible and thermal flows, conjugate heat transfer, dynamic meshes and Lagrangian particles. I took it before the Heméra campaign began in November 2025.</p>
+          <a class="btn quiet" href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf">Certificate (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Last updated December 2026</footer>
+</div>
+
+<script>
+  // Flight tile: if video/acc2026-flight.mp4 is in the repository, it plays muted in a loop;
+  // otherwise the tile links to the organisers' livestream on YouTube.
+  (function () {
+    const tile = document.getElementById("acc-clip");
+    const v = tile.querySelector("video");
+    const src = "video/acc2026-flight.mp4";
+    fetch(src, { method: "HEAD" }).then(r => {
+      if (!r.ok) return;
+      v.src = src; v.preload = "auto"; v.autoplay = true;
+      tile.classList.add("has-video");
+      v.play().catch(() => {});
+    }).catch(() => {});
+  })();
+
+  // Runner demo: plays once when it scrolls into view; Replay restarts it.
+  (function () {
+    const out = document.getElementById("runner-out");
+    const bot = document.getElementById("runner-bot");
+    const box = document.getElementById("runner-demo");
+    if (!out) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const P = '<span class="g">user@workstation</span>:<span class="b">~/OpenFOAM/run</span>$ ';
+    const S = [
+      ["q", P, "./runner.sh"],
+      ["p", 250],
+      ["l", ""],
+      ["l", "=========================================="],
+      ["l", "           OPENFOAM RUNNER v4.5"],
+      ["l", "=========================================="],
+      ["l", "1) Run\n2) Mesh\n3) PostPro (Images / TSV Coefficients)\n4) Resume\n5) Clean processors\n6) CAD Preparation"],
+      ["l", ""],
+      ["q", "Select Mode [1-6] (Default: 1): ", "1"],
+      ["q", "How many simulations? ", "1"],
+      ["q", "Run Name #1 (e.g. Cruise_01): ", "Cruise_a_-1.32"],
+      ["l", ""],
+      ["l", "--- CAD SELECTION ---\n1) Use a pre-assembled CAD (_ready.stl)\n2) Merge parts from zero"],
+      ["q", "Choice: ", "1"],
+      ["l", "  1) Hemera_cruise_ready.stl\n  2) Hemera_takeoff_ready.stl\n  3) Winglet_study_ready.stl"],
+      ["q", "Select CAD: ", "1"],
+      ["q", "Number of Processors: ", "8"],
+      ["l", ""],
+      ["l", "CONFIGURING GROUP #1 ( Cruise_a_-1.32)"],
+      ["q", "Use existing MODEL or CUSTOMIZE? (model/custom) [default: model]: ", "model"],
+      ["l", ""],
+      ["l", "Available Models (Last Used First):\n  1) Hemera_cruise\n  2) Hemera_takeoff_ground\n  3) Phase1_U28\n  4) Winglet_study"],
+      ["q", "Select model: ", "3"],
+      ["l", '<span class="d">Edit parameters (Enter keeps the current value)</span>'],
+      ["q", "Freestream velocity U [m/s] (current: 28.5): ", "34.635"],
+      ["q", "Angle of attack [deg] (current: 0): ", "-1.32"],
+      ["q", "Reference length L_ref [m] (current: 0.25): ", "0.299"],
+      ["l", ""],
+      ["l", "--- POST-PROCESSING ---\n1) Wake\n2) Pressure distribution\n3) Q-criterion"],
+      ["q", "Images: ", "1"],
+      ["l", ""],
+      ["l", "[MESH]   snappyHexMesh on 8 processors..."],
+      ["p", 450],
+      ["l", '[MESH]   checkMesh: <span class="ok">Mesh OK.</span>  16.57 M cells'],
+      ["l", "[SOLVE]  foamRun started, convergence monitor active"],
+      ["it"],
+      ["l", '[CONV]   <span class="ok">plateau reached</span> over the last 200 iterations, solver stopped'],
+      ["l", '[POST]   images and TSV coefficients <span class="ok">done</span>'],
+      ["l", '[NOTIFY] message sent'],
+      ["q", P, ""],
+      ["m"]
+    ];
+    let run = 0;
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    const fmt = (x, n) => (x >= 0 ? "+" : "-") + Math.abs(x).toFixed(n);
+    async function play() {
+      const id = ++run;
+      out.innerHTML = ""; bot.classList.remove("show");
+      for (const s of S) {
+        if (id !== run) return;
+        if (s[0] === "l") { out.innerHTML += s[1] + "\n"; out.scrollTop = out.scrollHeight; await wait(140); }
+        else if (s[0] === "p") { await wait(s[1]); }
+        else if (s[0] === "q") {
+          out.innerHTML += s[1]; out.scrollTop = out.scrollHeight; await wait(260);
+          for (const c of s[2]) { if (id !== run) return; out.innerHTML += '<span class="w">' + c + "</span>"; await wait(45); }
+          if (s[2] !== "") out.innerHTML += "\n"; out.scrollTop = out.scrollHeight; await wait(180);
+        } else if (s[0] === "it") {
+          const base = out.innerHTML, N = 34;
+          for (let k = 0; k <= N; k++) {
+            if (id !== run) return;
+            const f = k / N, e = k === N ? 0 : Math.exp(-5 * f);
+            const cl = 0.10134 + 0.09 * e * Math.cos(9 * f), cd = 0.018708 + 0.012 * e, cm = 0.0086 + 0.03 * e * Math.sin(7 * f);
+            out.innerHTML = base + "         CL = " + cl.toFixed(5) + "   CD = " + cd.toFixed(6) + "   Cm = " + fmt(cm, 5) + "\n"; out.scrollTop = out.scrollHeight;
+            await wait(65);
+          }
+        } else if (s[0] === "m") { bot.classList.add("show"); }
+      }
+    }
+    document.getElementById("runner-replay").addEventListener("click", play);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.4 });
+      io.observe(box);
+    } else { play(); }
+  })();
+</script>
+</body>
+</html>
