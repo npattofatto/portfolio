@@ -127,27 +127,50 @@
   /* ---------- Runner demo ---------- */
   .term { background: #121212; border: 1px solid #2a2a2a; border-radius: 8px 8px 2px 2px; overflow: hidden; }
   .term-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 34px; background: #2b2b2b; border-bottom: 1px solid #1d1d1d; }
-  .term-bar span { font: 700 13px "Ubuntu Mono", "DejaVu Sans Mono", monospace; color: #d8d8d8; }
+  .term-bar span { max-width: calc(100% - 190px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px "Ubuntu Mono", "DejaVu Sans Mono", monospace; color: #d8d8d8; }
   .term-win { position: absolute; right: 10px; top: 9px; display: flex; gap: 8px; }
   .term-win i { width: 16px; height: 16px; border-radius: 50%; background: #3c3c3c; }
-  .term pre { margin: 0; padding: 10px 12px 12px; height: 26em; overflow: hidden; font: 13.5px/1.45 "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", monospace; color: #d3d7cf; white-space: pre-wrap; }
+  .term pre { margin: 0; padding: 10px 12px 12px; overflow: hidden; font: 13.5px/1.45 "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", monospace; color: #d3d7cf; white-space: pre-wrap; }
   .term .g { color: #8ae234; font-weight: 700; } .term .b { color: #729fcf; font-weight: 700; }
   .term .d { color: #9a9a9a; } .term .w { color: #ffffff; } .term .ok { color: #8ae234; }
-  .replay { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; font: 500 0.85rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 7px 14px; cursor: pointer; }
-  .replay svg { width: 14px; height: 14px; }
-  .replay:hover { border-color: var(--accent); color: var(--accent); }
+  .replay { position: absolute; left: 8px; top: 5px; display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--sans); color: #e6e6e6; background: #3a3a3a; border: 1px solid #555; border-radius: 2px; padding: 3px 10px; cursor: pointer; }
+  .demo-note { font-size: 0.8rem; color: var(--muted); line-height: 1.45; margin: 22px 0 0; }
+  .replay svg { width: 13px; height: 13px; }
+  .replay:hover { border-color: var(--accent); color: #fff; }
   .replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .bot { margin-top: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px 12px 12px 2px; background: var(--frame); opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
-  .bot.show { opacity: 1; transform: none; }
-  .bot-name { font-size: 0.82rem; font-weight: 500; color: var(--accent); margin: 0 0 8px; }
-  .bot-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .bot-imgs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; background: var(--bg); }
-  .bot-text { font-size: 0.85rem; margin: 8px 0 4px; }
-  .bot table { border-collapse: collapse; font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  .bot td { padding: 1px 12px 1px 0; }
-  .bot tr:first-child td { color: var(--muted); }
-  .bot tr:last-child td { font-weight: 500; color: var(--ink); }
-  @media (prefers-reduced-motion: reduce) { .bot { transition: none; } }
+  .paper.runner { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) 290px; gap: 44px; }
+  .paper.runner .term pre { font-size: 12px; line-height: 1.38; }
+  .phone { width: 290px; border: 7px solid #262b33; border-radius: 34px; overflow: hidden; background: #0e1621; color: #e9edf1; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ph-status { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px 4px; font-size: 11px; font-weight: 600; background: #17212b; }
+  .ph-ind { display: flex; gap: 3px; align-items: flex-end; }
+  .ph-ind i { width: 3px; background: #e9edf1; border-radius: 1px; }
+  .ph-ind i:nth-child(1) { height: 5px; } .ph-ind i:nth-child(2) { height: 7px; } .ph-ind i:nth-child(3) { height: 9px; }
+  .ph-head { display: flex; align-items: center; gap: 9px; padding: 6px 12px 9px; background: #17212b; border-bottom: 1px solid #0b1118; }
+  .ph-back { color: #6ab3f3; font-size: 20px; line-height: 1; }
+  .ph-av { width: 30px; height: 30px; border-radius: 50%; background: #5288c1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; }
+  .ph-head b { display: block; font-size: 13px; font-weight: 600; }
+  .ph-head small { display: block; font-size: 11px; color: #7f91a4; }
+  .ph-chat { height: 560px; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; overflow: hidden; }
+  .tg-day { align-self: center; font-size: 10.5px; color: #c8d1da; background: rgba(23, 33, 43, .85); padding: 2px 9px; border-radius: 10px; margin: 4px 0; }
+  .tg-msg { position: relative; align-self: flex-start; max-width: 92%; background: #182533; border-radius: 12px 12px 12px 4px; padding: 6px 9px 16px; font-size: 12px; line-height: 1.4; animation: tgIn .35s ease; }
+  .tg-msg.album { padding: 3px 3px 16px; width: 92%; }
+  .tg-album { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 10px; overflow: hidden; }
+  .tg-album img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; }
+  .tg-msg.album .tg-cap { padding: 5px 6px 0; }
+  .tg-mono { display: block; margin-top: 3px; font: 10px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #c9d3dd; white-space: pre; }
+  .tg-time { position: absolute; right: 8px; bottom: 3px; font-size: 10px; color: #6d7f8f; }
+  .ph-input { display: flex; align-items: center; gap: 8px; padding: 8px 10px 14px; background: #17212b; }
+  .ph-input span { flex: 1; font-size: 12px; color: #6d7f8f; background: #0e1621; border-radius: 16px; padding: 7px 12px; }
+  .ph-input i { width: 30px; height: 30px; border-radius: 50%; background: #5288c1; }
+  @keyframes tgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tg-msg { animation: none; } }
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .paper.runner { grid-template-columns: minmax(0, 1fr) 290px; grid-template-areas: "body body" "fig phone"; }
+    .paper.runner > figure { grid-area: fig; }
+    .paper.runner > .body { grid-area: body; }
+    .paper.runner > .phone { grid-area: phone; }
+  }
+  @media (max-width: 900px) { .paper.runner .phone { justify-self: center; } }
 
   /* ---------- Building and outreach ---------- */
   .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
@@ -178,7 +201,7 @@
     .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
     .hero figure img { flex: none; height: auto; aspect-ratio: 4 / 3; }
     .band { grid-template-columns: repeat(2, 1fr); }
-    .paper { grid-template-columns: 1fr; gap: 20px; }
+    .paper, .paper.runner { grid-template-columns: 1fr; gap: 20px; }
     .paper figure { max-width: 560px; }
     .split { grid-template-columns: 1fr; gap: 24px; }
     .courses { grid-template-columns: 1fr; gap: 40px; }
@@ -259,29 +282,12 @@
         </div>
       </article>
 
-      <article class="paper">
+      <article class="paper runner">
         <figure>
           <div class="term" id="runner-demo" aria-label="Replay of a runner session">
-            <div class="term-bar"><span>user@workstation: ~/OpenFOAM/run</span><div class="term-win" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <div class="term-bar"><button type="button" class="replay" id="runner-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button><span>user@workstation: ~/OpenFOAM/run</span><div class="term-win" aria-hidden="true"><i></i><i></i><i></i></div></div>
             <pre id="runner-out"></pre>
           </div>
-          <button type="button" class="replay" id="runner-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
-          <div class="bot" id="runner-bot" aria-live="polite">
-            <p class="bot-name">Runner notification</p>
-            <div class="bot-imgs">
-              <img src="img/runner-convergence.jpg" alt="Force and moment coefficients settling on a plateau" loading="lazy">
-              <img src="img/runner-wake.jpg" alt="Total pressure in the symmetry plane showing the wake of Heméra at cruise" loading="lazy">
-            </div>
-            <p class="bot-text">Cruise_a_-1.32 converged. Mean of the last 200 iterations:</p>
-            <table>
-              <tr><td></td><td>CL</td><td>CD</td><td>Cm</td></tr>
-              <tr><td>wing</td><td>0.11065</td><td>0.013382</td><td>−0.05651</td></tr>
-              <tr><td>fuselage</td><td>0.01601</td><td>0.003071</td><td>+0.00317</td></tr>
-              <tr><td>V-tail</td><td>−0.02533</td><td>0.002255</td><td>+0.06194</td></tr>
-              <tr><td>aircraft</td><td>0.10134</td><td>0.018708</td><td>+0.00860</td></tr>
-            </table>
-          </div>
-          <figcaption>Simplified replay of a runner session, ending with the notification it sends. Coefficients, convergence plot and wake image come from runs documented in the Heméra CFD report.</figcaption>
         </figure>
         <div class="body">
           <p class="meta">Technical report, November 2026, 25 pages</p>
@@ -293,6 +299,19 @@
           <div class="actions">
             <a class="btn" href="papers/Pattofatto_2026_Runner_report.pdf">Read the report (PDF)</a>
           </div>
+          <p class="demo-note">Left: simplified replay of a runner session. Right: the Telegram notifications it sends. Case names, coefficients, convergence plot and wake image come from runs documented in the Heméra CFD report.</p>
+        </div>
+        <div class="phone" aria-label="Telegram chat with the runner bot">
+          <div class="ph-status"><span>12:45</span><span class="ph-ind"><i></i><i></i><i></i></span></div>
+          <div class="ph-head"><span class="ph-back">‹</span><span class="ph-av">R</span><span><b>Runner</b><small>bot</small></span></div>
+          <div class="ph-chat" id="tg-chat">
+            <div class="tg-day">16 March</div>
+            <div class="tg-msg">Cruise_16M_a_-1.32 converged<br><span class="tg-mono">CL 0.10106   CD 0.018768</span><span class="tg-time">18:40</span></div>
+            <div class="tg-day">20 March</div>
+            <div class="tg-msg">Cruise_gear_a_-1.32 converged<br><span class="tg-mono">CL 0.10175   CD 0.021714</span><span class="tg-time">23:12</span></div>
+            <div class="tg-day">2 April</div>
+          </div>
+          <div class="ph-input"><span>Message</span><i></i></div>
         </div>
       </article>
 
@@ -430,7 +449,9 @@
   // Runner demo: plays once when it scrolls into view; Replay restarts it.
   (function () {
     const out = document.getElementById("runner-out");
-    const bot = document.getElementById("runner-bot");
+    const chat = document.getElementById("tg-chat");
+    const chatStart = chat.innerHTML;
+    const tg = html => { const m = document.createElement("div"); m.className = "tg-msg" + (html.indexOf("tg-album") > -1 ? " album" : ""); m.innerHTML = html; chat.appendChild(m); };
     const box = document.getElementById("runner-demo");
     if (!out) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -438,7 +459,6 @@
     const S = [
       ["q", P, "./runner.sh"],
       ["p", 500],
-      ["l", ""],
       ["l", "=========================================="],
       ["l", "           OPENFOAM RUNNER v4.5"],
       ["l", "=========================================="],
@@ -446,7 +466,6 @@
       ["l", ""],
       ["q", "Select Mode [1-6] (Default: 1): ", "1"],
       ["q", "Run Name #1 (e.g. Cruise_01): ", "Cruise_a_-1.32"],
-      ["l", ""],
       ["l", "--- CAD SELECTION ---\n  1) Hemera_cruise_ready.stl\n  2) Hemera_takeoff_ready.stl\n  3) Winglet_study_ready.stl"],
       ["q", "Select CAD: ", "1"],
       ["q", "Number of Processors: ", "8"],
@@ -458,27 +477,43 @@
       ["q", "Freestream velocity U [m/s] (current: 28.5): ", "34.635"],
       ["q", "Angle of attack [deg] (current: 0): ", "-1.32"],
       ["q", "Reference length L_ref [m] (current: 0.25): ", "0.299"],
-      ["l", ""],
       ["l", "--- POST-PROCESSING ---\n1) Wake\n2) Pressure distribution\n3) Q-criterion"],
       ["q", "Images: ", "1"],
       ["l", ""],
       ["l", "[MESH]   snappyHexMesh on 8 processors..."],
       ["p", 1200],
       ["l", '[MESH]   checkMesh: <span class="ok">Mesh OK.</span>  16.57 M cells'],
+      ["tg", 'Cruise_a_-1.32: mesh OK, 16.57 M cells<span class="tg-time">09:58</span>'],
       ["l", "[SOLVE]  foamRun started, convergence monitor active"],
+      ["tg", 'Cruise_a_-1.32: solver started on 8 processors<span class="tg-time">10:00</span>'],
       ["it"],
       ["l", '[CONV]   <span class="ok">plateau reached</span> over the last 200 iterations, solver stopped'],
       ["l", '[POST]   images and TSV coefficients <span class="ok">done</span>'],
       ["l", '[NOTIFY] message sent'],
-      ["q", P, ""],
-      ["m"]
+      ["tg", '<div class="tg-album"><img src="img/runner-convergence.jpg" alt="Force and moment coefficients settling on a plateau"><img src="img/runner-wake.jpg" alt="Total pressure in the symmetry plane showing the wake of Heméra at cruise"></div><div class="tg-cap">Cruise_a_-1.32 converged, mean of the last 200 it.<span class="tg-mono">        CL       CD      Cm\nwing   0.11065 0.01338 -0.0565\nfus.   0.01601 0.00307 +0.0032\ntail  -0.02533 0.00226 +0.0619\ntotal  0.10134 0.01871 +0.0086</span></div><span class="tg-time">12:45</span>'],
+      ["q", P, ""]
     ];
     let run = 0;
     const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
     const fmt = (x, n) => (x >= 0 ? "+" : "-") + Math.abs(x).toFixed(n);
+    // reserve the height of the finished session, so the terminal shows it whole and the page does not jump
+    function reserve() {
+      let full = "";
+      for (const s of S) {
+        if (s[0] === "l") full += s[1] + "\n";
+        else if (s[0] === "q") full += s[1] + s[2] + (s[2] !== "" ? "\n" : "");
+        else if (s[0] === "it") full += "         CL = 0.10134   CD = 0.018708   Cm = +0.00860\n";
+      }
+      const keep = out.innerHTML;
+      out.style.minHeight = "0"; out.innerHTML = full;
+      out.style.minHeight = out.scrollHeight + "px";
+      out.innerHTML = keep;
+    }
+    reserve();
+    window.addEventListener("resize", () => { const keep = out.innerHTML; reserve(); out.innerHTML = keep; });
     async function play() {
       const id = ++run;
-      out.innerHTML = ""; bot.classList.remove("show");
+      out.innerHTML = ""; chat.innerHTML = chatStart;
       for (const s of S) {
         if (id !== run) return;
         if (s[0] === "l") { out.innerHTML += s[1] + "\n"; out.scrollTop = out.scrollHeight; await wait(s[1] === "" ? 200 : 420); }
@@ -496,7 +531,7 @@
             out.innerHTML = base + "         CL = " + cl.toFixed(5) + "   CD = " + cd.toFixed(6) + "   Cm = " + fmt(cm, 5) + "\n"; out.scrollTop = out.scrollHeight;
             await wait(120);
           }
-        } else if (s[0] === "m") { bot.classList.add("show"); }
+        } else if (s[0] === "tg") { tg(s[1]); }
       }
     }
     document.getElementById("runner-replay").addEventListener("click", play);
