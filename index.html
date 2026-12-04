@@ -133,8 +133,10 @@
   .term pre { margin: 0; padding: 10px 12px 12px; height: 26em; overflow: hidden; font: 13.5px/1.45 "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", monospace; color: #d3d7cf; white-space: pre-wrap; }
   .term .g { color: #8ae234; font-weight: 700; } .term .b { color: #729fcf; font-weight: 700; }
   .term .d { color: #9a9a9a; } .term .w { color: #ffffff; } .term .ok { color: #8ae234; }
-  .replay { display: block; margin: 8px 0 0 auto; font: 500 0.8rem var(--sans); color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
-  .replay:hover { color: var(--accent); }
+  .replay { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; font: 500 0.85rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 7px 14px; cursor: pointer; }
+  .replay svg { width: 14px; height: 14px; }
+  .replay:hover { border-color: var(--accent); color: var(--accent); }
+  .replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .bot { margin-top: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px 12px 12px 2px; background: var(--frame); opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
   .bot.show { opacity: 1; transform: none; }
   .bot-name { font-size: 0.82rem; font-weight: 500; color: var(--accent); margin: 0 0 8px; }
@@ -199,7 +201,7 @@
       <ul class="links">
         <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
-        <li><a href="#papers">Reports and papers</a></li>
+        <li><a href="#papers">Technical reports</a></li>
       </ul>
     </div>
     <figure>
@@ -236,7 +238,7 @@
 
     <!-- Papers -->
     <section id="papers">
-      <h2>Reports and papers</h2>
+      <h2>Technical reports</h2>
 
       <article class="paper">
         <figure>
@@ -263,7 +265,7 @@
             <div class="term-bar"><span>user@workstation: ~/OpenFOAM/run</span><div class="term-win" aria-hidden="true"><i></i><i></i><i></i></div></div>
             <pre id="runner-out"></pre>
           </div>
-          <button type="button" class="replay" id="runner-replay">Replay</button>
+          <button type="button" class="replay" id="runner-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
           <div class="bot" id="runner-bot" aria-live="polite">
             <p class="bot-name">Runner notification</p>
             <div class="bot-imgs">
@@ -313,25 +315,6 @@
         </div>
       </article>
 
-      <article class="paper">
-        <figure>
-          <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
-          <a href="img/f1-floor-vanes.jpg"><img src="img/f1-floor-vanes.jpg" alt="Detail of the floor vanes modeled in CATIA" loading="lazy"></a>
-          <figcaption>Pressure distribution on the car with the floor vanes; detail of the vanes.</figcaption>
-        </figure>
-        <div class="body">
-          <p class="meta">Research paper, independent project, September 2025, 29 pages</p>
-          <h3>Improving the Downforce of a Flat-Floor Formula 1 Car</h3>
-          <p class="authors">N. Pattofatto</p>
-          <p class="text"><strong>My role.</strong> Sole author of an independent study, done in the summer after my first year of the BSc, after a first OpenFOAM course (CFD Direct) and the Formula 1 Aerodynamics Program (Aero CAP, Motorsport Engineer). Invited to present it at the Aero CAP Round Table, an online webinar open to recruiters and students, in October 2025.</p>
-          <p class="text">Floor vanes that use the flow entering under a 2016 flat-floor Formula 1 car: they create low-pressure regions beneath the floor and push the front-wheel wake outboard, keeping its losses away from the diffuser. I developed them in OpenFOAM on the open-source PERRINN car, then modeled the final geometry in 3DEXPERIENCE CATIA and ran it on Bramble CFD.</p>
-          <p class="text"><strong>Results.</strong> Two sets of three vanes raised the downforce coefficient from 2.964 to 3.348, about 13%, for under 2% more drag (1.157 to 1.177). A second vane set, better aligned with the flow, gave no further downforce, and the one run with a curled flap at the floor edge lost downforce. With only three final runs, I could not establish whether a different flap would help.</p>
-          <div class="actions">
-            <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Read the paper (PDF)</a>
-            <a class="btn quiet" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides (PDF)</a>
-          </div>
-        </div>
-      </article>
     </section>
 
     <!-- Building Heméra -->
@@ -370,6 +353,30 @@
           <figcaption>Presenting Fly-Mi, October 2026; the team's stand, September 2026.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <!-- Personal project -->
+    <section>
+      <h2>Personal project</h2>
+      <article class="paper">
+        <figure>
+          <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
+          <a href="img/f1-floor-vanes.jpg"><img src="img/f1-floor-vanes.jpg" alt="Detail of the floor vanes modeled in CATIA" loading="lazy"></a>
+          <figcaption>Pressure distribution on the car with the floor vanes; detail of the vanes.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Research paper, independent project, September 2025, 29 pages</p>
+          <h3>Improving the Downforce of a Flat-Floor Formula 1 Car</h3>
+          <p class="authors">N. Pattofatto</p>
+          <p class="text"><strong>My role.</strong> Sole author of an independent study, done in the summer after my first year of the BSc, after a first OpenFOAM course (CFD Direct) and the Formula 1 Aerodynamics Program (Aero CAP, Motorsport Engineer). Invited to present it at the Aero CAP Round Table, an online webinar open to recruiters and students, in October 2025.</p>
+          <p class="text">Floor vanes that use the flow entering under a 2016 flat-floor Formula 1 car: they create low-pressure regions beneath the floor and push the front-wheel wake outboard, keeping its losses away from the diffuser. I developed them in OpenFOAM on the open-source PERRINN car, then modeled the final geometry in 3DEXPERIENCE CATIA and ran it on Bramble CFD.</p>
+          <p class="text"><strong>Results.</strong> Two sets of three vanes raised the downforce coefficient from 2.964 to 3.348, about 13%, for under 2% more drag (1.157 to 1.177). A second vane set, better aligned with the flow, gave no further downforce, and the one run with a curled flap at the floor edge lost downforce. With only three final runs, I could not establish whether a different flap would help.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Read the paper (PDF)</a>
+            <a class="btn quiet" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides (PDF)</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Courses -->
@@ -430,7 +437,7 @@
     const P = '<span class="g">user@workstation</span>:<span class="b">~/OpenFOAM/run</span>$ ';
     const S = [
       ["q", P, "./runner.sh"],
-      ["p", 250],
+      ["p", 500],
       ["l", ""],
       ["l", "=========================================="],
       ["l", "           OPENFOAM RUNNER v4.5"],
@@ -438,21 +445,16 @@
       ["l", "1) Run\n2) Mesh\n3) PostPro (Images / TSV Coefficients)\n4) Resume\n5) Clean processors\n6) CAD Preparation"],
       ["l", ""],
       ["q", "Select Mode [1-6] (Default: 1): ", "1"],
-      ["q", "How many simulations? ", "1"],
       ["q", "Run Name #1 (e.g. Cruise_01): ", "Cruise_a_-1.32"],
       ["l", ""],
-      ["l", "--- CAD SELECTION ---\n1) Use a pre-assembled CAD (_ready.stl)\n2) Merge parts from zero"],
-      ["q", "Choice: ", "1"],
-      ["l", "  1) Hemera_cruise_ready.stl\n  2) Hemera_takeoff_ready.stl\n  3) Winglet_study_ready.stl"],
+      ["l", "--- CAD SELECTION ---\n  1) Hemera_cruise_ready.stl\n  2) Hemera_takeoff_ready.stl\n  3) Winglet_study_ready.stl"],
       ["q", "Select CAD: ", "1"],
       ["q", "Number of Processors: ", "8"],
       ["l", ""],
       ["l", "CONFIGURING GROUP #1 ( Cruise_a_-1.32)"],
       ["q", "Use existing MODEL or CUSTOMIZE? (model/custom) [default: model]: ", "model"],
-      ["l", ""],
       ["l", "Available Models (Last Used First):\n  1) Hemera_cruise\n  2) Hemera_takeoff_ground\n  3) Phase1_U28\n  4) Winglet_study"],
       ["q", "Select model: ", "3"],
-      ["l", '<span class="d">Edit parameters (Enter keeps the current value)</span>'],
       ["q", "Freestream velocity U [m/s] (current: 28.5): ", "34.635"],
       ["q", "Angle of attack [deg] (current: 0): ", "-1.32"],
       ["q", "Reference length L_ref [m] (current: 0.25): ", "0.299"],
@@ -461,7 +463,7 @@
       ["q", "Images: ", "1"],
       ["l", ""],
       ["l", "[MESH]   snappyHexMesh on 8 processors..."],
-      ["p", 450],
+      ["p", 1200],
       ["l", '[MESH]   checkMesh: <span class="ok">Mesh OK.</span>  16.57 M cells'],
       ["l", "[SOLVE]  foamRun started, convergence monitor active"],
       ["it"],
@@ -479,12 +481,12 @@
       out.innerHTML = ""; bot.classList.remove("show");
       for (const s of S) {
         if (id !== run) return;
-        if (s[0] === "l") { out.innerHTML += s[1] + "\n"; out.scrollTop = out.scrollHeight; await wait(140); }
+        if (s[0] === "l") { out.innerHTML += s[1] + "\n"; out.scrollTop = out.scrollHeight; await wait(s[1] === "" ? 200 : 420); }
         else if (s[0] === "p") { await wait(s[1]); }
         else if (s[0] === "q") {
-          out.innerHTML += s[1]; out.scrollTop = out.scrollHeight; await wait(260);
-          for (const c of s[2]) { if (id !== run) return; out.innerHTML += '<span class="w">' + c + "</span>"; await wait(45); }
-          if (s[2] !== "") out.innerHTML += "\n"; out.scrollTop = out.scrollHeight; await wait(180);
+          out.innerHTML += s[1]; out.scrollTop = out.scrollHeight; await wait(650);
+          for (const c of s[2]) { if (id !== run) return; out.innerHTML += '<span class="w">' + c + "</span>"; await wait(85); }
+          if (s[2] !== "") out.innerHTML += "\n"; out.scrollTop = out.scrollHeight; await wait(450);
         } else if (s[0] === "it") {
           const base = out.innerHTML, N = 34;
           for (let k = 0; k <= N; k++) {
@@ -492,7 +494,7 @@
             const f = k / N, e = k === N ? 0 : Math.exp(-5 * f);
             const cl = 0.10134 + 0.09 * e * Math.cos(9 * f), cd = 0.018708 + 0.012 * e, cm = 0.0086 + 0.03 * e * Math.sin(7 * f);
             out.innerHTML = base + "         CL = " + cl.toFixed(5) + "   CD = " + cd.toFixed(6) + "   Cm = " + fmt(cm, 5) + "\n"; out.scrollTop = out.scrollHeight;
-            await wait(65);
+            await wait(120);
           }
         } else if (s[0] === "m") { bot.classList.add("show"); }
       }
