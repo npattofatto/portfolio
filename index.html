@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Niccolò Pattofatto · Computational Aerodynamics</title>
 <meta name="description" content="Niccolò Pattofatto, BSc Aerospace Engineering at Politecnico di Milano. Technical reports and papers on CFD and simulation automation.">
 <meta property="og:title" content="Niccolò Pattofatto · Computational Aerodynamics">
@@ -41,11 +42,12 @@
     color: var(--text);
     font: 16.5px/1.6 var(--sans);
   }
-  main { max-width: 860px; margin: 0 auto; padding: 64px 24px 48px; }
+  main { max-width: 980px; margin: 0 auto; padding: 64px 24px 48px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Header */
+  header { display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: start; }
   header h1 {
     font: 600 2.3rem/1.15 var(--serif);
     letter-spacing: -0.01em;
@@ -70,12 +72,32 @@
   /* Entries */
   article {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 28px;
-    padding: 30px 0;
+    grid-template-columns: 340px 1fr;
+    gap: 36px;
+    padding: 34px 0;
     border-bottom: 1px solid var(--line);
   }
   article.last { border-bottom: none; }
+  /* Zig-zag: on alternate entries the pictures move to the right */
+  article.flip { grid-template-columns: 1fr 340px; }
+  article.flip > figure { order: 2; }
+
+  /* Two pictures side by side inside a figure */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Build strip: photos between the reports */
+  .strip { padding: 30px 0 34px; border-bottom: 1px solid var(--line); }
+  .strip .kicker { margin-bottom: 2px; }
+  .strip h3 { font: 600 1.1rem/1.3 var(--serif); margin: 0 0 14px; }
+  .strip-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .strip-grid img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .strip-grid a:hover img, .pair a:hover img, .stack a:hover img { border-color: var(--accent); }
+
+  /* Embedded video (YouTube, muted autoplay loop) */
+  .yt-clip { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .yt-clip iframe { width: 100%; height: 100%; display: block; border: 0; }
+  .yt-clip.off { display: none; }
   figure { margin: 0; }
   figure img {
     display: block; width: 100%; height: auto;
@@ -85,6 +107,7 @@
   figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
   .kicker { font-size: 0.8rem; color: var(--muted); margin: 0 0 4px; letter-spacing: 0.02em; }
   article h3 { font: 600 1.25rem/1.3 var(--serif); margin: 0 0 4px; }
+  article h3 + p.role { margin-top: 12px; }
   .authors { font-size: 0.92rem; color: var(--muted); margin: 0 0 12px; }
   article p.role, article p.abstract, article p.results { font-size: 0.96rem; margin: 0 0 10px; }
   article p.results { margin-bottom: 14px; }
@@ -111,11 +134,16 @@
 
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
 
-  @media (max-width: 680px) {
+  @media (max-width: 760px) {
     main { padding-top: 40px; }
+    header { grid-template-columns: 1fr; gap: 20px; }
     header h1 { font-size: 1.9rem; }
-    article, article.cert { grid-template-columns: 1fr; gap: 16px; }
+    article, article.flip, article.cert { grid-template-columns: 1fr; gap: 16px; }
+    article.flip > figure { order: 0; }
     article.cert figure { max-width: 260px; }
+    .strip-grid { grid-template-columns: repeat(2, 1fr); }
+    .strip-grid figure:last-child { grid-column: span 2; }
+    .strip-grid figure:last-child img { aspect-ratio: 2 / 1; }
   }
 </style>
 </head>
@@ -123,6 +151,7 @@
 <main>
 
   <header>
+    <div>
     <h1>Niccolò Pattofatto</h1>
     <p class="affil">BSc Aerospace Engineering, Politecnico di Milano · Head of Aerodynamics, Fly-Mi EUROAVIA Milano</p>
     <p class="intro">Third-year Aerospace Engineering student at Politecnico di Milano (29.64/30, Top Freshmen Award), focused on computational aerodynamics and multi-fidelity modeling. I taught myself CFD, brought it into the design loop of Fly-Mi, a 100-member student UAV team, by building an automated pipeline, and took it from my laptop to Italy's national supercomputing center as Principal Investigator. Fly-Mi has been my ground for research, design, teamwork and leadership; I now lead its Aerodynamics Department. This page collects the reports and papers behind that work.</p>
@@ -130,6 +159,11 @@
       <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
     </ul>
+    </div>
+    <figure>
+      <a href="img/nico-stand.jpg"><img src="img/nico-stand.jpg" alt="Niccolò Pattofatto at a Fly-Mi stand with the aircraft O.L.I.V.I.A. and Heméra"></a>
+      <figcaption>At a Fly-Mi stand with O.L.I.V.I.A. (left) and Heméra (right), September 2026.</figcaption>
+    </figure>
   </header>
 
   <h2>Technical reports</h2>
@@ -137,8 +171,11 @@
   <!-- 1. Heméra CFD report -->
   <article>
     <figure>
-      <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
-      <figcaption>Surface pressure distribution on Heméra at the cruise design point.</figcaption>
+      <div class="stack">
+        <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
+        <a href="img/hemera-flight.jpg"><img src="img/hemera-flight.jpg" alt="Heméra in flight" loading="lazy"></a>
+      </div>
+      <figcaption>Surface pressure distribution on Heméra at the cruise design point; the aircraft in flight.</figcaption>
     </figure>
     <div>
       <p class="kicker">Technical report · October 2026 · 61 pages</p>
@@ -153,8 +190,36 @@
     </div>
   </article>
 
+  <!-- Build strip: Heméra from CFD to carbon fibre -->
+  <section class="strip">
+    <p class="kicker">Spring 2026 · clean room and DAER experimental lab</p>
+    <h3>Heméra: from the simulations to the carbon-fibre aircraft</h3>
+    <div class="strip-grid">
+      <figure>
+        <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
+        <figcaption>Fuselage lay-up.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
+        <figcaption>Vacuum bagging before the cure.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
+        <figcaption>Wing tip section.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly in the lab" loading="lazy"></a>
+        <figcaption>Fuselage and wing in assembly.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Three Fly-Mi members working on the aircraft in the DAER lab" loading="lazy"></a>
+        <figcaption>Assembly in the DAER lab.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- 2. Runner report -->
-  <article>
+  <article class="flip">
     <figure>
       <a href="img/runner-convergence.jpg"><img src="img/runner-convergence.jpg" alt="Lift, drag and pitching-moment coefficients against iterations, settling on a plateau" loading="lazy"></a>
       <figcaption>Convergence plot produced by the runner: force and moment coefficients of a wing-only case over the iterations.</figcaption>
@@ -175,11 +240,12 @@
   <!-- 3. ACC 2026 technical report (team document) -->
   <article class="last">
     <figure>
-      <div class="stack">
-        <a href="img/hemera-flight.jpg"><img src="img/hemera-flight.jpg" alt="Heméra in flight" loading="lazy"></a>
+      <div class="yt-clip" id="acc-clip"><div id="acc-player"></div></div>
+      <div class="pair">
+        <a href="img/acc-hemera-landing.jpg"><img src="img/acc-hemera-landing.jpg" alt="Heméra landing at the Air Cargo Challenge 2026 in Stuttgart" loading="lazy"></a>
         <a href="img/flymi-team.jpg"><img src="img/flymi-team.jpg" alt="Members of Fly-Mi EUROAVIA Milano in a lecture hall" loading="lazy"></a>
       </div>
-      <figcaption>Heméra in flight; the Fly-Mi team.</figcaption>
+      <figcaption>Heméra at the Air Cargo Challenge 2026, Stuttgart: a competition flight (organisers' livestream) and the landing; the Fly-Mi team.</figcaption>
     </figure>
     <div>
       <p class="kicker">Competition technical report · May 2026 · 34 pages</p>
@@ -197,7 +263,7 @@
   <h2>Personal project</h2>
 
   <!-- 4. F1 paper -->
-  <article class="last">
+  <article class="flip last">
     <figure>
       <div class="stack">
         <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
@@ -216,6 +282,22 @@
         <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Paper (PDF)</a>
         <a class="btn secondary" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides</a>
       </div>
+    </div>
+  </article>
+
+  <h2>Outreach and recruitment</h2>
+
+  <!-- Outreach -->
+  <article class="last">
+    <figure>
+      <a href="img/outreach-stand.jpg"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
+      <figcaption>The Fly-Mi stand, September 2026.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Fly-Mi EUROAVIA Milano · 2026</p>
+      <h3>Presenting the team and building the department</h3>
+      <p class="role"><strong>My role.</strong> As Head of Aerodynamics, in my third year of the BSc, I present Fly-Mi to other students and run the recruitment of my department: at the team's stands at university fairs, in recruitment talks to classes of more than 100 BSc and MSc students, and to high-school students at the DAER summer school.</p>
+      <p class="results"><strong>Results.</strong> In 2026 the team received a record 124 applications, 62 of them to Aerodynamics. I selected 12 new members through a written test and interviews, then trained new and existing members in OpenFOAM: workshops open to all departments, followed by work in pairs or one to one.</p>
     </div>
   </article>
 
@@ -266,8 +348,35 @@
     </div>
   </article>
 
-  <footer>Last updated November 2026</footer>
+  <footer>Last updated December 2026</footer>
 
 </main>
+
+<script>
+  // ACC 2026 clip: YouTube embed, muted autoplay, looped on the chosen interval.
+  // Set id (the part after "v=" in the YouTube link) and start/end in seconds.
+  const CLIP = { id: "9HWKb_E5wDY", start: 24599, end: 24629 };   // provisional: 6:49:59 to 6:50:29
+
+  (function () {
+    const box = document.getElementById("acc-clip");
+    if (!CLIP.id || CLIP.id === "VIDEO_ID") { box.classList.add("off"); return; }
+    window.onYouTubeIframeAPIReady = function () {
+      new YT.Player("acc-player", {
+        videoId: CLIP.id,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, start: CLIP.start, end: CLIP.end },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(CLIP.start, true); e.target.playVideo(); }
+          }
+        }
+      });
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  })();
+</script>
 </body>
 </html>
