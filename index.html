@@ -121,6 +121,22 @@
   .stats dt { color: var(--muted); }
   .stats dd { margin: 0; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stats-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+  .patch-viewer { margin-top: 8px; }
+  .pv-stage { position: relative; height: 520px; background: var(--frame); border-radius: 2px; overflow: hidden; cursor: grab; touch-action: pan-y; }
+  .pv-stage:active { cursor: grabbing; }
+  .pv-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+  .pv-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--muted); font-size: 0.86rem; }
+  .pv-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; margin-top: 12px; }
+  .pv-steps { display: flex; gap: 6px; }
+  .pv-step { font: inherit; font-size: 0.84rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 6px 12px; cursor: pointer; }
+  .pv-step:hover { color: var(--ink); }
+  .pv-step.is-on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .pv-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pv-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); }
+  .pv-legend li { display: flex; align-items: center; gap: 6px; }
+  .pv-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .pv-cap { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; max-width: 90ch; }
+  @media (max-width: 900px) { .pv-stage { height: 320px; } }
   .mf-diagram { background: var(--frame); border-radius: 2px; padding: 18px 14px; }
   .mf-diagram svg { display: block; width: 100%; height: auto; }
   .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
@@ -299,10 +315,24 @@
           <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
           <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, directing LLM tools to write the code; members of the department helped extend it to the fuselage.</p>
           <p class="text">snappyHexMesh, the OpenFOAM mesher, needs every refinement level, refinement strip and boundary-layer setting written by hand for each geometry. For Heméra I did that myself, case by case. With twenty people and new geometries every week, that step had to go. snappyTune reads the surface of the aircraft, cuts every wing and tail panel into sections normal to its span, and measures on each section the leading-edge radius, the trailing-edge thickness and the control-surface hinges. From those it writes the refinement levels and strips, the prism-layer stack, the force groups of each component and, when a propeller is present, its rotating zone and slipstream refinement. It runs inside the launch command, so nobody edits the mesh dictionary.</p>
-          <p class="text">The hard part was the prism layers, the thin cells along the wall that resolve the boundary layer: the first Iris meshes kept only part of them. I traced two mechanisms. A wall face of size h on a radius R is warped by about h²/8R; once that exceeds about a fifth of the first-layer height, the first-layer cells invert and the mesher removes them, which empties the leading edge. And every jump in refinement level made the layer stack step, and it collapsed at the step. The tool now designs the wall levels and the stack together: one stack height for the whole aircraft, and each facet refined until the warp falls below the limit. Surfaces tilted against the grid, such as the V-tail, the fillets and the motor mounts, get a thinner stack with the same first layer, so the wall resolution does not change where the full stack would collapse.</p>
+          <p class="text">The first cell is set by the physics of the run, not by a fixed number. From the highest speed of the polar, the tool computes the Reynolds number of each component on its own length (the mean chord for wing and tail, the length for the fuselage), estimates the wall shear stress with a turbulent flat-plate skin-friction law, and places the first cell centre at the target y+ of 1. The smallest of these heights is used for the whole aircraft, so y+ stays at or below the target on every surface. The rest of the stack follows from the mesh: the number of layers and their growth are chosen so that the last layer matches the finest wall cell, which keeps one stack height across every refinement level. Where a full stack would collapse, on surfaces tilted against the grid and at the junctions, the tool uses a thinner stack with the same first cell, and so the same y+; and where the surface curves too sharply for that first cell, it raises the wall refinement so that the first cells do not invert.</p>
           <p class="text"><strong>Results.</strong> The tool is part of the baseline case the department launches: no refinement is written by hand. On a production mesh of Iris the full stack holds on wing and fuselage, the thin stack holds where the full one used to collapse, and no face fails the quality check; the figures are on the left. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
         </div>
       </article>
+      <div class="patch-viewer" id="patch-viewer">
+        <div class="pv-stage" id="pv-stage" role="img" aria-label="Interactive 3D view of Iris split into the patches written by snappyTune">
+          <p class="pv-msg" id="pv-msg">Loading the 3D view…</p>
+        </div>
+        <div class="pv-bar">
+          <div class="pv-steps" role="tablist" aria-label="What the view shows">
+            <button type="button" class="pv-step is-on" data-step="0" role="tab" aria-selected="true">Patches</button>
+            <button type="button" class="pv-step" data-step="1" role="tab" aria-selected="false">Thin layer stack</button>
+            <button type="button" class="pv-step" data-step="2" role="tab" aria-selected="false">Refinement surfaces</button>
+          </div>
+          <ul class="pv-legend" id="pv-legend"></ul>
+        </div>
+        <p class="pv-cap" id="pv-cap">The surface of Iris as snappyTune writes it: one patch per component, plus the layer zones it adds at the wing root and tips, around the motor mounts, at the wing–fuselage junction and on the aft fuselage, each in the force group of its component. Drag to rotate.</p>
+      </div>
     </section>
 
     <!-- Multi-fidelity model -->
@@ -638,6 +668,117 @@
       io.observe(box);
     } else { play(); }
   })();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const root = document.getElementById('patch-viewer');
+if (root) {
+  const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' });
+  io.observe(root);
+}
+async function start() {
+  const stage = document.getElementById('pv-stage'), msg = document.getElementById('pv-msg');
+  const legendEl = document.getElementById('pv-legend'), capEl = document.getElementById('pv-cap');
+  const btns = [...root.querySelectorAll('.pv-step')];
+  let THREE, OrbitControls;
+  try {
+    THREE = await import('three');
+    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+  } catch (e) { msg.textContent = 'The 3D view could not be loaded.'; return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { msg.textContent = 'The 3D view needs WebGL.'; return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const NAMES = { wing: 'Wing', fuse: 'Fuselage', tail: 'V-tail', motor_mount: 'Motor mounts' };
+  const ZONES = ['wing_root', 'wing_tip', 'fuse_jn', 'fuse_aft', 'wing_nac'];
+  const BASE_COL = { wing: '#4b5463', fuse: '#5a6372', tail: '#626e84', motor_mount: '#8a94a3' };
+  const PLAT = '#b4ccf2', CHAMP = '#d9b98a', BASE = '#4a525e';
+  const THIN = ['tail', 'motor_mount', 'fuse_aft', 'wing_root', 'wing_nac', 'wing_tip', 'fuse_jn'];
+  const OVER = { warp: [CHAMP, 'Warp zones, level 10'], tail0_LE: [PLAT, 'V-tail leading edge and junction, level 10'],
+                 tail1_LE: [PLAT, null], junction: [PLAT, null] };
+  const CAPS = [
+    'The surface of Iris as snappyTune writes it: one patch per component, plus the layer zones it adds at the wing root and tips, around the motor mounts, at the wing–fuselage junction and on the aft fuselage, each in the force group of its component. Drag to rotate.',
+    'Zones that receive the thin layer stack, with the same first-layer height: the V-tail and the wing tips, tilted against the grid, the motor mounts and the junctions. Drag to rotate.',
+    'Refinement surfaces written by snappyTune: where the leading-edge radius or the curvature would warp the first layer, along the V-tail leading edge and at the tail junction, the mesh is refined to level 10. Drag to rotate.'];
+
+  const buf = await (await fetch('img/iris-patches.bin')).arrayBuffer();
+  const hl = new DataView(buf).getUint32(0, true);
+  const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
+  const base = 4 + hl, lo = hdr.lo, sc = hdr.hi.map((h, i) => h - lo[i]), nv = hdr.nv;
+  const q = new Uint16Array(buf, base + hdr.po, nv * 3), pos = new Float32Array(nv * 3);
+  for (let i = 0; i < nv * 3; i++) pos[i] = lo[i % 3] + q[i] / 65535 * sc[i % 3];
+  const qn = new Int8Array(buf, base + hdr.no, nv * 3), nrm = new Float32Array(nv * 3);
+  for (let i = 0; i < nv * 3; i++) nrm[i] = qn[i] / 127;
+  const ntot = hdr.cats.reduce((t, c) => t + c.nt, 0);
+  const idx = hdr.i32 ? new Uint32Array(ntot * 3) : new Uint16Array(ntot * 3);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xe6ecf5, 0x161b24, 1.1));
+  const d1 = new THREE.DirectionalLight(0xffffff, 1.4); d1.position.set(-1.5, -2, 3); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.5); d2.position.set(2, 2, 1); scene.add(d2);
+  const g = new THREE.BufferGeometry(), mats = [];
+  let k0 = 0;
+  hdr.cats.forEach((c, ci) => {
+    const src = hdr.i32 ? new Uint32Array(buf, base + hdr.io + c.io, c.nt * 3) : new Uint16Array(buf, base + hdr.io + c.io, c.nt * 3);
+    idx.set(src, k0); g.addGroup(k0, c.nt * 3, ci); k0 += c.nt * 3;
+    mats.push(new THREE.MeshStandardMaterial({ color: BASE, roughness: 0.68, metalness: 0.0, side: THREE.DoubleSide }));
+  });
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const mesh = new THREE.Mesh(g, mats); scene.add(mesh);
+
+  const scene_box = new THREE.Box3().setFromObject(mesh);
+  const c = scene_box.getCenter(new THREE.Vector3()), r = scene_box.getBoundingSphere(new THREE.Sphere()).radius;
+  scene.position.sub(c);
+  camera.position.set(-0.87 * r, -2.14 * r, 1.21 * r);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.45;
+  msg.remove(); stage.appendChild(renderer.domElement);
+
+  const present = new Set(hdr.cats.map(c => c.patch));
+  const colFor = (cat, k) => {
+    if (k === 0) return ZONES.includes(cat.patch) ? PLAT : (BASE_COL[cat.patch] || BASE);
+    if (k === 1) return THIN.includes(cat.patch) ? PLAT : BASE;
+    return cat.ov ? OVER[cat.ov][0] : BASE;
+  };
+  let targets = [];
+  function setStep(k, user) {
+    btns.forEach((b, i) => { b.classList.toggle('is-on', i === k); b.setAttribute('aria-selected', i === k); });
+    capEl.textContent = CAPS[k];
+    targets = hdr.cats.map(cat => new THREE.Color(colFor(cat, k)));
+    let leg = [];
+    if (k === 0) leg = Object.keys(NAMES).filter(n => present.has(n)).map(n => [BASE_COL[n], NAMES[n]]).concat([[PLAT, 'Layer zones added by the tool']]);
+    if (k === 1) leg = [[BASE, 'Full stack, 12 layers'], [PLAT, 'Thin stack, 9 layers']];
+    if (k === 2) leg = Object.values(OVER).filter(v => v[1]).map(v => [v[0], v[1]]);
+    legendEl.innerHTML = leg.map(([col, t]) => `<li><i style="background:${col}"></i>${t}</li>`).join('');
+    if (user) auto = false;
+    step = k;
+  }
+  let step = 0, auto = !reduce, last = performance.now();
+  btns.forEach((b, i) => b.addEventListener('click', () => setStep(i, true)));
+  setStep(0, false);
+  mats.forEach((m, i) => m.color.copy(targets[i]));
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  renderer.setAnimationLoop((t) => {
+    if (!visible) return;
+    if (auto && t - last > 5200) { last = t; setStep((step + 1) % 3, false); }
+    mats.forEach((m, i) => m.color.lerp(targets[i], 0.08));
+    controls.update(); renderer.render(scene, camera);
+  });
+}
 </script>
 </body>
 </html>
