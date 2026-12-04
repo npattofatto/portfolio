@@ -42,71 +42,43 @@
     color: var(--text);
     font: 16.5px/1.6 var(--sans);
   }
-  main { max-width: 980px; margin: 0 auto; padding: 64px 24px 48px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+  /* Page: papers on the left, photos on the right, both visible on opening */
+  main { max-width: 1500px; margin: 0 auto; padding: 56px 48px 48px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 38%); gap: 64px; align-items: start; }
+  .col { min-width: 0; }
+
   /* Header */
-  header { display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: start; }
-  header h1 {
-    font: 600 2.3rem/1.15 var(--serif);
-    letter-spacing: -0.01em;
-    margin: 0 0 10px;
-  }
+  header h1 { font: 600 2.4rem/1.15 var(--serif); letter-spacing: -0.01em; margin: 0 0 10px; }
   .affil { color: var(--muted); margin: 0 0 18px; }
-  .intro { max-width: 680px; margin: 0 0 22px; }
+  .intro { margin: 0 0 20px; max-width: 760px; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; font-size: 0.95rem; }
   .links a { font-weight: 500; }
 
-  /* Sections */
+  /* Section headings */
   h2 {
     font: 600 0.8rem/1 var(--sans);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 56px 0 8px;
+    margin: 44px 0 4px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
   }
+  .photos h2:first-child { margin-top: 0; }
 
-  /* Entries */
+  /* Paper entries: figure from the paper + text */
   article {
     display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 36px;
-    padding: 34px 0;
+    grid-template-columns: 250px 1fr;
+    gap: 28px;
+    padding: 28px 0;
     border-bottom: 1px solid var(--line);
   }
   article.last { border-bottom: none; }
-  /* Zig-zag: on alternate entries the pictures move to the right */
-  article.flip { grid-template-columns: 1fr 340px; }
-  article.flip > figure { order: 2; }
-
-  /* Two pictures side by side inside a figure */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-  .pair img { aspect-ratio: 4 / 5; object-fit: cover; }
-
-  /* Heméra entry: wider picture column with the build photos */
-  article.feature { grid-template-columns: 1fr 1fr; }
-  .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-  .build-grid img { aspect-ratio: 1 / 1; object-fit: cover; }
-  .build-grid .wide { grid-column: span 2; }
-  .build-grid .wide img { aspect-ratio: 2.06 / 1; }
-  .build-grid a:hover img, .pair a:hover img, .stack a:hover img { border-color: var(--accent); }
-
-  /* Flight clip under the header photo: own video file if present, otherwise a link to the livestream */
-  .clip { position: relative; margin-top: 12px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; border-radius: 0; }
-  .clip video { display: none; }
-  .clip.has-video video { display: block; }
-  .clip.has-video .clip-link { display: none; }
-  .clip-link { position: absolute; inset: 0; color: #fff; }
-  .clip-link:hover { text-decoration: none; }
-  .clip-link img { position: absolute; inset: 0; }
-  .clip-play { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.9); }
-  .clip-play::after { content: ""; position: absolute; left: 21px; top: 15px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
-  .clip-link:hover .clip-play { background: rgba(31,95,139,.85); }
-  .clip-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 0.8rem; line-height: 1.35; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  article.nofig { grid-template-columns: 1fr; }
   figure { margin: 0; }
   figure img {
     display: block; width: 100%; height: auto;
@@ -132,44 +104,232 @@
   .btn:hover { background: var(--accent-soft); text-decoration: none; }
   .btn.secondary { border-color: var(--line); color: var(--muted); }
   .btn.secondary:hover { color: var(--accent); border-color: var(--accent); }
-
   .stack a + a img { margin-top: 8px; }
 
   /* Certificates */
-  article.cert { grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; }
+  article.cert { grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; }
   article.cert h3 { font-size: 1.1rem; }
   article.cert p.abstract { margin-bottom: 12px; }
   article.cert figure a:hover img { border-color: var(--accent); }
 
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+  /* Photo column */
+  .photos img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+  .group { margin: 22px 0 30px; }
+  .group-title { font: 600 1.02rem/1.3 var(--serif); margin: 0 0 2px; }
+  .group-sub { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid2 .full { grid-column: span 2; }
+  .grid2 img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .grid2 .full img { aspect-ratio: auto; }
+  .grid2 + figcaption { margin-top: 8px; }
+  .grid2 img.tall { aspect-ratio: 4 / 5; }
+  .grid2 a:hover img, .lead a:hover img { border-color: var(--accent); }
 
-  @media (max-width: 760px) {
-    main { padding-top: 40px; }
-    header { grid-template-columns: 1fr; gap: 20px; }
+  /* Flight clip: own video file if present, otherwise a link to the livestream */
+  .clip { position: relative; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; border-radius: 0; }
+  .clip video { display: none; }
+  .clip.has-video video { display: block; }
+  .clip.has-video .clip-link { display: none; }
+  .clip-link { position: absolute; inset: 0; color: #fff; }
+  .clip-link:hover { text-decoration: none; }
+  .clip-link img { position: absolute; inset: 0; }
+  .clip-play { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.9); }
+  .clip-play::after { content: ""; position: absolute; left: 22px; top: 16px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+  .clip-link:hover .clip-play { background: rgba(31,95,139,.85); }
+  .clip-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 14px 10px; font-size: 0.82rem; line-height: 1.35; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+
+  /* Narrower screens: one column, photos of the header right after the intro */
+  @media (max-width: 1050px) {
+    main { padding: 40px 24px 40px; }
+    .layout { display: flex; flex-direction: column; gap: 0; }
+    .col { display: contents; }
+    header { order: 1; }
+    .lead { order: 2; margin-top: 24px; }
+    .papers { order: 3; }
+    .gallery { order: 4; margin-top: 44px; }
+    .certs { order: 5; }
+  }
+  @media (max-width: 640px) {
     header h1 { font-size: 1.9rem; }
-    article, article.flip, article.feature, article.cert { grid-template-columns: 1fr; gap: 16px; }
-    article.flip > figure { order: 0; }
-    article.cert figure { max-width: 260px; }
-    article.feature { grid-template-columns: 1fr; }
+    article, article.cert { grid-template-columns: 1fr; gap: 16px; }
+    article.cert figure { max-width: 240px; }
   }
 </style>
 </head>
 <body>
 <main>
+<div class="layout">
 
-  <header>
-    <div>
-    <h1>Niccolò Pattofatto</h1>
-    <p class="affil">BSc Aerospace Engineering, Politecnico di Milano · Head of Aerodynamics, Fly-Mi EUROAVIA Milano</p>
-    <p class="intro">Third-year Aerospace Engineering student at Politecnico di Milano (29.64/30, Top Freshmen Award), focused on computational aerodynamics and multi-fidelity modeling. I taught myself CFD, brought it into the design loop of Fly-Mi, a 100-member student UAV team, by building an automated pipeline, and took it from my laptop to Italy's national supercomputing center as Principal Investigator. Fly-Mi has been my ground for research, design, teamwork and leadership; I now lead its Aerodynamics Department. This page collects the reports and papers behind that work.</p>
-    <ul class="links">
-      <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
-    </ul>
+  <!-- ===================== LEFT: text and papers ===================== -->
+  <div class="col">
+
+    <header>
+      <h1>Niccolò Pattofatto</h1>
+      <p class="affil">BSc Aerospace Engineering, Politecnico di Milano · Head of Aerodynamics, Fly-Mi EUROAVIA Milano</p>
+      <p class="intro">Third-year Aerospace Engineering student at Politecnico di Milano (29.64/30, Top Freshmen Award), focused on computational aerodynamics and multi-fidelity modeling. I taught myself CFD, brought it into the design loop of Fly-Mi, a 100-member student UAV team, by building an automated pipeline, and took it from my laptop to Italy's national supercomputing center as Principal Investigator. Fly-Mi has been my ground for research, design, teamwork and leadership; I now lead its Aerodynamics Department. This page collects the reports and papers behind that work.</p>
+      <ul class="links">
+        <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
+      </ul>
+    </header>
+
+    <div class="papers">
+      <h2>Technical reports</h2>
+
+      <!-- 1. Heméra CFD report -->
+      <article>
+        <figure>
+          <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation"></a>
+          <figcaption>Surface pressure distribution on Heméra at the cruise design point.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">Technical report · October 2026 · 61 pages</p>
+          <h3>Heméra: Aerodynamic Design through CFD</h3>
+          <p class="authors">N. Pattofatto · Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="role"><strong>My role.</strong> Sole author; work done in my second year of the BSc. I led the campaign, built the meshing and numerical setup and ran the 42 simulations; five polar points computed by other members of the department are credited as such.</p>
+          <p class="abstract">The CFD campaign that brought aerodynamics into the design decisions of Heméra, Fly-Mi's aircraft for the Air Cargo Challenge 2026. Steady RANS simulations in OpenFOAM, run on a laptop, were used to choose the fuselage, to analyze the wing and high-lift devices, and to study the complete aircraft in cruise, at high incidence and at takeoff.</p>
+          <p class="results"><strong>Results.</strong> The fuselage candidates differed by less than 1% in total drag, two thirds of it friction, so the tail cone was chosen for flow quality, not for a drag figure: it removes a vortex pair from the aft body. Retracting the landing gear cut cruise drag by 13.6%. The report states the resolution of each comparison and its limits: a fully turbulent model where the boundary layer is probably partly laminar, and a two-level mesh study.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2026_Hemera_CFD_report.pdf">PDF</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Runner report -->
+      <article>
+        <figure>
+          <a href="img/runner-convergence.jpg"><img src="img/runner-convergence.jpg" alt="Lift, drag and pitching-moment coefficients against iterations, settling on a plateau" loading="lazy"></a>
+          <figcaption>Convergence plot produced by the runner: force and moment coefficients of a wing-only case over the iterations.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">Technical report · November 2026 · 25 pages</p>
+          <h3>Runner: an Interactive, Unattended Case Manager for OpenFOAM</h3>
+          <p class="authors">N. Pattofatto · Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="role"><strong>My role.</strong> Sole author; designed in my second year of the BSc. I designed the runner end to end (architecture, logic, functions, fail-safes and the convergence criterion), directed LLM tools to write the code and validated every version on real cases.</p>
+          <p class="abstract">A case manager for OpenFOAM that takes a simulation from the CAD parts to averaged coefficients, plots and images without intervention, and stops the solver only when the forces, not just the residuals, have converged. I built it to run cases of 15 to 17 million cells unattended on a laptop, each taking an hour to mesh and six to twelve hours to solve.</p>
+          <p class="results"><strong>Results.</strong> Runs stopped on residuals alone ended with the lift coefficient still varying by 4–9%, too much to compare designs that differ by less than 1%. With my criterion (residuals below a threshold, plus slope and range of the force coefficients over the last 200 iterations), the variation at cruise fell from 3.8% to 0.1% on the same condition, for 7–8 hours per case instead of about 6. The criterion establishes iterative convergence, not accuracy, and the report says so.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2026_Runner_report.pdf">PDF</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. ACC 2026 technical report (team document) -->
+      <article class="nofig last">
+        <div>
+          <p class="kicker">Competition technical report · May 2026 · 34 pages</p>
+          <h3>Air Cargo Challenge 2026 – Technical Report, Team 12: Heméra</h3>
+          <p class="authors">Fly-Mi EUROAVIA Milano · Politecnico di Milano</p>
+          <p class="role"><strong>My role.</strong> Member of the Aerodynamics Department, in my second year of the BSc. The fuselage CFD and the polar in the aerodynamic design chapter come from the campaign I led, documented in the CFD report above.</p>
+          <p class="abstract">The design report the team submitted to the Air Cargo Challenge 2026, from project management and conceptual design to flight mechanics, aerodynamics, structures, electronics and propulsion. It is here for context: it shows the aircraft my simulations served.</p>
+          <p class="results"><strong>Results.</strong> Heméra, a twin-motor cargo UAV with a retractable main landing gear and a V-tail: 5.2 kg maximum takeoff mass, 40% payload fraction, sized for a 40 m takeoff and a 35 m/s top speed.</p>
+          <div class="actions">
+            <a class="btn" href="papers/FlyMi_2026_Hemera_ACC_Technical_Report.pdf">PDF</a>
+          </div>
+        </div>
+      </article>
+
+      <h2>Personal project</h2>
+
+      <!-- 4. F1 paper -->
+      <article class="last">
+        <figure>
+          <div class="stack">
+            <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
+            <a href="img/f1-floor-vanes.jpg"><img src="img/f1-floor-vanes.jpg" alt="Detail of the floor vanes modeled in CATIA" loading="lazy"></a>
+          </div>
+          <figcaption>Pressure distribution on the car with the floor vanes; detail of the vanes.</figcaption>
+        </figure>
+        <div>
+          <p class="kicker">Research paper · September 2025 · 29 pages</p>
+          <h3>Improving the Downforce of a Flat-Floor Formula 1 Car</h3>
+          <p class="authors">N. Pattofatto · Independent project</p>
+          <p class="role"><strong>My role.</strong> Sole author of an independent study, done in the summer after my first year of the BSc, after a first OpenFOAM course (CFD Direct) and the Formula 1 Aerodynamics Program (Aero CAP, Motorsport Engineer). Invited to present it at the Aero CAP Round Table, an online webinar open to recruiters and students, in October 2025.</p>
+          <p class="abstract">Floor vanes that use the flow entering under a 2016 flat-floor Formula 1 car: they create low-pressure regions beneath the floor and push the front-wheel wake outboard, keeping its losses away from the diffuser. I developed them in OpenFOAM on the open-source PERRINN car, then modeled the final geometry in 3DEXPERIENCE CATIA and ran it on Bramble CFD.</p>
+          <p class="results"><strong>Results.</strong> Two sets of three vanes raised the downforce coefficient from 2.964 to 3.348, about 13%, for under 2% more drag (1.157 to 1.177). A second vane set, better aligned with the flow, gave no further downforce, and the one run with a curled flap at the floor edge lost downforce. With only three final runs, I could not establish whether a different flap would help.</p>
+          <div class="actions">
+            <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Paper (PDF)</a>
+            <a class="btn secondary" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides</a>
+          </div>
+        </div>
+      </article>
+
+      <h2>Outreach and recruitment</h2>
+
+      <!-- Outreach -->
+      <article class="nofig last">
+        <div>
+          <p class="kicker">Fly-Mi EUROAVIA Milano · 2026</p>
+          <h3>Presenting the team and building the department</h3>
+          <p class="role"><strong>My role.</strong> As Head of Aerodynamics, in my third year of the BSc, I present Fly-Mi to other students and run the recruitment of my department: at the team's stands at university fairs, in recruitment talks to classes of more than 100 BSc and MSc students, and to high-school students at the DAER summer school.</p>
+          <p class="results"><strong>Results.</strong> In 2026 the team received a record 124 applications, 62 of them to Aerodynamics. I selected 12 new members through a written test and interviews, then trained new and existing members in OpenFOAM: workshops open to all departments, followed by work in pairs or one to one.</p>
+        </div>
+      </article>
     </div>
-    <figure>
-      <a href="img/nico_stand.JPEG"><img src="img/nico_stand.JPEG" alt="Niccolò Pattofatto at a Fly-Mi stand with the aircraft O.L.I.V.I.A. and Heméra"></a>
-      <figcaption>At a Fly-Mi stand with O.L.I.V.I.A. (left) and Heméra (right), September 2026.</figcaption>
+
+    <div class="certs">
+      <h2>Courses and certificates</h2>
+
+      <!-- CFD Direct, Essential CFD -->
+      <article class="cert">
+        <figure>
+          <a href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf"><img src="img/cert-cfddirect-essential.jpg" alt="Certificate of completion, OpenFOAM: Essential CFD, CFD Direct, 23 to 25 June 2025" loading="lazy"></a>
+        </figure>
+        <div>
+          <p class="kicker">June 2025 · CFD Direct · live online</p>
+          <h3>OpenFOAM: Essential CFD</h3>
+          <p class="abstract">A three-day course by CFD Direct, the company of OpenFOAM's core developers, on the general operation of OpenFOAM: meshing, case setup, running and post-processing a simulation. I took it before starting the Formula 1 study above.</p>
+          <div class="actions">
+            <a class="btn secondary" href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf">Certificate (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Motorsport Engineer, Aero CAP -->
+      <article class="cert">
+        <figure>
+          <a href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf"><img src="img/cert-aerocap.jpg" alt="Certificate of completion, Aerodynamics Career Accelerator Program, Motorsport Engineer, issued 12 September 2025" loading="lazy"></a>
+        </figure>
+        <div>
+          <p class="kicker">Summer 2025 · Motorsport Engineer · six weeks</p>
+          <h3>Aerodynamics Career Accelerator Program (Aero CAP)</h3>
+          <p class="abstract">A Formula 1 aerodynamics course taught by David Felis, former Haas and Williams F1 aerodynamicist: performance metrics, aero maps, underfloor and wheel-wake management, with CATIA 3DEXPERIENCE for design and Bramble CFD for simulation. I used both tools in the Formula 1 study above.</p>
+          <div class="actions">
+            <a class="btn secondary" href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf">Certificate (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CFD Direct, Applied CFD -->
+      <article class="cert last">
+        <figure>
+          <a href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf"><img src="img/cert-cfddirect-applied.jpg" alt="Certificate of completion, OpenFOAM: Applied CFD, CFD Direct, 24 to 26 September 2025" loading="lazy"></a>
+        </figure>
+        <div>
+          <p class="kicker">September 2025 · CFD Direct · live online</p>
+          <h3>OpenFOAM: Applied CFD</h3>
+          <p class="abstract">The follow-up course, on applying OpenFOAM to more complex cases: multiphase (VoF), compressible and thermal flows, conjugate heat transfer, dynamic meshes and Lagrangian particles. I took it before the Heméra campaign began in November 2025.</p>
+          <div class="actions">
+            <a class="btn secondary" href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf">Certificate (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <footer>Last updated December 2026</footer>
+    </div>
+  </div>
+
+  <!-- ===================== RIGHT: photos ===================== -->
+  <div class="col photos">
+
+    <div class="lead">
+      <figure>
+        <a href="img/nico_stand.JPEG"><img src="img/nico_stand.JPEG" alt="Niccolò Pattofatto at a Fly-Mi stand with the aircraft O.L.I.V.I.A. and Heméra"></a>
+        <figcaption>At a Fly-Mi stand with O.L.I.V.I.A. (left) and Heméra (right), September 2026.</figcaption>
+      </figure>
       <div class="clip" id="acc-clip">
         <video muted loop playsinline preload="none" poster="img/hemera-flight.jpg" aria-label="Heméra flying at the Air Cargo Challenge 2026"></video>
         <a class="clip-link" href="https://www.youtube.com/watch?v=9HWKb_E5wDY&amp;t=24599s" target="_blank" rel="noopener">
@@ -178,168 +338,44 @@
           <span class="clip-label">Heméra's competition flight at the Air Cargo Challenge 2026, Stuttgart · watch on the organisers' livestream (YouTube)</span>
         </a>
       </div>
-    </figure>
-  </header>
+    </div>
 
-  <h2>Technical reports</h2>
-
-  <!-- 1. Heméra CFD report: CFD and the aircraft it shaped -->
-  <article class="feature">
-    <figure>
-      <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
-      <div class="build-grid">
-        <a class="wide" href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Niccolò Pattofatto and two Fly-Mi members working on Heméra in the DAER lab" loading="lazy"></a>
-        <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly in the lab" loading="lazy"></a>
-        <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
-        <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
-        <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
+    <div class="gallery">
+      <div class="group">
+        <p class="group-title">Building Heméra</p>
+        <p class="group-sub">Spring 2026 · clean room and DAER experimental lab, Politecnico di Milano</p>
+        <div class="grid2">
+          <a class="full" href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Niccolò Pattofatto and two Fly-Mi members working on Heméra in the DAER lab" loading="lazy"></a>
+          <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly in the lab" loading="lazy"></a>
+          <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
+          <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
+          <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
+        </div>
+        <figcaption>Assembly in the DAER lab; fuselage and wing in assembly; a wing tip section; the fuselage lay-up; vacuum bagging before the cure.</figcaption>
       </div>
-      <figcaption>Surface pressure on Heméra at the cruise design point. Below, building the aircraft in spring 2026: assembly in the DAER lab, a wing tip section, the fuselage lay-up and vacuum bagging.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Technical report · October 2026 · 61 pages</p>
-      <h3>Heméra: Aerodynamic Design through CFD</h3>
-      <p class="authors">N. Pattofatto · Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
-      <p class="role"><strong>My role.</strong> Sole author; work done in my second year of the BSc. I led the campaign, built the meshing and numerical setup and ran the 42 simulations; five polar points computed by other members of the department are credited as such.</p>
-      <p class="abstract">The CFD campaign that brought aerodynamics into the design decisions of Heméra, Fly-Mi's aircraft for the Air Cargo Challenge 2026. Steady RANS simulations in OpenFOAM, run on a laptop, were used to choose the fuselage, to analyze the wing and high-lift devices, and to study the complete aircraft in cruise, at high incidence and at takeoff.</p>
-      <p class="results"><strong>Results.</strong> The fuselage candidates differed by less than 1% in total drag, two thirds of it friction, so the tail cone was chosen for flow quality, not for a drag figure: it removes a vortex pair from the aft body. Retracting the landing gear cut cruise drag by 13.6%. The report states the resolution of each comparison and its limits: a fully turbulent model where the boundary layer is probably partly laminar, and a two-level mesh study.</p>
-      <div class="actions">
-        <a class="btn" href="papers/Pattofatto_2026_Hemera_CFD_report.pdf">PDF</a>
+
+      <div class="group">
+        <p class="group-title">Air Cargo Challenge 2026</p>
+        <p class="group-sub">July 2026 · Stuttgart</p>
+        <div class="grid2">
+          <a href="img/acc-hemera-landing.jpg"><img class="tall" src="img/acc-hemera-landing.jpg" alt="Heméra landing at the Air Cargo Challenge 2026 in Stuttgart" loading="lazy"></a>
+          <a href="img/flymi-team.jpg"><img class="tall" src="img/flymi-team.jpg" alt="Members of Fly-Mi EUROAVIA Milano in a lecture hall" loading="lazy"></a>
+        </div>
+        <figcaption>Heméra landing at the competition; the Fly-Mi team.</figcaption>
+      </div>
+
+      <div class="group">
+        <p class="group-title">Outreach</p>
+        <p class="group-sub">September 2026</p>
+        <div class="grid2">
+          <a class="full" href="img/outreach-stand.jpg"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
+        </div>
+        <figcaption>The Fly-Mi stand.</figcaption>
       </div>
     </div>
-  </article>
+  </div>
 
-  <!-- 2. Runner report -->
-  <article class="flip">
-    <figure>
-      <a href="img/runner-convergence.jpg"><img src="img/runner-convergence.jpg" alt="Lift, drag and pitching-moment coefficients against iterations, settling on a plateau" loading="lazy"></a>
-      <figcaption>Convergence plot produced by the runner: force and moment coefficients of a wing-only case over the iterations.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Technical report · November 2026 · 25 pages</p>
-      <h3>Runner: an Interactive, Unattended Case Manager for OpenFOAM</h3>
-      <p class="authors">N. Pattofatto · Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
-      <p class="role"><strong>My role.</strong> Sole author; designed in my second year of the BSc. I designed the runner end to end (architecture, logic, functions, fail-safes and the convergence criterion), directed LLM tools to write the code and validated every version on real cases.</p>
-      <p class="abstract">A case manager for OpenFOAM that takes a simulation from the CAD parts to averaged coefficients, plots and images without intervention, and stops the solver only when the forces, not just the residuals, have converged. I built it to run cases of 15 to 17 million cells unattended on a laptop, each taking an hour to mesh and six to twelve hours to solve.</p>
-      <p class="results"><strong>Results.</strong> Runs stopped on residuals alone ended with the lift coefficient still varying by 4–9%, too much to compare designs that differ by less than 1%. With my criterion (residuals below a threshold, plus slope and range of the force coefficients over the last 200 iterations), the variation at cruise fell from 3.8% to 0.1% on the same condition, for 7–8 hours per case instead of about 6. The criterion establishes iterative convergence, not accuracy, and the report says so.</p>
-      <div class="actions">
-        <a class="btn" href="papers/Pattofatto_2026_Runner_report.pdf">PDF</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- 3. ACC 2026 technical report (team document) -->
-  <article class="last">
-    <figure>
-      <div class="pair">
-        <a href="img/acc-hemera-landing.jpg"><img src="img/acc-hemera-landing.jpg" alt="Heméra landing at the Air Cargo Challenge 2026 in Stuttgart" loading="lazy"></a>
-        <a href="img/flymi-team.jpg"><img src="img/flymi-team.jpg" alt="Members of Fly-Mi EUROAVIA Milano in a lecture hall" loading="lazy"></a>
-      </div>
-      <figcaption>Heméra landing at the Air Cargo Challenge 2026, Stuttgart; the Fly-Mi team.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Competition technical report · May 2026 · 34 pages</p>
-      <h3>Air Cargo Challenge 2026 – Technical Report, Team 12: Heméra</h3>
-      <p class="authors">Fly-Mi EUROAVIA Milano · Politecnico di Milano</p>
-      <p class="role"><strong>My role.</strong> Member of the Aerodynamics Department, in my second year of the BSc. The fuselage CFD and the polar in the aerodynamic design chapter come from the campaign I led, documented in the CFD report above.</p>
-      <p class="abstract">The design report the team submitted to the Air Cargo Challenge 2026, from project management and conceptual design to flight mechanics, aerodynamics, structures, electronics and propulsion. It is here for context: it shows the aircraft my simulations served.</p>
-      <p class="results"><strong>Results.</strong> Heméra, a twin-motor cargo UAV with a retractable main landing gear and a V-tail: 5.2 kg maximum takeoff mass, 40% payload fraction, sized for a 40 m takeoff and a 35 m/s top speed.</p>
-      <div class="actions">
-        <a class="btn" href="papers/FlyMi_2026_Hemera_ACC_Technical_Report.pdf">PDF</a>
-      </div>
-    </div>
-  </article>
-
-  <h2>Personal project</h2>
-
-  <!-- 4. F1 paper -->
-  <article class="flip last">
-    <figure>
-      <div class="stack">
-        <a href="img/f1-floor-pressure.jpg"><img src="img/f1-floor-pressure.jpg" alt="Pressure distribution on a 2016 Formula 1 car fitted with floor vanes" loading="lazy"></a>
-        <a href="img/f1-floor-vanes.jpg"><img src="img/f1-floor-vanes.jpg" alt="Detail of the floor vanes modeled in CATIA" loading="lazy"></a>
-      </div>
-      <figcaption>Pressure distribution on the car with the floor vanes; detail of the vanes.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Research paper · September 2025 · 29 pages</p>
-      <h3>Improving the Downforce of a Flat-Floor Formula 1 Car</h3>
-      <p class="authors">N. Pattofatto · Independent project</p>
-      <p class="role"><strong>My role.</strong> Sole author of an independent study, done in the summer after my first year of the BSc, after a first OpenFOAM course (CFD Direct) and the Formula 1 Aerodynamics Program (Aero CAP, Motorsport Engineer). Invited to present it at the Aero CAP Round Table, an online webinar open to recruiters and students, in October 2025.</p>
-      <p class="abstract">Floor vanes that use the flow entering under a 2016 flat-floor Formula 1 car: they create low-pressure regions beneath the floor and push the front-wheel wake outboard, keeping its losses away from the diffuser. I developed them in OpenFOAM on the open-source PERRINN car, then modeled the final geometry in 3DEXPERIENCE CATIA and ran it on Bramble CFD.</p>
-      <p class="results"><strong>Results.</strong> Two sets of three vanes raised the downforce coefficient from 2.964 to 3.348, about 13%, for under 2% more drag (1.157 to 1.177). A second vane set, better aligned with the flow, gave no further downforce, and the one run with a curled flap at the floor edge lost downforce. With only three final runs, I could not establish whether a different flap would help.</p>
-      <div class="actions">
-        <a class="btn" href="papers/Pattofatto_2025_F1_flat_floor_downforce.pdf">Paper (PDF)</a>
-        <a class="btn secondary" href="papers/Pattofatto_2025_F1_flat_floor_webinar_slides.pdf">Webinar slides</a>
-      </div>
-    </div>
-  </article>
-
-  <h2>Outreach and recruitment</h2>
-
-  <!-- Outreach -->
-  <article class="last">
-    <figure>
-      <a href="img/outreach-stand.jpg"><img src="img/outreach-stand.jpg" alt="Fly-Mi stand with posters and aircraft on display" loading="lazy"></a>
-      <figcaption>The Fly-Mi stand, September 2026.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Fly-Mi EUROAVIA Milano · 2026</p>
-      <h3>Presenting the team and building the department</h3>
-      <p class="role"><strong>My role.</strong> As Head of Aerodynamics, in my third year of the BSc, I present Fly-Mi to other students and run the recruitment of my department: at the team's stands at university fairs, in recruitment talks to classes of more than 100 BSc and MSc students, and to high-school students at the DAER summer school.</p>
-      <p class="results"><strong>Results.</strong> In 2026 the team received a record 124 applications, 62 of them to Aerodynamics. I selected 12 new members through a written test and interviews, then trained new and existing members in OpenFOAM: workshops open to all departments, followed by work in pairs or one to one.</p>
-    </div>
-  </article>
-
-  <h2>Courses and certificates</h2>
-
-  <!-- 5. CFD Direct, Essential CFD -->
-  <article class="cert">
-    <figure>
-      <a href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf"><img src="img/cert-cfddirect-essential.jpg" alt="Certificate of completion, OpenFOAM: Essential CFD, CFD Direct, 23 to 25 June 2025" loading="lazy"></a>
-    </figure>
-    <div>
-      <p class="kicker">June 2025 · CFD Direct · live online</p>
-      <h3>OpenFOAM: Essential CFD</h3>
-      <p class="abstract">A three-day course by CFD Direct, the company of OpenFOAM's core developers, on the general operation of OpenFOAM: meshing, case setup, running and post-processing a simulation. I took it before starting the Formula 1 study above.</p>
-      <div class="actions">
-        <a class="btn secondary" href="papers/CFDDirect_2025_OpenFOAM_Essential_CFD_certificate.pdf">Certificate (PDF)</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- 6. Motorsport Engineer, Aero CAP -->
-  <article class="cert">
-    <figure>
-      <a href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf"><img src="img/cert-aerocap.jpg" alt="Certificate of completion, Aerodynamics Career Accelerator Program, Motorsport Engineer, issued 12 September 2025" loading="lazy"></a>
-    </figure>
-    <div>
-      <p class="kicker">Summer 2025 · Motorsport Engineer · six weeks</p>
-      <h3>Aerodynamics Career Accelerator Program (Aero CAP)</h3>
-      <p class="abstract">A Formula 1 aerodynamics course taught by David Felis, former Haas and Williams F1 aerodynamicist: performance metrics, aero maps, underfloor and wheel-wake management, with CATIA 3DEXPERIENCE for design and Bramble CFD for simulation. I used both tools in the Formula 1 study above.</p>
-      <div class="actions">
-        <a class="btn secondary" href="papers/MotorsportEngineer_2025_AeroCAP_certificate.pdf">Certificate (PDF)</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- 7. CFD Direct, Applied CFD -->
-  <article class="cert last">
-    <figure>
-      <a href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf"><img src="img/cert-cfddirect-applied.jpg" alt="Certificate of completion, OpenFOAM: Applied CFD, CFD Direct, 24 to 26 September 2025" loading="lazy"></a>
-    </figure>
-    <div>
-      <p class="kicker">September 2025 · CFD Direct · live online</p>
-      <h3>OpenFOAM: Applied CFD</h3>
-      <p class="abstract">The follow-up course, on applying OpenFOAM to more complex cases: multiphase (VoF), compressible and thermal flows, conjugate heat transfer, dynamic meshes and Lagrangian particles. I took it before the Heméra campaign began in November 2025.</p>
-      <div class="actions">
-        <a class="btn secondary" href="papers/CFDDirect_2025_OpenFOAM_Applied_CFD_certificate.pdf">Certificate (PDF)</a>
-      </div>
-    </div>
-  </article>
-
-  <footer>Last updated December 2026</footer>
-
+</div>
 </main>
 
 <script>
