@@ -86,18 +86,27 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .pair img { aspect-ratio: 4 / 5; object-fit: cover; }
 
-  /* Build strip: photos between the reports */
-  .strip { padding: 30px 0 34px; border-bottom: 1px solid var(--line); }
-  .strip .kicker { margin-bottom: 2px; }
-  .strip h3 { font: 600 1.1rem/1.3 var(--serif); margin: 0 0 14px; }
-  .strip-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .strip-grid img { aspect-ratio: 1 / 1; object-fit: cover; }
-  .strip-grid a:hover img, .pair a:hover img, .stack a:hover img { border-color: var(--accent); }
+  /* Heméra entry: wider picture column with the build photos */
+  article.feature { grid-template-columns: 1fr 1fr; }
+  .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .build-grid img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .build-grid .wide { grid-column: span 2; }
+  .build-grid .wide img { aspect-ratio: 2.06 / 1; }
+  .build-grid a:hover img, .pair a:hover img, .stack a:hover img { border-color: var(--accent); }
 
-  /* Embedded video (YouTube, muted autoplay loop) */
-  .yt-clip { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; border: 1px solid var(--line); }
-  .yt-clip iframe { width: 100%; height: 100%; display: block; border: 0; }
-  .yt-clip.off { display: none; }
+  /* Flight clip under the header photo: own video file if present, otherwise a link to the livestream */
+  .clip { position: relative; margin-top: 12px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; border-radius: 0; }
+  .clip video { display: none; }
+  .clip.has-video video { display: block; }
+  .clip.has-video .clip-link { display: none; }
+  .clip-link { position: absolute; inset: 0; color: #fff; }
+  .clip-link:hover { text-decoration: none; }
+  .clip-link img { position: absolute; inset: 0; }
+  .clip-play { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.9); }
+  .clip-play::after { content: ""; position: absolute; left: 21px; top: 15px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+  .clip-link:hover .clip-play { background: rgba(31,95,139,.85); }
+  .clip-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 0.8rem; line-height: 1.35; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
   figure { margin: 0; }
   figure img {
     display: block; width: 100%; height: auto;
@@ -138,12 +147,10 @@
     main { padding-top: 40px; }
     header { grid-template-columns: 1fr; gap: 20px; }
     header h1 { font-size: 1.9rem; }
-    article, article.flip, article.cert { grid-template-columns: 1fr; gap: 16px; }
+    article, article.flip, article.feature, article.cert { grid-template-columns: 1fr; gap: 16px; }
     article.flip > figure { order: 0; }
     article.cert figure { max-width: 260px; }
-    .strip-grid { grid-template-columns: repeat(2, 1fr); }
-    .strip-grid figure:last-child { grid-column: span 2; }
-    .strip-grid figure:last-child img { aspect-ratio: 2 / 1; }
+    article.feature { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -161,21 +168,33 @@
     </ul>
     </div>
     <figure>
-      <a href="img/nico-stand.jpg"><img src="img/nico-stand.jpg" alt="Niccolò Pattofatto at a Fly-Mi stand with the aircraft O.L.I.V.I.A. and Heméra"></a>
+      <a href="img/nico_stand.JPEG"><img src="img/nico_stand.JPEG" alt="Niccolò Pattofatto at a Fly-Mi stand with the aircraft O.L.I.V.I.A. and Heméra"></a>
       <figcaption>At a Fly-Mi stand with O.L.I.V.I.A. (left) and Heméra (right), September 2026.</figcaption>
+      <div class="clip" id="acc-clip">
+        <video muted loop playsinline preload="none" poster="img/hemera-flight.jpg" aria-label="Heméra flying at the Air Cargo Challenge 2026"></video>
+        <a class="clip-link" href="https://www.youtube.com/watch?v=9HWKb_E5wDY&amp;t=24599s" target="_blank" rel="noopener">
+          <img src="img/hemera-flight.jpg" alt="Heméra in flight at the Air Cargo Challenge 2026">
+          <span class="clip-play" aria-hidden="true"></span>
+          <span class="clip-label">Heméra's competition flight at the Air Cargo Challenge 2026, Stuttgart · watch on the organisers' livestream (YouTube)</span>
+        </a>
+      </div>
     </figure>
   </header>
 
   <h2>Technical reports</h2>
 
-  <!-- 1. Heméra CFD report -->
-  <article>
+  <!-- 1. Heméra CFD report: CFD and the aircraft it shaped -->
+  <article class="feature">
     <figure>
-      <div class="stack">
-        <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
-        <a href="img/hemera-flight.jpg"><img src="img/hemera-flight.jpg" alt="Heméra in flight" loading="lazy"></a>
+      <a href="img/hemera-cfd-cruise.jpg"><img src="img/hemera-cfd-cruise.jpg" alt="Surface pressure distribution on the Heméra aircraft at the cruise design point, from an OpenFOAM RANS simulation" loading="lazy"></a>
+      <div class="build-grid">
+        <a class="wide" href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Niccolò Pattofatto and two Fly-Mi members working on Heméra in the DAER lab" loading="lazy"></a>
+        <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly in the lab" loading="lazy"></a>
+        <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
+        <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
+        <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
       </div>
-      <figcaption>Surface pressure distribution on Heméra at the cruise design point; the aircraft in flight.</figcaption>
+      <figcaption>Surface pressure on Heméra at the cruise design point. Below, building the aircraft in spring 2026: assembly in the DAER lab, a wing tip section, the fuselage lay-up and vacuum bagging.</figcaption>
     </figure>
     <div>
       <p class="kicker">Technical report · October 2026 · 61 pages</p>
@@ -189,34 +208,6 @@
       </div>
     </div>
   </article>
-
-  <!-- Build strip: Heméra from CFD to carbon fibre -->
-  <section class="strip">
-    <p class="kicker">Spring 2026 · clean room and DAER experimental lab</p>
-    <h3>Heméra: from the simulations to the carbon-fibre aircraft</h3>
-    <div class="strip-grid">
-      <figure>
-        <a href="img/build-fuselage-layup.jpg"><img src="img/build-fuselage-layup.jpg" alt="Carbon-fibre fuselage skin being laid up in the mould" loading="lazy"></a>
-        <figcaption>Fuselage lay-up.</figcaption>
-      </figure>
-      <figure>
-        <a href="img/build-vacuum-bag.jpg"><img src="img/build-vacuum-bag.jpg" alt="Carbon-fibre part under vacuum bag before curing" loading="lazy"></a>
-        <figcaption>Vacuum bagging before the cure.</figcaption>
-      </figure>
-      <figure>
-        <a href="img/build-wing-tip.jpg"><img src="img/build-wing-tip.jpg" alt="Carbon-fibre wing tip section on the lab bench" loading="lazy"></a>
-        <figcaption>Wing tip section.</figcaption>
-      </figure>
-      <figure>
-        <a href="img/build-hemera-assembly.jpg"><img src="img/build-hemera-assembly.jpg" alt="Heméra's fuselage and wing during assembly in the lab" loading="lazy"></a>
-        <figcaption>Fuselage and wing in assembly.</figcaption>
-      </figure>
-      <figure>
-        <a href="img/build-team-lab.jpg"><img src="img/build-team-lab.jpg" alt="Three Fly-Mi members working on the aircraft in the DAER lab" loading="lazy"></a>
-        <figcaption>Assembly in the DAER lab.</figcaption>
-      </figure>
-    </div>
-  </section>
 
   <!-- 2. Runner report -->
   <article class="flip">
@@ -240,12 +231,11 @@
   <!-- 3. ACC 2026 technical report (team document) -->
   <article class="last">
     <figure>
-      <div class="yt-clip" id="acc-clip"><div id="acc-player"></div></div>
       <div class="pair">
         <a href="img/acc-hemera-landing.jpg"><img src="img/acc-hemera-landing.jpg" alt="Heméra landing at the Air Cargo Challenge 2026 in Stuttgart" loading="lazy"></a>
         <a href="img/flymi-team.jpg"><img src="img/flymi-team.jpg" alt="Members of Fly-Mi EUROAVIA Milano in a lecture hall" loading="lazy"></a>
       </div>
-      <figcaption>Heméra at the Air Cargo Challenge 2026, Stuttgart: a competition flight (organisers' livestream) and the landing; the Fly-Mi team.</figcaption>
+      <figcaption>Heméra landing at the Air Cargo Challenge 2026, Stuttgart; the Fly-Mi team.</figcaption>
     </figure>
     <div>
       <p class="kicker">Competition technical report · May 2026 · 34 pages</p>
@@ -353,29 +343,18 @@
 </main>
 
 <script>
-  // ACC 2026 clip: YouTube embed, muted autoplay, looped on the chosen interval.
-  // Set id (the part after "v=" in the YouTube link) and start/end in seconds.
-  const CLIP = { id: "9HWKb_E5wDY", start: 24599, end: 24629 };   // provisional: 6:49:59 to 6:50:29
-
+  // Flight clip: if video/acc2026-flight.mp4 is in the repository, it plays muted in a loop;
+  // otherwise the card links to the organisers' livestream on YouTube.
   (function () {
     const box = document.getElementById("acc-clip");
-    if (!CLIP.id || CLIP.id === "VIDEO_ID") { box.classList.add("off"); return; }
-    window.onYouTubeIframeAPIReady = function () {
-      new YT.Player("acc-player", {
-        videoId: CLIP.id,
-        host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, start: CLIP.start, end: CLIP.end },
-        events: {
-          onReady: e => { e.target.mute(); e.target.playVideo(); },
-          onStateChange: e => {
-            if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(CLIP.start, true); e.target.playVideo(); }
-          }
-        }
-      });
-    };
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(s);
+    const v = box.querySelector("video");
+    const src = "video/acc2026-flight.mp4";
+    fetch(src, { method: "HEAD" }).then(r => {
+      if (!r.ok) return;
+      v.src = src; v.preload = "auto"; v.autoplay = true;
+      box.classList.add("has-video");
+      v.play().catch(() => {});
+    }).catch(() => {});
   })();
 </script>
 </body>
