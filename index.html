@@ -108,6 +108,14 @@
   .paper figure a + a { margin-top: 12px; }
   .paper figure img { width: 100%; height: auto; }
   .paper figure img.cover { aspect-ratio: 16 / 10; object-fit: cover; }
+  .mf-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; margin-top: 8px; align-items: start; }
+  #multifidelity .paper { border-bottom: 0; padding-bottom: 0; }
+  .paper figure a.mf-bars { margin-top: 28px; }
+  .mf-figs figure { margin: 0; }
+  .mf-figs figure a { display: block; background: var(--frame); border-radius: 2px; overflow: hidden; }
+  .mf-figs img { width: 100%; height: auto; display: block; }
+  .mf-figs figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  @media (max-width: 900px) { .mf-figs { grid-template-columns: 1fr; gap: 24px; } }
   .mf-diagram { background: var(--frame); border-radius: 2px; padding: 18px 14px; }
   .mf-diagram svg { display: block; width: 100%; height: auto; }
   .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
@@ -283,16 +291,29 @@
             </svg>
           </div>
           <figcaption>Structure of the model. Each low-fidelity solver is corrected toward the RANS, and the two corrections are fused with an uncertainty band.</figcaption>
+          <a class="mf-bars" href="img/mf-errors.png"><img src="img/mf-errors.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
+          <figcaption>Mean error against RANS over the 30 lift and 29 drag points of the three wings, each predicted from the other two.</figcaption>
         </figure>
         <div class="body">
           <p class="meta">Own project, 2026, in progress</p>
           <h3>Correcting Low-Fidelity Solvers toward RANS with Gaussian Processes</h3>
           <p class="authors">N. Pattofatto</p>
           <p class="text"><strong>My role.</strong> Own project, started because the low-fidelity solvers of the team were far from the CFD in value while their trends resembled it. I built the model and its database from the RANS simulations of Iris, Fly-Mi's aircraft for the 2026–2027 season.</p>
-          <p class="text">Starting from the autoregressive Gaussian-process form used by Mukhopadhaya et al., Flow5 and DATCOM are each corrected toward fully turbulent RANS, and the two corrected predictions are fused into one, with an uncertainty band. The database is 30 RANS cases on four configurations of three Iris wings, which differ in setting angle, area and twist.</p>
-          <p class="text"><strong>Results.</strong> Three wings, each predicted from the other two: 1.2% mean error in lift and 1.7% in drag, 97% of the cases inside the ±2σ band. On Heméra, a different wing at a different Reynolds number, the model missed lift and drag and its band did not cover the CFD: the band depends only on the solvers' integrated coefficients and the angle of attack. Whether the low-fidelity solution of a new design can tell how far its correction can be trusted is the question I want to work on next. Errors are relative to the RANS, whose own accuracy is not known.</p>
+          <p class="text">A RANS case of Iris takes hours on 112 cores; Flow5 and DATCOM run in seconds but miss lift and drag by 12–20% on average. Their errors are regular, though: the points of different wings fall on the same curves. The model learns that error from the wings that already have RANS and removes it from a new wing, with an uncertainty band.</p>
+          <p class="text">Each solver is corrected separately, as CFD = ρ · solver + δ, where δ is a Gaussian process: a regression that returns a mean and an uncertainty that grows away from the data. Lift is corrected as a function of the solver's own lift coefficient, which already summarises angle and geometry; drag through a scaling that varies linearly with the angle seen by the wing, plus a residual. The two corrected solvers are fused with weights set by their uncertainty, and their disagreement widens the band. A last term, calibrated by predicting each wing from the others, covers the error a new wing brings of its own. The database is 30 RANS cases on four configurations of three Iris wings, which differ in setting angle, area and twist.</p>
+          <p class="text"><strong>Results.</strong> Three wings, each predicted from the other two: 1.2% mean error in lift and 1.7% in drag, against 5.0% and 3.8% when the RANS of the other wings is simply interpolated in angle; 97% of the RANS values fall inside the ±2σ band. On Heméra, a different wing at a different Reynolds number, the model missed lift and drag and its band did not cover the CFD: the band depends only on the solvers' integrated coefficients and the angle of attack. Whether the low-fidelity solution of a new design can tell how far its correction can be trusted is the question I want to work on next. Errors are relative to the RANS, whose own accuracy is not known.</p>
         </div>
       </article>
+      <div class="mf-figs">
+        <figure>
+          <a href="img/mf-cl-alpha.png"><img src="img/mf-cl-alpha.png" alt="Lift coefficient of the iteration-12 wing against angle: raw Flow5 and DATCOM curves above the RANS points, the model curve with its uncertainty band through them" loading="lazy"></a>
+          <figcaption>Lift curve of the wing of design iteration 12, predicted only from the other two wings: none of its RANS points enters the model. Flow5 stops where its viscous analysis does not converge.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/mf-polar.png"><img src="img/mf-polar.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
+          <figcaption>Drag polar of the same wing. The crosses on the model are ±2σ on lift and drag.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Papers -->
