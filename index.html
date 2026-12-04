@@ -108,7 +108,7 @@
   .paper figure a + a { margin-top: 12px; }
   .paper figure img { width: 100%; height: auto; }
   .paper figure img.cover { aspect-ratio: 16 / 10; object-fit: cover; }
-  .mf-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; margin-top: 8px; align-items: start; }
+  .mf-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 8px; align-items: start; }
   #multifidelity .paper { border-bottom: 0; padding-bottom: 0; }
   .paper figure a.mf-bars { margin-top: 28px; }
   .mf-figs figure { margin: 0; }
@@ -116,6 +116,11 @@
   .mf-figs img { width: 100%; height: auto; display: block; }
   .mf-figs figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
   @media (max-width: 900px) { .mf-figs { grid-template-columns: 1fr; gap: 24px; } }
+  .stats { margin: 22px 0 0; border-top: 1px solid var(--rule); font-size: 0.86rem; }
+  .stats div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+  .stats dt { color: var(--muted); }
+  .stats dd { margin: 0; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stats-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
   .mf-diagram { background: var(--frame); border-radius: 2px; padding: 18px 14px; }
   .mf-diagram svg { display: block; width: 100%; height: auto; }
   .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
@@ -269,6 +274,37 @@
 
   <main>
 
+
+    <!-- Mesh tuner -->
+    <section id="meshing">
+      <h2>Automatic mesh refinement</h2>
+      <article class="paper">
+        <figure>
+          <a href="img/iris-yplus.jpg"><img src="img/iris-yplus.jpg" alt="Wall y+ on Iris with its motor mounts and propellers, colour scale 0 to 10, almost all the surface at the low end" loading="lazy"></a>
+          <figcaption>Wall y+ on Iris with its motor mounts and propellers, from a RANS run on a mesh set entirely by the tool. Scale from 0 to 10: almost all the surface sits at the low end, with local peaks at the wing–fuselage junction and at scattered points.</figcaption>
+          <dl class="stats">
+            <div><dt>Mesh, half aircraft with motor mounts and wake region</dt><dd>51.8 million cells</dd></div>
+            <div><dt>First layer</dt><dd>30 µm, y+ ≈ 1</dd></div>
+            <div><dt>Layers kept, wing and fuselage</dt><dd>11.8 and 11.6 of 12</dd></div>
+            <div><dt>Layers kept, thin-stack zones</dt><dd>8.5–9 of 9</dd></div>
+            <div><dt>Stack thickness reached, every patch</dt><dd>98–99%</dd></div>
+            <div><dt>Quality check</dt><dd>0 failed faces; max skewness 3.98</dd></div>
+            <div><dt>Tool run time, fuselage with motor mounts</dt><dd>72 s</dd></div>
+          </dl>
+          <p class="stats-note">Mesh figures from a production mesh of Iris generated with the tool's settings, with no hand edits. The same 50-million-cell settings are used for the cases with propellers and their MRF rotating zone.</p>
+        </figure>
+        <div class="body">
+          <p class="meta">Mesh tool of the Fly-Mi CFD setup, October–December 2026, in use</p>
+          <h3>snappyTune: Mesh Refinement Set by the Geometry</h3>
+          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, directing LLM tools to write the code; members of the department helped extend it to the fuselage.</p>
+          <p class="text">snappyHexMesh, the OpenFOAM mesher, needs every refinement level, refinement strip and boundary-layer setting written by hand for each geometry. For Heméra I did that myself, case by case. With twenty people and new geometries every week, that step had to go. snappyTune reads the surface of the aircraft, cuts every wing and tail panel into sections normal to its span, and measures on each section the leading-edge radius, the trailing-edge thickness and the control-surface hinges. From those it writes the refinement levels and strips, the prism-layer stack, the force groups of each component and, when a propeller is present, its rotating zone and slipstream refinement. It runs inside the launch command, so nobody edits the mesh dictionary.</p>
+          <p class="text">The hard part was the prism layers, the thin cells along the wall that resolve the boundary layer: the first Iris meshes kept only part of them. I traced two mechanisms. A wall face of size h on a radius R is warped by about h²/8R; once that exceeds about a fifth of the first-layer height, the first-layer cells invert and the mesher removes them, which empties the leading edge. And every jump in refinement level made the layer stack step, and it collapsed at the step. The tool now designs the wall levels and the stack together: one stack height for the whole aircraft, and each facet refined until the warp falls below the limit. Surfaces tilted against the grid, such as the V-tail, the fillets and the motor mounts, get a thinner stack with the same first layer, so the wall resolution does not change where the full stack would collapse.</p>
+          <p class="text"><strong>Results.</strong> The tool is part of the baseline case the department launches: no refinement is written by hand. On a production mesh of Iris the full stack holds on wing and fuselage, the thin stack holds where the full one used to collapse, and no face fails the quality check; the figures are on the left. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
+        </div>
+      </article>
+    </section>
+
     <!-- Multi-fidelity model -->
     <section id="multifidelity">
       <h2>Multi-fidelity model</h2>
@@ -291,9 +327,7 @@
             </svg>
           </div>
           <figcaption>Structure of the model. Each low-fidelity solver is corrected toward the RANS, and the two corrections are fused with an uncertainty band.</figcaption>
-          <a class="mf-bars" href="img/mf-errors.png"><img src="img/mf-errors.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
-          <figcaption>Mean error against RANS over the 30 lift and 29 drag points of the three wings, each predicted from the other two.</figcaption>
-        </figure>
+                  </figure>
         <div class="body">
           <p class="meta">Own project, 2026, in progress</p>
           <h3>Correcting Low-Fidelity Solvers toward RANS with Gaussian Processes</h3>
@@ -312,6 +346,10 @@
         <figure>
           <a href="img/mf-polar.png"><img src="img/mf-polar.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
           <figcaption>Drag polar of the same wing. The crosses on the model are ±2σ on lift and drag.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/mf-errors.png"><img src="img/mf-errors.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
+          <figcaption>Mean error against RANS over the 30 lift and 29 drag points of the three wings, each predicted from the other two.</figcaption>
         </figure>
       </div>
     </section>
