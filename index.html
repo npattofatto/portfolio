@@ -61,6 +61,19 @@
   .hero figure img { flex: 1 1 0; min-height: 0; width: 100%; height: 0; object-fit: cover; object-position: center 40%; border-radius: 2px; }
   .hero figcaption, .tile figcaption, .shot figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
+
+  /* ---------- Fleet strip: the three aircraft, side views to the same scale ---------- */
+  .fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-items: end; padding: 8px 0 40px; margin: 0; }
+  .fleet a { display: flex; flex-direction: column; align-items: center; color: var(--body); }
+  .fleet a:hover { text-decoration: none; }
+  .fleet img { height: auto; opacity: .85; transition: opacity .2s; }
+  .fleet a:hover img, .fleet a:focus-visible img { opacity: 1; }
+  .fleet .name { margin-top: 14px; color: var(--ink); font-weight: 500; }
+  .fleet .when { font-size: .8rem; color: var(--muted); }
+  .fleet a:hover .name { color: var(--accent); }
+  @media (max-width: 720px) { .fleet { grid-template-columns: 1fr; gap: 28px; } .fleet a { padding: 0 8%; } }
+  @media (prefers-reduced-motion: reduce) { .fleet img { transition: none; } }
+
   /* ---------- Photo band under the hero ---------- */
   .band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 8px; }
   .tile { margin: 0; }
@@ -280,6 +293,13 @@
     </figure>
   </header>
 
+  <!-- Fleet: the three aircraft, side views to the same scale -->
+  <nav class="fleet" aria-label="Aircraft">
+    <a href="#olivia"><img src="img/fleet-olivia.png" style="width:100%" alt="O.L.I.V.I.A., side view"><span class="name">O.L.I.V.I.A.</span><span class="when">2024–2025</span></a>
+    <a href="#hemera"><img src="img/fleet-hemera.png" style="width:83.4%" alt="Heméra, side view"><span class="name">Heméra</span><span class="when">2025–2026</span></a>
+    <a href="#meshing"><img src="img/fleet-iris.png" style="width:95.8%" alt="Iris, side view"><span class="name">Iris</span><span class="when">2026–2027, in design</span></a>
+  </nav>
+
   <!-- Photo band: Heméra, from the lab to the competition -->
   <div class="band">
     <figure class="tile" id="acc-clip">
@@ -485,7 +505,7 @@
 
 
     <!-- Building Heméra -->
-    <section>
+    <section id="hemera">
       <h2>Building Heméra</h2>
       <p class="section-note">Carbon-fibre parts laminated in a clean room and assembled in the DAER experimental lab at Politecnico di Milano, spring 2026.</p>
       <div class="row3">
@@ -505,7 +525,7 @@
     </section>
 
     <!-- O.L.I.V.I.A. -->
-    <section>
+    <section id="olivia">
       <h2>O.L.I.V.I.A., 2024–2025</h2>
       <p class="section-note">Fly-Mi's autonomous humanitarian-aid UAV for the IMechE UAS Challenge 2025: a 2.5 kg payload dropped by parachute, 7 kg maximum take-off mass, 10 m take-off and 20 m landing. Third overall on the team's first participation, and the Safety Award.</p>
       <p class="section-note"><strong>My role.</strong> In my first year, I selected and optimised the airfoils (XFOIL, Xoptfoil2), designed the wing (XFLR5) and ran the Ansys Fluent polars.</p>
