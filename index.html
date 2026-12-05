@@ -62,17 +62,34 @@
   .hero figcaption, .tile figcaption, .shot figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
 
-  /* ---------- Fleet strip: the three aircraft, side views to the same scale ---------- */
-  .fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-items: end; padding: 8px 0 40px; margin: 0; }
-  .fleet a { display: flex; flex-direction: column; align-items: center; color: var(--body); }
-  .fleet a:hover { text-decoration: none; }
-  .fleet img { height: auto; opacity: .85; transition: opacity .2s; }
-  .fleet a:hover img, .fleet a:focus-visible img { opacity: 1; }
-  .fleet .name { margin-top: 14px; color: var(--ink); font-weight: 500; }
-  .fleet .when { font-size: .8rem; color: var(--muted); }
-  .fleet a:hover .name { color: var(--accent); }
-  @media (max-width: 720px) { .fleet { grid-template-columns: 1fr; gap: 28px; } .fleet a { padding: 0 8%; } }
-  @media (prefers-reduced-motion: reduce) { .fleet img { transition: none; } }
+  /* ---------- Timeline: the aircraft I have worked on, side views to the same scale ---------- */
+  .timeline { list-style: none; margin: 0 0 22px; padding: 0; }
+  .timeline li { position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: 173px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .timeline li:first-child::before { top: 50%; }
+  .timeline li:last-child::before { bottom: 50%; }
+  .timeline a { display: grid; grid-template-columns: 150px 92px 1fr; align-items: center; column-gap: 20px; padding: 5px 0; color: var(--body); }
+  .timeline a:hover { text-decoration: none; }
+  .timeline img { opacity: .85; transition: opacity .2s; }
+  .timeline a:hover img, .timeline a:focus-visible img { opacity: 1; }
+  .timeline .year { position: relative; padding-left: 18px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .timeline .year::before { content: ""; position: absolute; left: -1px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--accent); }
+  .timeline li:last-child .year::before { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .timeline .name { display: block; color: var(--ink); font-weight: 500; line-height: 1.35; }
+  .timeline .role { display: block; font-size: .85rem; color: var(--muted); line-height: 1.4; }
+  .timeline a:hover .name { color: var(--accent); }
+  @media (max-width: 720px) {
+    .timeline li::before { left: 3px; }
+    .timeline li:first-child::before { top: 50%; }
+    .timeline li:last-child::before { bottom: 50%; height: auto; }
+    .timeline a { grid-template-columns: 1fr 112px; grid-template-areas: "year img" "text img"; column-gap: 14px; row-gap: 0; padding: 8px 0 8px 20px; }
+    .timeline img { grid-area: img; width: 100%; height: auto; justify-self: end; }
+    .timeline .year { grid-area: year; padding-left: 0; font-size: .8rem; }
+    .timeline .year::before { left: -20px; top: 50%; }
+    .timeline a > span:last-child { grid-area: text; }
+    .hero .links { flex-wrap: wrap; row-gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .timeline img { transition: none; } }
 
   /* ---------- Photo band under the hero ---------- */
   .band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 8px; }
@@ -280,6 +297,12 @@
       <h1>Niccolò Pattofatto</h1>
       <p class="role">BSc Aerospace Engineering, Politecnico di Milano. Head of Aerodynamics, Fly-Mi EUROAVIA Milano.</p>
       <p class="intro">Third-year Aerospace Engineering student at Politecnico di Milano (29.64/30, Top Freshmen Award), focused on computational aerodynamics and multi-fidelity modeling. I taught myself CFD, brought it into the design loop of Fly-Mi, a 100-member student UAV team, by building an automated pipeline, and took it from my laptop to Italy's national supercomputing center as Principal Investigator. Fly-Mi has been my ground for research, design, teamwork and leadership; I now lead its Aerodynamics Department.</p>
+      <!-- Timeline: the Fly-Mi aircraft I have worked on, side views to the same scale -->
+      <ol class="timeline" aria-label="Fly-Mi aircraft I have worked on">
+      <li><a href="#olivia"><img src="img/fleet-olivia.png" width="150" height="61" alt="O.L.I.V.I.A., side view"><span class="year">2024–2025</span><span><span class="name">O.L.I.V.I.A.</span><span class="role">Aerodynamicist</span></span></a></li>
+      <li><a href="#papers"><img src="img/fleet-hemera.png" width="125" height="35" alt="Heméra, side view"><span class="year">2025–2026</span><span><span class="name">Heméra</span><span class="role">Aerodynamicist, leading CFD</span></span></a></li>
+      <li><a href="#meshing"><img src="img/fleet-iris.png" width="144" height="34" alt="Iris, side view"><span class="year">2026–2027</span><span><span class="name">Iris</span><span class="role">Head of Aerodynamics and board member</span></span></a></li>
+      </ol>
       <ul class="links">
         <li><a href="mailto:niccolopattofatto@yahoo.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/niccolo-pattofatto">LinkedIn</a></li>
@@ -292,13 +315,6 @@
       <figcaption>With O.L.I.V.I.A. (left) and Heméra (right), Fly-Mi's 2025 and 2026 aircraft.</figcaption>
     </figure>
   </header>
-
-  <!-- Fleet: the three aircraft, side views to the same scale -->
-  <nav class="fleet" aria-label="Aircraft">
-    <a href="#olivia"><img src="img/fleet-olivia.png" style="width:100%" alt="O.L.I.V.I.A., side view"><span class="name">O.L.I.V.I.A.</span><span class="when">2024–2025</span></a>
-    <a href="#hemera"><img src="img/fleet-hemera.png" style="width:83.4%" alt="Heméra, side view"><span class="name">Heméra</span><span class="when">2025–2026</span></a>
-    <a href="#meshing"><img src="img/fleet-iris.png" style="width:95.8%" alt="Iris, side view"><span class="name">Iris</span><span class="when">2026–2027, in design</span></a>
-  </nav>
 
   <!-- Photo band: Heméra, from the lab to the competition -->
   <div class="band">
