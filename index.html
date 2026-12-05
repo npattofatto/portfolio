@@ -320,6 +320,7 @@
               <div class="pv-steps" role="tablist" aria-label="What the view shows">
                 <button type="button" class="pv-step is-on" data-step="0" role="tab" aria-selected="true">Patches and layer stack</button>
                 <button type="button" class="pv-step" data-step="1" role="tab" aria-selected="false">Refinement surfaces</button>
+                <button type="button" class="pv-step" data-step="2" role="tab" aria-selected="false">Winglets</button>
               </div>
               <ul class="pv-legend" id="pv-legend"></ul>
             </div>
@@ -735,89 +736,118 @@ async function start() {
   catch (e) { msg.textContent = 'The 3D view needs WebGL.'; return; }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const NAMES = { wing: 'Wing', fuse: 'Fuselage', tail: 'V-tail', motor_mount: 'Motor mounts' };
-  const ZONES = ['wing_root', 'wing_tip', 'fuse_jn', 'fuse_aft', 'wing_nac'];
   const BASE_COL = { wing: '#4b5463', fuse: '#5a6372', tail: '#626e84', motor_mount: '#8a94a3' };
   const PLAT = '#b4ccf2', CHAMP = '#d9b98a', BASE = '#4a525e';
   const THIN = ['tail', 'motor_mount', 'fuse_aft', 'wing_root', 'wing_nac', 'wing_tip', 'fuse_jn'];
-  const OVER = { warp: [CHAMP, 'Warp zones, level 10'], tail0_LE: [PLAT, 'V-tail leading edge and junction, level 10'],
-                 tail1_LE: [PLAT, null], junction: [PLAT, null] };
+  const OVER = { warp: CHAMP, tail0_LE: PLAT, tail1_LE: PLAT, junction: PLAT };
+  const LEGENDS = [
+    [[BASE_COL.wing, 'Full stack, 12 layers'], [PLAT, 'Thin stack, 9 layers']],
+    [[CHAMP, 'Warp zones, level 10'], [PLAT, 'V-tail leading edge and junction, level 10']],
+    [[BASE_COL.wing, 'Wing'], [PLAT, 'Winglet, own levels and stack'], [CHAMP, 'Winglet refinement, levels 11–12']]];
   const CAPS = [
     'Each component is its own patch and force group; the zones the tool adds (wing root and tips, around the motor mounts, the junctions, the aft fuselage) and the surfaces tilted against the grid get a thin layer stack with the same first cell. Drag to rotate.',
-    'Refinement surfaces written by snappyTune: where the leading-edge radius or the curvature would warp the first cell, along the V-tail leading edge and at the tail junction, the mesh is refined to level 10. Drag to rotate.'];
+    'Refinement surfaces written by snappyTune: where the leading-edge radius or the curvature would warp the first cell, along the V-tail leading edge and at the tail junction, the mesh is refined to level 10. Drag to rotate.',
+    'The wing with winglets, shown alone. snappyTune cuts each winglet off the wing as a component with its own force group, refines it further as the leading-edge radius shrinks towards the tip, adds a trailing-edge strip of its own and gives it a thinner stack with the same first cell. Drag to rotate.'];
 
-  const buf = await (await fetch('img/iris-patches.bin')).arrayBuffer();
-  const hl = new DataView(buf).getUint32(0, true);
-  const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
-  const base = 4 + hl, lo = hdr.lo, sc = hdr.hi.map((h, i) => h - lo[i]), nv = hdr.nv;
-  const q = new Uint16Array(buf, base + hdr.po, nv * 3), pos = new Float32Array(nv * 3);
-  for (let i = 0; i < nv * 3; i++) pos[i] = lo[i % 3] + q[i] / 65535 * sc[i % 3];
-  const qn = new Int8Array(buf, base + hdr.no, nv * 3), nrm = new Float32Array(nv * 3);
-  for (let i = 0; i < nv * 3; i++) nrm[i] = qn[i] / 127;
-  const ntot = hdr.cats.reduce((t, c) => t + c.nt, 0);
-  const idx = hdr.i32 ? new Uint32Array(ntot * 3) : new Uint16Array(ntot * 3);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 50);
   camera.up.set(0, 0, 1);
   scene.add(new THREE.HemisphereLight(0xe6ecf5, 0x161b24, 1.1));
   const d1 = new THREE.DirectionalLight(0xffffff, 1.4); d1.position.set(-1.5, -2, 3); scene.add(d1);
   const d2 = new THREE.DirectionalLight(0xffffff, 0.5); d2.position.set(2, 2, 1); scene.add(d2);
-  const g = new THREE.BufferGeometry(), mats = [];
-  let k0 = 0;
-  hdr.cats.forEach((c, ci) => {
-    const src = hdr.i32 ? new Uint32Array(buf, base + hdr.io + c.io, c.nt * 3) : new Uint16Array(buf, base + hdr.io + c.io, c.nt * 3);
-    idx.set(src, k0); g.addGroup(k0, c.nt * 3, ci); k0 += c.nt * 3;
-    mats.push(new THREE.MeshStandardMaterial({ color: BASE, roughness: 0.68, metalness: 0.0, side: THREE.DoubleSide }));
-  });
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
-  g.setIndex(new THREE.BufferAttribute(idx, 1));
-  const mesh = new THREE.Mesh(g, mats); scene.add(mesh);
+  const world = new THREE.Group(); scene.add(world);
 
-  const scene_box = new THREE.Box3().setFromObject(mesh);
-  const c = scene_box.getCenter(new THREE.Vector3()), r = scene_box.getBoundingSphere(new THREE.Sphere()).radius;
-  scene.position.sub(c);
+  async function loadModel(url) {
+    const buf = await (await fetch(url)).arrayBuffer();
+    const hl = new DataView(buf).getUint32(0, true);
+    const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
+    const base = 4 + hl, lo = hdr.lo, sc = hdr.hi.map((h, i) => h - lo[i]), nv = hdr.nv;
+    const q = new Uint16Array(buf, base + hdr.po, nv * 3), pos = new Float32Array(nv * 3);
+    for (let i = 0; i < nv * 3; i++) pos[i] = lo[i % 3] + q[i] / 65535 * sc[i % 3];
+    const qn = new Int8Array(buf, base + hdr.no, nv * 3), nrm = new Float32Array(nv * 3);
+    for (let i = 0; i < nv * 3; i++) nrm[i] = qn[i] / 127;
+    const ntot = hdr.cats.reduce((t, c) => t + c.nt, 0);
+    const idx = hdr.i32 ? new Uint32Array(ntot * 3) : new Uint16Array(ntot * 3);
+    const g = new THREE.BufferGeometry(), mats = [];
+    let k0 = 0;
+    hdr.cats.forEach((c, ci) => {
+      const src = hdr.i32 ? new Uint32Array(buf, base + hdr.io + c.io, c.nt * 3) : new Uint16Array(buf, base + hdr.io + c.io, c.nt * 3);
+      idx.set(src, k0); g.addGroup(k0, c.nt * 3, ci); k0 += c.nt * 3;
+      mats.push(new THREE.MeshStandardMaterial({ color: BASE, roughness: 0.68, metalness: 0.0, side: THREE.DoubleSide }));
+    });
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const mesh = new THREE.Mesh(g, mats); world.add(mesh);
+    return { mesh, mats, cats: hdr.cats, targets: hdr.cats.map(() => new THREE.Color(BASE)) };
+  }
+
+  const air = await loadModel('img/iris-patches.bin');
+  const box = new THREE.Box3().setFromObject(air.mesh);
+  const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
+  world.position.copy(c).negate();
   const camDir = new THREE.Vector3(-0.87, -2.14, 1.21).normalize();
-  const fit = () => { const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect); const half = Math.min(THREE.MathUtils.degToRad(15), hf); camera.position.copy(camDir).multiplyScalar(0.7 * r / Math.sin(half)); };
+  const tipTarget = new THREE.Vector3(0.21, 1.47, 0.02).sub(c);              // right winglet
+  const tipDir = new THREE.Vector3(-0.75, -0.55, 0.45).normalize();
+  let wingModel = null, loadingWing = null;
+  const getWing = () => loadingWing || (loadingWing = loadModel('img/iris-winglet.bin').then(m => { m.mesh.visible = false; wingModel = m; return m; }));
+
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
   controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.45;
   msg.remove(); stage.appendChild(renderer.domElement);
 
-  const present = new Set(hdr.cats.map(c => c.patch));
+  const aim = { target: new THREE.Vector3(), pos: new THREE.Vector3() };
+  let moving = 0;
+  const homeDist = () => {
+    const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect);
+    return 0.7 * r / Math.sin(Math.min(THREE.MathUtils.degToRad(15), hf));
+  };
+  function frame(k, jump) {
+    if (k === 2) { aim.target.copy(tipTarget); aim.pos.copy(tipTarget).addScaledVector(tipDir, 0.85 * Math.max(1, 1.3 / camera.aspect)); }
+    else { aim.target.set(0, 0, 0); aim.pos.copy(camDir).multiplyScalar(homeDist()); }
+    if (jump) { controls.target.copy(aim.target); camera.position.copy(aim.pos); moving = 0; } else moving = 90;
+  }
   const colFor = (cat, k) => {
     if (k === 0) return THIN.includes(cat.patch) ? PLAT : (BASE_COL[cat.patch] || BASE);
-    return cat.ov ? OVER[cat.ov][0] : BASE;
+    if (k === 1) return cat.ov ? OVER[cat.ov] : BASE;
+    return cat.ov ? CHAMP : (cat.patch === 'winglet' ? PLAT : BASE_COL.wing);
   };
-  let targets = [];
-  function setStep(k, user) {
-    btns.forEach((b, i) => { b.classList.toggle('is-on', i === k); b.setAttribute('aria-selected', i === k); });
-    capEl.textContent = CAPS[k];
-    targets = hdr.cats.map(cat => new THREE.Color(colFor(cat, k)));
-    let leg = [];
-    if (k === 0) leg = [[BASE_COL.wing, 'Full stack, 12 layers'], [PLAT, 'Thin stack, 9 layers']];
-    if (k === 1) leg = Object.values(OVER).filter(v => v[1]).map(v => [v[0], v[1]]);
-    legendEl.innerHTML = leg.map(([col, t]) => `<li><i style="background:${col}"></i>${t}</li>`).join('');
+  let step = 0, auto = !reduce, last = performance.now();
+  async function setStep(k, user) {
     if (user) auto = false;
     step = k;
+    btns.forEach((b, i) => { b.classList.toggle('is-on', i === k); b.setAttribute('aria-selected', i === k); });
+    capEl.textContent = CAPS[k];
+    legendEl.innerHTML = LEGENDS[k].map(([col, t]) => `<li><i style="background:${col}"></i>${t}</li>`).join('');
+    if (k === 2) {
+      const w = await getWing(); if (step !== 2) return;
+      w.targets = w.cats.map(cat => new THREE.Color(colFor(cat, 2))); w.mats.forEach((m, i) => m.color.copy(w.targets[i]));
+      air.mesh.visible = false; w.mesh.visible = true;
+    } else {
+      air.targets = air.cats.map(cat => new THREE.Color(colFor(cat, k)));
+      air.mesh.visible = true; if (wingModel) wingModel.mesh.visible = false;
+    }
+    frame(k, false);
   }
-  let step = 0, auto = !reduce, last = performance.now();
   btns.forEach((b, i) => b.addEventListener('click', () => setStep(i, true)));
+  air.targets = air.cats.map(cat => new THREE.Color(colFor(cat, 0)));
+  air.mats.forEach((m, i) => m.color.copy(air.targets[i]));
   setStep(0, false);
-  mats.forEach((m, i) => m.color.copy(targets[i]));
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix(); fit();
+    camera.aspect = w / h; camera.updateProjectionMatrix(); frame(step, true);
   }
   new ResizeObserver(resize).observe(stage); resize();
   let visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   renderer.setAnimationLoop((t) => {
     if (!visible) return;
-    if (auto && t - last > 5200) { last = t; setStep((step + 1) % 2, false); }
-    mats.forEach((m, i) => m.color.lerp(targets[i], 0.08));
+    if (auto && t - last > 6000) { last = t; setStep((step + 1) % 3, false); }
+    air.mats.forEach((m, i) => m.color.lerp(air.targets[i], 0.08));
+    if (moving > 0) { controls.target.lerp(aim.target, 0.07); camera.position.lerp(aim.pos, 0.07); moving--; }
     controls.update(); renderer.render(scene, camera);
   });
 }
