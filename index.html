@@ -174,6 +174,58 @@
   .mf-figs img { width: 100%; height: auto; display: block; }
   .mf-figs figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
   @media (max-width: 900px) { .mf-figs { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* ---------- Iris: HPC figures, design campaign ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .kpis div { padding: 26px 24px 26px 0; }
+  .kpis div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .kpis b { display: block; font: 300 clamp(1.7rem, 2.6vw, 2.3rem)/1.1 var(--display); letter-spacing: -0.025em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpis span { display: block; margin-top: 8px; font-size: 0.86rem; line-height: 1.45; color: var(--muted); max-width: 30ch; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } .kpis div:nth-child(3) { padding-left: 0; border-left: 0; } .kpis div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+  .compare { position: relative; overflow: hidden; border-radius: 2px; background: #000; aspect-ratio: 1149 / 647; user-select: none; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .compare img.cmp-top { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .compare .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .compare .cmp-line::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 600 14px/34px var(--sans); text-align: center; letter-spacing: 2px; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .compare input:focus-visible + .cmp-line { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .compare .cmp-tag { position: absolute; top: 10px; font-size: 0.78rem; font-weight: 500; color: var(--ink); background: rgba(9, 12, 18, .72); padding: 3px 9px; border-radius: 2px; pointer-events: none; }
+  .compare .cmp-l { left: 10px; } .compare .cmp-r { right: 10px; }
+  .sub.design { padding-top: 40px; }
+  .design-intro { columns: 2; column-gap: 56px; max-width: 1180px; }
+  .design-intro p { break-inside: avoid; }
+  .study { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: start; padding: 36px 0; border-top: 1px solid var(--rule); margin-top: 32px; }
+  .study + .study { margin-top: 0; }
+  .study figure { margin: 0; }
+  .study figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .study-tabs { margin-bottom: 12px; }
+  .study-n { margin: 0 0 2px; font: 300 2rem/1 var(--display); color: var(--accent); }
+  .study h4 { font: 400 1.3rem/1.25 var(--display); letter-spacing: -0.015em; color: var(--ink); margin: 0 0 12px; }
+  .study .text { margin: 0 0 12px; }
+  .study .text strong { font-weight: 500; color: var(--ink); }
+  .study-chart { display: block; background: var(--frame); border-radius: 2px; overflow: hidden; }
+  .slot { display: flex; align-items: center; justify-content: center; text-align: center; aspect-ratio: 4 / 3; border: 1px dashed var(--line); border-radius: 2px; color: var(--muted); font-size: 0.85rem; padding: 12px; }
+  .slot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .slot-chart { aspect-ratio: 16 / 9; }
+  .mounts { margin-top: 14px; background: var(--frame); border-radius: 2px; padding: 18px; }
+  .mounts img { width: 100%; height: auto; }
+  .flow { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: f; }
+  .flow li { position: relative; border-top: 2px solid var(--accent); padding-top: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+  .flow b { display: block; font-weight: 500; color: var(--ink); font-size: 0.9rem; margin-bottom: 2px; }
+  .mini { width: 100%; border-collapse: collapse; margin: 6px 0 16px; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  .mini th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+  .mini td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); color: var(--body); }
+  .mini tr.best td { color: var(--accent); font-weight: 500; }
+  .lift-pair { display: grid; gap: 10px; }
+  .lift-pair a { display: block; background: #fff; border-radius: 2px; overflow: hidden; }
+  .lift-pair img { width: 100%; height: auto; }
+  @media (max-width: 900px) { .design-intro { columns: 1; } .study { grid-template-columns: 1fr; gap: 20px; } .study-text { order: -1; } .flow { grid-template-columns: 1fr; } }
+  .design-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; margin-top: 8px; align-items: start; }
+  .design-pair figure { margin: 0; }
+  .design-pair figure a { display: block; background: var(--frame); border-radius: 2px; overflow: hidden; }
+  .design-pair img { width: 100%; height: auto; }
+  .design-pair figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  @media (max-width: 900px) { .design-pair { grid-template-columns: 1fr; gap: 24px; } }
   .stats { margin: 22px 0 0; border-top: 1px solid var(--rule); font-size: 0.86rem; }
   .stats div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
   .stats dt { color: var(--muted); }
@@ -387,8 +439,113 @@
           <p class="chapter-role">Head of Aerodynamics and board member, 2026–2027</p>
         </div>
         <img src="img/fleet-iris.png" width="201" height="48" alt="" loading="lazy">
-        <p class="chapter-context">Fly-Mi's aircraft for the 2026–2027 season, now in design. I lead the Aerodynamics Department, twenty people, and sit on the team's board. My work this season: a tool that sets the CFD mesh from the geometry, a model that predicts RANS results from fast solvers, and the recruitment and training of the department.</p>
+        <p class="chapter-context">Fly-Mi's aircraft for the IMechE UAS Challenge 2027, now in design: a wildfire-response demonstrator that carries 4 kg of water and drops it on target, 9 kg at takeoff and 3 m in span, taking off and landing inside a 20 m square. I lead the Aerodynamics Department, twenty people, and sit on the team's board. My work this season: moving the department's CFD from laptops to HPC, a tool that sets the CFD mesh from the geometry, a model that predicts RANS results from fast solvers, and the recruitment and training of the department.</p>
       </header>
+
+      <div class="kpis" aria-label="Iris CFD on HPC in figures">
+        <div><b>105</b><span>converged RANS simulations of Iris so far, against 42 in Heméra's whole CFD campaign</span></div>
+        <div><b>50,000+</b><span>vCPU·hours on 112 cores, from the HPC sponsorship I raised</span></div>
+        <div><b>7 h → 45 min</b><span>a 16-million-cell case, on a laptop and on HPC</span></div>
+        <div><b>11 h</b><span>a 50-million-cell case, out of reach on a laptop</span></div>
+      </div>
+
+      <div class="sub design" id="design">
+        <p class="meta">Design studies on HPC, autumn 2026, in progress</p>
+        <h3>Iris on HPC: Wing–Fuselage Fillet, Winglets and Propeller Placement</h3>
+        <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+        <p class="lede">Three details of Iris settled on RANS: a fillet that shrinks the separation at the wing root, winglets that cut drag by 1.67%, and motor mounts placed by a mid-fidelity sweep checked in RANS.</p>
+        <div class="design-intro">
+          <p class="text"><strong>My role.</strong> As Head of Aerodynamics, in my third year of the BSc, I raised the HPC sponsorship and set up the CFD case on 112 cores. The three studies below are the ones I worked on directly; the rest of the campaign was run by the department.</p>
+          <p class="text">Until this season the team had no computing resources of its own: every RANS case ran on a laptop, overnight. On HPC the same case takes 45 minutes, so design details that used to be fixed by judgement can now be compared on RANS before they are frozen.</p>
+        </div>
+
+        <div class="study" id="fillet">
+          <figure>
+            <div class="pv-steps study-tabs" role="tablist" aria-label="Field shown">
+              <button type="button" class="pv-step is-on" data-show="cmp-wss" role="tab" aria-selected="true">Wall shear stress</button>
+              <button type="button" class="pv-step" data-show="cmp-q" role="tab" aria-selected="false">Q-criterion</button>
+            </div>
+            <div class="compare" id="cmp-wss" style="aspect-ratio: 1149 / 647">
+              <img src="img/iris-fillet-with.jpg" alt="Wing root of Iris at 8.5 degrees with the wing–fuselage fillet: a small separated region at the trailing edge" loading="lazy">
+              <img class="cmp-top" src="img/iris-fillet-without.jpg" alt="Wing root of Iris at 8.5 degrees without the fillet: a large separated region spreading over the root" loading="lazy">
+              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the wing root without and with the fillet">
+              <i class="cmp-line"></i>
+              <span class="cmp-tag cmp-l">Without fillet</span><span class="cmp-tag cmp-r">With fillet</span>
+            </div>
+            <div class="compare" id="cmp-q" style="aspect-ratio: 1149 / 641" hidden>
+              <img src="img/iris-fillet-q-with.jpg" alt="Q-criterion isosurfaces on Iris at 8.5 degrees with the fillet: a clean wake behind the wing root" loading="lazy">
+              <img class="cmp-top" src="img/iris-fillet-q-without.jpg" alt="Q-criterion isosurfaces on Iris at 8.5 degrees without the fillet: vortical structures shed from the wing root toward the tail" loading="lazy">
+              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the vortical structures without and with the fillet">
+              <i class="cmp-line"></i>
+              <span class="cmp-tag cmp-l">Without fillet</span><span class="cmp-tag cmp-r">With fillet</span>
+            </div>
+            <figcaption>Iris at 8.5° and 12 m/s, the drop speed, without and with the fillet: wall shear stress with surface streamlines, or Q-criterion isosurfaces coloured by total pressure. Drag the line to compare.</figcaption>
+          </figure>
+          <div class="study-text">
+            <p class="study-n">1</p>
+            <h4>Wing–Fuselage Fillet</h4>
+            <p class="text">The water is dropped at 12 m/s, so Iris has to fly cleanly at high angle. At 8.5°, where the wing meets the fuselage at a right angle, the flow rolls up into a horseshoe vortex and separates over the wing root, shedding vortices toward the tail.</p>
+            <p class="text"><strong>Result.</strong> A fillet at the junction weakens the horseshoe vortex: the separated region on the root shrinks to a strip at the trailing edge, and the structures shed toward the tail disappear.</p>
+          </div>
+        </div>
+
+        <div class="study" id="winglets">
+          <figure>
+            <a href="img/iris-winglets.png" class="study-chart"><img src="img/iris-winglets.png" alt="Drag reduction of thirteen winglet geometries against the wing without winglets: best −1.67% with 120 mm span, 30 degrees cant, 30 degrees sweep, Clark airfoil" loading="lazy"></a>
+            <figcaption>Thirteen geometries over three iterations, each against the same wing without winglets.</figcaption>
+            <div class="slot-pair">
+              <div class="slot">Photo 1 — to be added</div>
+              <div class="slot">Photo 2 — to be added</div>
+            </div>
+          </figure>
+          <div class="study-text">
+            <p class="study-n">2</p>
+            <h4>Winglets</h4>
+            <p class="text">Thirteen winglets in three iterations, varying span, cant, sweep, toe and airfoil, each simulated in RANS on the complete wing and compared with the same wing without winglets. The mesh around them is set by snappyTune, shown in the 3D view below.</p>
+            <p class="text"><strong>Result.</strong> The best, 120 mm in span with 30° cant and 30° sweep on a Clark airfoil, cuts the drag of the wing by 1.67%. Longer winglets and steeper cant did worse.</p>
+          </div>
+        </div>
+
+        <div class="study" id="propellers">
+          <figure>
+            <div class="slot slot-chart">Mid-fidelity sweep of motor-mount positions — chart to be added</div>
+            <div class="mounts"><img src="img/iris-motor-mounts.png" alt="Two motor-mount positions overlaid on the wing of Iris, one lower and one higher" loading="lazy"></div>
+            <figcaption>Above, the sweep of motor-mount positions in the mid-fidelity solver; below, two of the positions checked in RANS, overlaid on the wing.</figcaption>
+          </figure>
+          <div class="study-text">
+            <p class="study-n">3</p>
+            <h4>Propeller Placement</h4>
+            <ol class="flow">
+              <li><b>Structural limits</b><span>restrict where the mounts can go</span></li>
+              <li><b>Mid-fidelity sweep</b><span>PoliMi's vortex-particle solver narrows the candidates</span></li>
+              <li><b>RANS check</b><span>propellers modelled by a rotating zone (MRF)</span></li>
+            </ol>
+            <p class="text">The two motors sit on the wing, so their mounts change both the drag of the aircraft and the flow the wing sees. The mounts could only go where the structure allows; within those limits, a sweep in a mid-fidelity solver selected the candidates, which were then simulated in RANS with both propellers turning.</p>
+            <table class="mini">
+              <thead><tr><th>Spanwise position</th><th>Mount height</th><th>CD, complete aircraft</th></tr></thead>
+              <tbody>
+                <tr><td>400 mm</td><td>60 mm</td><td>0.03456</td></tr>
+                <tr class="best"><td>500 mm</td><td>60 mm</td><td>0.03444</td></tr>
+                <tr><td>500 mm</td><td>75 mm</td><td>0.03971</td></tr>
+              </tbody>
+            </table>
+            <p class="text"><strong>Result.</strong> The height of the mount matters far more than its position along the span: at 500 mm, raising it from 60 to 75 mm adds 15% to the drag of the aircraft, while moving it from 400 to 500 mm changes the drag by 0.4%. The slipstream also reshapes the lift along the span, with two peaks behind the propellers: the deviation from an elliptical distribution goes from 17.7% to 23.4% at almost the same lift.</p>
+          </div>
+        </div>
+        <div class="design-pair">
+          <figure>
+            <a href="img/iris-props-qcrit.jpg"><img src="img/iris-props-qcrit.jpg" alt="Iris seen from below with both propellers turning: Q-criterion isosurfaces of the tip vortices and slipstreams trailing behind the wing" loading="lazy"></a>
+            <figcaption>Iris from below with both propellers turning (MRF): Q-criterion isosurfaces of the propeller wakes.</figcaption>
+          </figure>
+          <figure>
+            <div class="lift-pair">
+              <a href="img/iris-lift-noprops.jpg"><img src="img/iris-lift-noprops.jpg" alt="Spanwise lift distribution without propellers, CL 0.424, 17.7% from elliptical" loading="lazy"></a>
+              <a href="img/iris-lift-props.jpg"><img src="img/iris-lift-props.jpg" alt="Spanwise lift distribution with propellers, CL 0.427, 23.4% from elliptical, with two peaks behind the propellers" loading="lazy"></a>
+            </div>
+            <figcaption>Spanwise lift distribution without (top) and with the propellers (bottom), against the elliptical distribution with the same lift.</figcaption>
+          </figure>
+        </div>
+      </div>
 
       <article class="paper" id="meshing">
         <figure>
@@ -830,6 +987,26 @@
   })();
 </script>
 
+<script>
+  // Fillet comparisons: each range input sets where the "without" image is cut; tabs switch the field
+  (function () {
+    document.querySelectorAll('.compare').forEach(function (box) {
+      var r = box.querySelector('input');
+      var set = function () { box.style.setProperty('--pos', r.value + '%'); };
+      r.addEventListener('input', set); set();
+    });
+    var tabs = document.querySelectorAll('.study-tabs .pv-step');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (o) {
+          var on = o === t;
+          o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on);
+          document.getElementById(o.dataset.show).hidden = !on;
+        });
+      });
+    });
+  })();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 const root = document.getElementById('patch-viewer');
