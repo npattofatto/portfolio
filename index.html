@@ -659,28 +659,29 @@
 
         <div class="study" id="propellers">
           <figure>
-            <a href="img/iris-prop-sweep.png" class="study-chart"><img src="img/iris-prop-sweep.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the three positions checked in RANS are circled" loading="lazy"></a>
-            <figcaption>Mid-fidelity sweep, against the mount at 400 mm and 50 mm. Circled: checked in RANS.</figcaption>
+            <a href="img/iris-prop-sweep.png" class="study-chart"><img src="img/iris-prop-sweep.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the four positions run in RANS are circled" loading="lazy"></a>
+            <figcaption>Mid-fidelity sweep, against the mount at 400 mm and 50 mm. Circled: the four positions run in RANS.</figcaption>
             <a href="img/iris-prop-qcrit-close.jpg" class="study-photo"><img src="img/iris-prop-qcrit-close.jpg" alt="Close-up of a propeller on the wing of Iris: Q-criterion isosurfaces of the blade-tip vortices and the slipstream over the wing" loading="lazy"></a>
             <figcaption>RANS with the propeller in MRF: Q-criterion isosurfaces coloured by total pressure.</figcaption>
           </figure>
           <div class="study-text">
             <p class="study-n">03</p>
             <h4>Propeller Placement</h4>
-            <p class="result">RANS reversed the sweep: a mount 15 mm higher costs 15% drag.</p>
+            <p class="result">RANS reversed the sweep: raising the mount from 60 to 75 mm costs 15% drag, to 100 mm 59%.</p>
             <ol class="flow">
               <li><b>Structural limits</b><span>where the mounts can go</span></li>
               <li><b>Mid-fidelity sweep</b><span>25 positions, wing and tail</span></li>
-              <li><b>RANS check</b><span>complete aircraft, MRF</span></li>
+              <li><b>RANS check</b><span>4 positions, complete aircraft, MRF</span></li>
             </ol>
             <p class="text">The two motors sit on the wing. Within the positions the structure allows, a sweep in PoliMi's vortex-particle solver, at 20.4 m/s and 0.1° on wing and tail, favoured higher mounts: about 2% less drag from 50 to 75 mm.</p>
-            <p class="text">RANS on the complete aircraft, with the mounts in the geometry and both propellers in a multiple reference frame (MRF), reversed the trend:</p>
+            <p class="text">Four positions, varying the spanwise position and the height of the mount, were then run in RANS on the complete aircraft, with the mounts in the geometry and both propellers in a multiple reference frame (MRF). RANS reversed the trend:</p>
             <table class="mini">
               <thead><tr><th>Spanwise position</th><th>Mount height</th><th>CD, complete aircraft</th></tr></thead>
               <tbody>
                 <tr><td>400 mm</td><td>60 mm</td><td>0.03456</td></tr>
                 <tr class="best"><td>500 mm</td><td>60 mm</td><td>0.03444</td></tr>
                 <tr><td>500 mm</td><td>75 mm</td><td>0.03971</td></tr>
+                <tr><td>500 mm</td><td>100 mm</td><td>0.05484</td></tr>
               </tbody>
             </table>
             <p class="text">The mounts went at 500 mm and 60 mm; moving them 100 mm along the span changes the drag by only 0.4%. The slipstream adds two peaks to the spanwise lift, and its deviation from elliptical goes from 17.7% to 23.4% at almost the same lift.</p>
