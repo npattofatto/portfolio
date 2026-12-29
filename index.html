@@ -239,6 +239,10 @@
   .result { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.45; color: var(--accent); max-width: 52ch; }
   .study .study-chart img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   .study .compare { aspect-ratio: 16 / 9 !important; }
+  .fillet-3d { aspect-ratio: 16 / 9; background: var(--frame); border-radius: 2px; overflow: hidden; }
+  .fillet-3d[hidden] { display: none; }
+  .prop-3d { margin-top: 22px; }
+  .fillet-3d iframe { display: block; width: 100%; height: 100%; border: 0; }
   .study-tabs { margin: 12px 0 0; }
   .study-text { padding-top: 0 !important; }
   .study h4 { margin-bottom: 14px !important; }
@@ -612,32 +616,25 @@
 
         <div class="study" id="fillet">
           <figure>
-            <div class="compare" id="cmp-wss" style="aspect-ratio: 1149 / 647">
-              <img src="img/iris-fillet-with.jpg" alt="Wing root of Iris at 8.5 degrees with the fillet: a small separated region at the trailing edge" loading="lazy">
-              <img class="cmp-top" src="img/iris-fillet-without.jpg" alt="Wing root of Iris at 8.5 degrees without the fillet: a large separated region over the root" loading="lazy">
-              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the wing root without and with the fillet">
-              <i class="cmp-line"></i>
-              <span class="cmp-tag cmp-l">Without fillet</span><span class="cmp-tag cmp-r">With fillet</span>
+            <div class="fillet-3d" id="cmp-3d">
+              <iframe src="img/iris-fillet-3d.html" title="Interactive 3D model of Iris: left half without the fillet, right half with it, with the low-energy wake of each" loading="lazy"></iframe>
             </div>
-            <div class="compare" id="cmp-q" style="aspect-ratio: 1149 / 641" hidden>
-              <img src="img/iris-fillet-q-with.jpg" alt="Q-criterion isosurfaces on Iris at 8.5 degrees with the fillet: a clean wake behind the wing root" loading="lazy">
-              <img class="cmp-top" src="img/iris-fillet-q-without.jpg" alt="Q-criterion isosurfaces on Iris at 8.5 degrees without the fillet: vortices shed from the wing root toward the tail" loading="lazy">
-              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the vortices without and with the fillet">
-              <i class="cmp-line"></i>
-              <span class="cmp-tag cmp-l">Without fillet</span><span class="cmp-tag cmp-r">With fillet</span>
+            <div class="fillet-3d" id="cmp-cfx" hidden>
+              <iframe src="img/iris-fillet-cfx.html" title="Iris seen from the left, without the fillet above and with it below, coloured by the streamwise wall shear stress" loading="lazy"></iframe>
             </div>
             <div class="pv-steps study-tabs" role="tablist" aria-label="Field shown">
-              <button type="button" class="pv-step is-on" data-show="cmp-wss" role="tab" aria-selected="true">Wall shear stress</button>
-              <button type="button" class="pv-step" data-show="cmp-q" role="tab" aria-selected="false">Q-criterion</button>
+              <button type="button" class="pv-step is-on" data-show="cmp-3d" role="tab" aria-selected="true">Wake in 3D</button>
+              <button type="button" class="pv-step" data-show="cmp-cfx" role="tab" aria-selected="false">Wall shear stress</button>
             </div>
-            <figcaption>8.5°, 12 m/s. Drag the line to compare.</figcaption>
+            <figcaption data-for="cmp-3d">C<sub>pT</sub> isosurface 0.6, at 8.5° and 12 m/s. Drag to rotate, click and scroll to zoom.</figcaption>
+            <figcaption data-for="cmp-cfx" hidden>Streamwise wall shear stress, C<sub>f,x</sub>, at 8.5° and 12 m/s, from the left. Blue: reversed flow. Click and scroll to zoom.</figcaption>
           </figure>
           <div class="study-text">
             <p class="study-n">01</p>
             <h4>Wing–Fuselage Fillet</h4>
-            <p class="result">Root separation reduced to a strip at the trailing edge.</p>
+            <p class="result">−2% drag in cruise, −15% near stall.</p>
             <p class="text">The team's first fillet. The water is dropped at 12 m/s, so Iris has to fly cleanly at high angle of attack. At 8.5°, where wing and fuselage meet at a right angle, the flow rolls up into a horseshoe vortex: it separates over the wing root and sheds vortices toward the tail.</p>
-            <p class="text">The fillet weakens the horseshoe vortex. On the wall shear stress the separated region shrinks to a strip at the trailing edge; on the Q-criterion isosurfaces the vortices shed toward the tail are gone.</p>
+            <p class="text">The fillet weakens the horseshoe vortex. The separated region starts further aft and no longer climbs the side of the fuselage, and the wide wake that reached the tail from the wing root is gone: only a narrow one is left along the fuselage.</p>
           </div>
         </div>
 
@@ -661,8 +658,10 @@
           <figure>
             <a href="img/iris-prop-sweep.png" class="study-chart"><img src="img/iris-prop-sweep.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the four positions run in RANS are circled" loading="lazy"></a>
             <figcaption>Mid-fidelity sweep, against the mount at 400 mm and 50 mm. Circled: the four positions run in RANS.</figcaption>
-            <a href="img/iris-prop-qcrit-close.jpg" class="study-photo"><img src="img/iris-prop-qcrit-close.jpg" alt="Close-up of a propeller on the wing of Iris: Q-criterion isosurfaces of the blade-tip vortices and the slipstream over the wing" loading="lazy"></a>
-            <figcaption>RANS with the propeller in MRF: Q-criterion isosurfaces coloured by total pressure.</figcaption>
+            <div class="fillet-3d prop-3d">
+              <iframe src="img/iris-prop-3d.html" title="Interactive 3D model of Iris with both propellers: Q-criterion isosurfaces of the blade-tip vortices and the slipstream over the wing" loading="lazy"></iframe>
+            </div>
+            <figcaption>RANS with the propellers in MRF: Q-criterion isosurface 1000, coloured by total pressure coefficient, C<sub>pT</sub>. Drag to rotate, click and scroll to zoom.</figcaption>
           </figure>
           <div class="study-text">
             <p class="study-n">03</p>
@@ -1060,13 +1059,8 @@
 </script>
 
 <script>
-  // Fillet comparisons: each range input sets where the "without" image is cut; tabs switch the field
+  // Fillet study: the tabs switch between the 3D wake and the wall shear stress
   (function () {
-    document.querySelectorAll('.compare').forEach(function (box) {
-      var r = box.querySelector('input');
-      var set = function () { box.style.setProperty('--pos', r.value + '%'); };
-      r.addEventListener('input', set); set();
-    });
     var tabs = document.querySelectorAll('.study-tabs .pv-step');
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
@@ -1074,6 +1068,7 @@
           var on = o === t;
           o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on);
           document.getElementById(o.dataset.show).hidden = !on;
+          document.querySelector('figcaption[data-for="' + o.dataset.show + '"]').hidden = !on;
         });
       });
     });
