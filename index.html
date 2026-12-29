@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c12">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Niccolò Pattofatto · Computational Aerodynamics</title>
@@ -23,7 +24,7 @@
     --rule: #1a202b;
     --frame: #11161e;
     --line: #3a4352;
-    --accent: #b4ccf2;
+    --accent: #dd6273;
     --display: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --serif: var(--display);
     --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -123,6 +124,8 @@
   .toc a:hover { color: var(--accent); text-decoration: none; }
   .toc .toc-name { color: var(--ink); margin-right: auto; }
   @media (max-width: 720px) { .toc { gap: 22px; } .toc .toc-name { display: none; } }
+  /* phones: edge to edge, and the same colour above it, where Safari shows the page behind the status bar */
+  @media (max-width: 900px) { .toc { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; box-shadow: 0 -32px 0 var(--bg), 0 -64px 0 var(--bg); } }
 
   /* ---------- Chapters: one per aircraft ---------- */
   section.chapter { padding-top: 88px; }
@@ -168,7 +171,7 @@
   .paper figure img.cover { aspect-ratio: 16 / 10; object-fit: cover; }
   .mf-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 8px; padding-bottom: 40px; border-bottom: 1px solid var(--rule); align-items: start; }
   .paper#multifidelity { border-bottom: 0; padding-bottom: 0; }
-  .paper#multifidelity figure a[href$='mf-cl-alpha.png'] { margin-top: 28px; }
+  .paper#multifidelity figure a[href$='mf-cl-alpha-v2.png'] { margin-top: 28px; }
   .paper figure a.mf-bars { margin-top: 28px; }
   .mf-figs figure { margin: 0; }
   .mf-figs figure a { display: block; background: var(--frame); border-radius: 2px; overflow: hidden; }
@@ -281,7 +284,9 @@
   .mini tr.best td { color: var(--accent); font-weight: 500; }
   .lift-pair { display: grid; gap: 10px; }
   .lift-pair a { display: block; background: #fff; border-radius: 2px; overflow: hidden; }
-  .lift-pair img { width: 100%; height: auto; }
+  .lift-pair img { width: 100%; height: auto; display: block; }
+  .fowler-cfd { margin-bottom: 44px; }
+  .study figure figcaption + .study-chart { margin-top: 24px; }
   @media (max-width: 900px) { .design-intro { columns: 1; } .study { grid-template-columns: 1fr; gap: 20px; } .study-text { order: -1; } .flow { grid-template-columns: 1fr; } }
   .design-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; margin-top: 8px; align-items: start; }
   .design-pair figure { margin: 0; }
@@ -295,10 +300,6 @@
   .stats dd { margin: 0; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stats-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
   .patch-viewer { margin-top: 8px; }
-  .pv-stage { position: relative; height: 440px; background: var(--frame); border-radius: 2px; overflow: hidden; cursor: grab; touch-action: pan-y; }
-  .pv-stage:active { cursor: grabbing; }
-  .pv-stage canvas { display: block; width: 100% !important; height: 100% !important; }
-  .pv-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--muted); font-size: 0.86rem; }
   .pv-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; margin-top: 12px; }
   .pv-steps { display: flex; gap: 6px; }
   .pv-step { font: inherit; font-size: 0.84rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 6px 12px; cursor: pointer; }
@@ -312,16 +313,15 @@
   .pv-bar .pv-steps { flex-wrap: wrap; }
   a.yplus-thumb { margin-top: 26px; }
   .pv-cap { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; max-width: 90ch; }
-  @media (max-width: 900px) { .pv-stage { height: 320px; } }
   .paper#meshing { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
-  #meshing .pv-stage { height: 560px; }
+  @media (min-width: 901px) { #patch-viewer .fillet-3d { aspect-ratio: 1.08; } }
   .mesh-side { margin-top: 28px; }
   .mesh-stats { margin-top: 26px; }
   .mesh-side a.yplus-thumb { margin-top: 0; }
   .mesh-side a.yplus-thumb { display: block; margin-top: 0; background: var(--frame); border-radius: 2px; overflow: hidden; }
   .mesh-side a.yplus-thumb img { width: 100%; display: block; }
   .mesh-side figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
-  @media (max-width: 900px) { .paper#meshing { grid-template-columns: 1fr; } #meshing .pv-stage { height: 340px; } }
+  @media (max-width: 900px) { .paper#meshing { grid-template-columns: 1fr; } }
   .mf-diagram { background: var(--frame); border-radius: 2px; padding: 18px 14px; }
   .mf-diagram svg { display: block; width: 100%; height: auto; }
   .paper figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
@@ -422,6 +422,7 @@
     .band { grid-template-columns: repeat(2, 1fr); }
     .paper, .paper.runner { grid-template-columns: 1fr; gap: 20px; }
     .paper figure { max-width: 560px; }
+    .paper > .body { order: -1; }
     .split { grid-template-columns: 1fr; gap: 24px; }
     .courses { grid-template-columns: 1fr; gap: 40px; }
     .course { max-width: 420px; }
@@ -518,8 +519,8 @@
       <article class="paper" id="meshing">
         <figure>
           <div class="patch-viewer" id="patch-viewer">
-            <div class="pv-stage" id="pv-stage" role="img" aria-label="Interactive 3D view of Iris split into the patches written by snappyTune">
-              <p class="pv-msg" id="pv-msg">Loading the 3D view…</p>
+            <div class="fillet-3d">
+              <iframe src="img/iris-snappytune-3d.html" id="pv-frame" title="Interactive 3D model of Iris split into the patches written by snappyTune, with its refinement surfaces and the winglet" loading="lazy"></iframe>
             </div>
             <div class="pv-bar">
               <div class="pv-steps" role="tablist" aria-label="What the view shows">
@@ -529,7 +530,7 @@
               </div>
               <ul class="pv-legend" id="pv-legend"></ul>
             </div>
-            <p class="pv-cap" id="pv-cap">Each component is its own patch and force group; the zones the tool adds (wing root and tips, around the motor mounts, the junctions, the aft fuselage) and the surfaces tilted against the grid get a thin layer stack with the same first cell. Drag to rotate.</p>
+            <p class="pv-cap" id="pv-cap">Each component is its own patch and force group; the zones the tool adds (wing root and tips, around the motor mounts, the junctions, the aft fuselage) and the surfaces tilted against the grid get a thin layer stack with the same first cell. Drag to rotate, click and scroll to zoom.</p>
           </div>
           <div class="mesh-stats">
             <dl class="stats">
@@ -556,8 +557,8 @@
           </details>
           <p class="text"><strong>Results.</strong> The tool is part of the baseline case the department launches: no refinement is written by hand. On a production mesh of Iris the full stack holds on wing and fuselage, the thin stack holds where the full one used to collapse, and no face fails the quality check; the figures are on the left. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
           <div class="mesh-side">
-            <a class="yplus-thumb" href="img/iris-yplus.jpg"><img src="img/iris-yplus.jpg" alt="Wall y+ on Iris with its motor mounts and propellers, colour scale 0 to 10, almost all the surface at the low end" loading="lazy"></a>
-            <figcaption>Wall y+ on Iris with its motor mounts and propellers, from a RANS run on a mesh set entirely by the tool. Scale from 0 to 10: almost all the surface sits at the low end, with local peaks at the wing–fuselage junction and at scattered points.</figcaption>
+            <a class="yplus-thumb" href="img/iris-yplus-v2.png"><img src="img/iris-yplus-v2.png?v=2" alt="Wall y+ on Iris with its motor mounts, colour scale 0 to 5: almost all the surface at the low end, scattered peaks along the leading edge, on the nose and at the junctions" loading="lazy"></a>
+            <figcaption>Wall y+ on Iris with its motor mounts, from a RANS run on a mesh set entirely by the tool. Scale from 0 to 5: almost all the surface sits at the low end, with isolated peaks along the leading edge, on the nose and at the junctions.</figcaption>
           </div>
         </div>
       </article>
@@ -570,8 +571,8 @@
               <g font-family="Inter Tight, system-ui, sans-serif" font-size="13" fill="#c7cdd7">
                 <rect x="10" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="57" text-anchor="middle">Flow5</text>
                 <rect x="10" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="177" text-anchor="middle">DATCOM</text>
-                <rect x="160" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#b4ccf2"/><text x="215" y="50" text-anchor="middle">GP correction</text><text x="215" y="66" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
-                <rect x="160" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#b4ccf2"/><text x="215" y="170" text-anchor="middle">GP correction</text><text x="215" y="186" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
+                <rect x="160" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="50" text-anchor="middle">GP correction</text><text x="215" y="66" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
+                <rect x="160" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="170" text-anchor="middle">GP correction</text><text x="215" y="186" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
                 <rect x="310" y="90" width="100" height="44" rx="3" fill="#11161e" stroke="#eef1f5"/><text x="360" y="110" text-anchor="middle">fused</text><text x="360" y="126" text-anchor="middle" font-size="11" fill="#858e9c">CL, CD ± band</text>
                 <text x="215" y="236" text-anchor="middle" font-size="11" fill="#858e9c">trained on 30 RANS cases, 4 configurations of 3 wings</text>
               </g>
@@ -582,7 +583,7 @@
           </div>
           <figcaption>Structure of the model. Each low-fidelity solver is corrected toward the RANS, and the two corrections are fused with an uncertainty band.</figcaption>
                   
-          <a href="img/mf-cl-alpha.png"><img src="img/mf-cl-alpha.png" alt="Lift coefficient of the iteration-12 wing against angle: raw Flow5 and DATCOM curves above the RANS points, the model curve with its uncertainty band through them" loading="lazy"></a>
+          <a href="img/mf-cl-alpha-v2.png"><img src="img/mf-cl-alpha-v2.png" alt="Lift coefficient of the iteration-12 wing against angle: raw Flow5 and DATCOM curves above the RANS points, the model curve with its uncertainty band through them" loading="lazy"></a>
           <figcaption class="mf-cl">Lift curve of the wing of design iteration 12, predicted only from the other two wings: none of its RANS points enters the model. Flow5 stops where its viscous analysis does not converge.</figcaption>
                   </figure>
         <div class="body">
@@ -600,27 +601,27 @@
       </article>
       <div class="mf-figs">
         <figure>
-          <a href="img/mf-polar.png"><img src="img/mf-polar.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
+          <a href="img/mf-polar-v2.png"><img src="img/mf-polar-v2.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
           <figcaption>Drag polar of the same wing. The crosses on the model are ±2σ on lift and drag.</figcaption>
         </figure>
         <figure>
-          <a href="img/mf-errors.png"><img src="img/mf-errors.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
+          <a href="img/mf-errors-v2.png"><img src="img/mf-errors-v2.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
           <figcaption>Mean error against RANS over the 30 RANS cases of the three wings, each wing predicted from the other two.</figcaption>
         </figure>
       </div>
 
       <div class="sub design" id="design">
         <p class="meta">Design studies, autumn 2026</p>
-        <h3>Designing Iris: Fillet, Winglets and Propellers</h3>
-        <p class="design-role"><strong>My role.</strong> I worked on these three studies directly, from the setup of the cases to the results.</p>
+        <h3>Designing Iris: Fillet, Winglets, Propellers and Fowler Flaps</h3>
+        <p class="design-role"><strong>My role.</strong> I worked on the fillet, winglet and propeller studies directly, from the setup of the cases to the results.</p>
 
         <div class="study" id="fillet">
           <figure>
             <div class="fillet-3d" id="cmp-3d">
-              <iframe src="img/iris-fillet-3d.html" title="Interactive 3D model of Iris: left half without the fillet, right half with it, with the low-energy wake of each" loading="lazy"></iframe>
+              <iframe src="img/iris-fillet-3d.html?v=3" title="Interactive 3D model of Iris: left half without the fillet, right half with it, with the low-energy wake of each" loading="lazy"></iframe>
             </div>
             <div class="fillet-3d" id="cmp-cfx" hidden>
-              <iframe src="img/iris-fillet-cfx.html" title="Iris seen from the left, without the fillet above and with it below, coloured by the streamwise wall shear stress" loading="lazy"></iframe>
+              <iframe src="img/iris-fillet-cfx.html?v=3" title="Iris seen from the left, without the fillet above and with it below, coloured by the streamwise wall shear stress" loading="lazy"></iframe>
             </div>
             <div class="pv-steps study-tabs" role="tablist" aria-label="Field shown">
               <button type="button" class="pv-step is-on" data-show="cmp-3d" role="tab" aria-selected="true">Wake in 3D</button>
@@ -640,7 +641,7 @@
 
         <div class="study" id="winglets">
           <figure>
-            <a href="img/iris-winglets.png" class="study-chart tall"><img src="img/iris-winglets.png" alt="Drag reduction of thirteen winglet geometries against the wing without winglets: best −1.67% with 120 mm span, 30 degrees cant, 30 degrees sweep, Clark airfoil" loading="lazy"></a>
+            <a href="img/iris-winglets-v2.png" class="study-chart tall"><img src="img/iris-winglets-v2.png" alt="Drag reduction of thirteen winglet geometries against the wing without winglets: best −1.67% with 120 mm span, 30 degrees cant, 30 degrees sweep, Clark airfoil" loading="lazy"></a>
             <figcaption>Drag reduction of each geometry against the same wing without winglets.</figcaption>
           </figure>
           <div class="study-text">
@@ -656,10 +657,10 @@
 
         <div class="study" id="propellers">
           <figure>
-            <a href="img/iris-prop-sweep.png" class="study-chart"><img src="img/iris-prop-sweep.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the four positions run in RANS are circled" loading="lazy"></a>
+            <a href="img/iris-prop-sweep-v2.png" class="study-chart"><img src="img/iris-prop-sweep-v2.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the four positions run in RANS are circled" loading="lazy"></a>
             <figcaption>Mid-fidelity sweep, against the mount at 400 mm and 50 mm. Circled: the four positions run in RANS.</figcaption>
             <div class="fillet-3d prop-3d">
-              <iframe src="img/iris-prop-3d.html" title="Interactive 3D model of Iris with both propellers: Q-criterion isosurfaces of the blade-tip vortices and the slipstream over the wing" loading="lazy"></iframe>
+              <iframe src="img/iris-prop-3d.html?v=3" title="Interactive 3D model of Iris with both propellers: Q-criterion isosurfaces of the blade-tip vortices and the slipstream over the wing" loading="lazy"></iframe>
             </div>
             <figcaption>RANS with the propellers in MRF: Q-criterion isosurface 1000, coloured by total pressure coefficient, C<sub>pT</sub>. Drag to rotate, click and scroll to zoom.</figcaption>
           </figure>
@@ -693,6 +694,32 @@
           </div>
           <figcaption>Spanwise lift in RANS, without (left) and with the propellers (right), against the elliptical distribution with the same lift.</figcaption>
         </figure>
+
+        <div class="study" id="fowler">
+        <figure>
+        <a href="img/iris-fowler-vs-plain.png" class="study-chart"><img src="img/iris-fowler-vs-plain.png" alt="Lift and drag coefficient against flap deflection, Fowler against plain flap: at 25 degrees the Fowler flap gives 38% more lift and 49% less drag" loading="lazy"></a>
+        <figcaption>Flap chord: 25% of the wing chord for both. Angle of attack: 0°.</figcaption>
+        <a href="img/iris-fowler-map.png" class="study-chart"><img src="img/iris-fowler-map.png?v=2" alt="Efficiency map over gap and overlap at 11.3 degrees: optimum near gap 0.94% and overlap 0.03%, chosen point at gap 1.0% and overlap 0.5%" loading="lazy"></a>
+        <figcaption>Efficiency over gap and overlap, near stall: 11.3° angle of attack, 12 m/s, flap at 25°. Dots: 38 of the 140 simulations.</figcaption>
+        </figure>
+        <div class="study-text">
+        <p class="study-n">04</p>
+        <h4>Fowler Flaps</h4>
+        <p class="result">+38% lift and −49% drag against a plain flap, both deflected by 25°.</p>
+        <p class="text">Iris has to fly slowly at the water drop without stalling, and take off in 20 m: both need more lift at low speed. At the same deflection, Fowler flaps give over a third more lift than traditional ones, with double the efficiency. The blowing effect by the gap between the two elements delays the boundary layer's separation, drastically reducing drag.</p>
+        <p class="text">The flap was designed in-house over 140 2D simulations in Ansys: first its chord, 15, 20 or 25% of the wing's, then the gap and overlap between the two elements. The 140 simulations cover the flap chord, the gap and overlap at two flight conditions, the final polars and a mesh convergence study, which puts the numerical uncertainty at 0.9% on lift and 2.3% on drag.</p>
+        <p class="text">The most efficient position has almost no overlap, but just beyond it, at negative overlap, performance drops. We chose a gap of 1% and an overlap of 0.5%: about 5% less efficient than the optimum near stall, with a margin for building tolerances.</p>
+        <table class="mini"><thead><tr><th>At 6° angle of attack</th><th>C<sub>l</sub></th><th>C<sub>d</sub></th><th>C<sub>l</sub>/C<sub>d</sub></th></tr></thead><tbody>
+        <tr><td>Flap stowed</td><td>0.92</td><td>0.015</td><td>62</td></tr>
+        <tr><td>Plain flap, deflected 25°</td><td>1.50</td><td>0.060</td><td>25</td></tr>
+        <tr class="best"><td>Fowler, deflected 12.5°</td><td>1.66</td><td>0.024</td><td>70</td></tr>
+        <tr class="best"><td>Fowler, deflected 25°</td><td>2.05</td><td>0.044</td><td>47</td></tr></tbody></table>
+        <p class="text">At 12.5° the flap is more efficient than the wing section with the flap stowed. At 25° it reaches a maximum lift coefficient of 2.25.</p>
+        </div></div>
+        <figure class="lift-row fowler-cfd"><div class="lift-pair">
+        <a href="img/iris-fowler-cfd-plain.jpg"><img src="img/iris-fowler-cfd-plain.jpg" alt="Velocity field with the plain flap: separated flow over the flap and a wide, oscillating wake" loading="lazy"></a>
+        <a href="img/iris-fowler-cfd-slotted.jpg"><img src="img/iris-fowler-cfd-slotted.jpg" alt="Velocity field with the Fowler flap: the flow follows the flap and the wake is thin" loading="lazy"></a></div>
+        <figcaption>Velocity magnitude with the plain flap (left) and the Fowler flap (right). Blue: slow flow, thick and separated behind the plain flap.</figcaption></figure>
       </div>
 
       <div class="sub" id="department">
@@ -1074,142 +1101,31 @@
     });
   })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-const root = document.getElementById('patch-viewer');
-if (root) {
-  const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' });
-  io.observe(root);
-}
-async function start() {
-  const stage = document.getElementById('pv-stage'), msg = document.getElementById('pv-msg');
-  const legendEl = document.getElementById('pv-legend'), capEl = document.getElementById('pv-cap');
-  const btns = [...root.querySelectorAll('.pv-step')];
-  let THREE, OrbitControls;
-  try {
-    THREE = await import('three');
-    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
-  } catch (e) { msg.textContent = 'The 3D view could not be loaded.'; return; }
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-  catch (e) { msg.textContent = 'The 3D view needs WebGL.'; return; }
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const BASE_COL = { wing: '#4b5463', fuse: '#5a6372', tail: '#626e84', motor_mount: '#8a94a3' };
-  const PLAT = '#b4ccf2', CHAMP = '#d9b98a', BASE = '#4a525e';
-  const THIN = ['tail', 'motor_mount', 'fuse_aft', 'wing_root', 'wing_nac', 'wing_tip', 'fuse_jn'];
-  const OVER = { warp: CHAMP, tail0_LE: PLAT, tail1_LE: PLAT, junction: PLAT };
-  const LEGENDS = [
-    [[BASE_COL.wing, 'Full stack, 12 layers'], [PLAT, 'Thin stack, 9 layers']],
-    [[CHAMP, 'Warp zones, level 10'], [PLAT, 'V-tail leading edge and junction, level 10']],
-    [[BASE_COL.wing, 'Wing'], [PLAT, 'Winglet, own levels and stack'], [CHAMP, 'Winglet refinement, levels 11–12']]];
-  const CAPS = [
-    'Each component is its own patch and force group; the zones the tool adds (wing root and tips, around the motor mounts, the junctions, the aft fuselage) and the surfaces tilted against the grid get a thin layer stack with the same first cell. Drag to rotate.',
-    'Refinement surfaces written by snappyTune: where the leading-edge radius or the curvature would warp the first cell, along the V-tail leading edge and at the tail junction, the mesh is refined to level 10. Drag to rotate.',
-    'The wing with winglets, shown alone. snappyTune cuts each winglet off the wing as a component with its own force group, refines it further as the leading-edge radius shrinks towards the tip, adds a trailing-edge strip of its own and gives it a thinner stack with the same first cell. Drag to rotate.'];
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 50);
-  camera.up.set(0, 0, 1);
-  scene.add(new THREE.HemisphereLight(0xe6ecf5, 0x161b24, 1.1));
-  const d1 = new THREE.DirectionalLight(0xffffff, 1.4); d1.position.set(-1.5, -2, 3); scene.add(d1);
-  const d2 = new THREE.DirectionalLight(0xffffff, 0.5); d2.position.set(2, 2, 1); scene.add(d2);
-  const world = new THREE.Group(); scene.add(world);
-
-  async function loadModel(url) {
-    const buf = await (await fetch(url)).arrayBuffer();
-    const hl = new DataView(buf).getUint32(0, true);
-    const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
-    const base = 4 + hl, lo = hdr.lo, sc = hdr.hi.map((h, i) => h - lo[i]), nv = hdr.nv;
-    const q = new Uint16Array(buf, base + hdr.po, nv * 3), pos = new Float32Array(nv * 3);
-    for (let i = 0; i < nv * 3; i++) pos[i] = lo[i % 3] + q[i] / 65535 * sc[i % 3];
-    const qn = new Int8Array(buf, base + hdr.no, nv * 3), nrm = new Float32Array(nv * 3);
-    for (let i = 0; i < nv * 3; i++) nrm[i] = qn[i] / 127;
-    const ntot = hdr.cats.reduce((t, c) => t + c.nt, 0);
-    const idx = hdr.i32 ? new Uint32Array(ntot * 3) : new Uint16Array(ntot * 3);
-    const g = new THREE.BufferGeometry(), mats = [];
-    let k0 = 0;
-    hdr.cats.forEach((c, ci) => {
-      const src = hdr.i32 ? new Uint32Array(buf, base + hdr.io + c.io, c.nt * 3) : new Uint16Array(buf, base + hdr.io + c.io, c.nt * 3);
-      idx.set(src, k0); g.addGroup(k0, c.nt * 3, ci); k0 += c.nt * 3;
-      mats.push(new THREE.MeshStandardMaterial({ color: BASE, roughness: 0.68, metalness: 0.0, side: THREE.DoubleSide }));
-    });
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
-    g.setIndex(new THREE.BufferAttribute(idx, 1));
-    const mesh = new THREE.Mesh(g, mats); world.add(mesh);
-    return { mesh, mats, cats: hdr.cats, targets: hdr.cats.map(() => new THREE.Color(BASE)) };
-  }
-
-  const air = await loadModel('img/iris-patches.bin');
-  const box = new THREE.Box3().setFromObject(air.mesh);
-  const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
-  world.position.copy(c).negate();
-  const camDir = new THREE.Vector3(-0.87, -2.14, 1.21).normalize();
-  const tipTarget = new THREE.Vector3(0.21, 1.47, 0.02).sub(c);              // right winglet
-  const tipDir = new THREE.Vector3(-0.75, -0.55, 0.45).normalize();
-  let wingModel = null, loadingWing = null;
-  const getWing = () => loadingWing || (loadingWing = loadModel('img/iris-winglet.bin').then(m => { m.mesh.visible = false; wingModel = m; return m; }));
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
-  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.45;
-  msg.remove(); stage.appendChild(renderer.domElement);
-
-  const aim = { target: new THREE.Vector3(), pos: new THREE.Vector3() };
-  let moving = 0;
-  const homeDist = () => {
-    const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect);
-    return 0.7 * r / Math.sin(Math.min(THREE.MathUtils.degToRad(15), hf));
-  };
-  function frame(k, jump) {
-    if (k === 2) { aim.target.copy(tipTarget); aim.pos.copy(tipTarget).addScaledVector(tipDir, 0.85 * Math.max(1, 1.3 / camera.aspect)); }
-    else { aim.target.set(0, 0, 0); aim.pos.copy(camDir).multiplyScalar(homeDist()); }
-    if (jump) { controls.target.copy(aim.target); camera.position.copy(aim.pos); moving = 0; } else moving = 90;
-  }
-  const colFor = (cat, k) => {
-    if (k === 0) return THIN.includes(cat.patch) ? PLAT : (BASE_COL[cat.patch] || BASE);
-    if (k === 1) return cat.ov ? OVER[cat.ov] : BASE;
-    return cat.ov ? CHAMP : (cat.patch === 'winglet' ? PLAT : BASE_COL.wing);
-  };
-  let step = 0, auto = !reduce, last = performance.now();
-  async function setStep(k, user) {
-    if (user) auto = false;
-    step = k;
-    btns.forEach((b, i) => { b.classList.toggle('is-on', i === k); b.setAttribute('aria-selected', i === k); });
-    capEl.textContent = CAPS[k];
-    legendEl.innerHTML = LEGENDS[k].map(([col, t]) => `<li><i style="background:${col}"></i>${t}</li>`).join('');
-    if (k === 2) {
-      const w = await getWing(); if (step !== 2) return;
-      w.targets = w.cats.map(cat => new THREE.Color(colFor(cat, 2))); w.mats.forEach((m, i) => m.color.copy(w.targets[i]));
-      air.mesh.visible = false; w.mesh.visible = true;
-    } else {
-      air.targets = air.cats.map(cat => new THREE.Color(colFor(cat, k)));
-      air.mesh.visible = true; if (wingModel) wingModel.mesh.visible = false;
+<script>
+  // snappyTune: the tabs choose what the 3D model shows
+  (function () {
+    var frame = document.getElementById('pv-frame'), btns = document.querySelectorAll('#patch-viewer .pv-step');
+    var legend = document.getElementById('pv-legend'), cap = document.getElementById('pv-cap'), step = 0;
+    var BODY = '#474e59', RED = '#d1495b', LIGHT = '#d8dde4', HOW = ' Drag to rotate, click and scroll to zoom.';
+    var LEGENDS = [
+      [[BODY, 'Full stack, 12 layers'], [RED, 'Thin stack, 9 layers']],
+      [[LIGHT, 'Warp zones, level 10'], [RED, 'V-tail leading edge and junction, level 10']],
+      [[BODY, 'Wing'], [RED, 'Winglet, own levels and stack'], [LIGHT, 'Winglet refinement, levels 11–12']]];
+    var CAPS = [cap.textContent,
+      'Refinement surfaces written by snappyTune: where the leading-edge radius or the curvature would warp the first cell, along the V-tail leading edge and at the tail junction, the mesh is refined to level 10.' + HOW,
+      'The wing with winglets, shown alone. snappyTune cuts each winglet off the wing as a component with its own force group, refines it further as the leading-edge radius shrinks towards the tip, adds a trailing-edge strip of its own and gives it a thinner stack with the same first cell.' + HOW];
+    function send() { frame.contentWindow.postMessage({ step: step }, '*'); }
+    function show(k) {
+      step = k;
+      btns.forEach(function (b, i) { b.classList.toggle('is-on', i === k); b.setAttribute('aria-selected', i === k); });
+      cap.textContent = CAPS[k];
+      legend.innerHTML = LEGENDS[k].map(function (l) { return '<li><i style="background:' + l[0] + '"></i>' + l[1] + '</li>'; }).join('');
+      send();
     }
-    frame(k, false);
-  }
-  btns.forEach((b, i) => b.addEventListener('click', () => setStep(i, true)));
-  air.targets = air.cats.map(cat => new THREE.Color(colFor(cat, 0)));
-  air.mats.forEach((m, i) => m.color.copy(air.targets[i]));
-  setStep(0, false);
-
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix(); frame(step, true);
-  }
-  new ResizeObserver(resize).observe(stage); resize();
-  let visible = true;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
-  renderer.setAnimationLoop((t) => {
-    if (!visible) return;
-    if (auto && t - last > 6000) { last = t; setStep((step + 1) % 3, false); }
-    air.mats.forEach((m, i) => m.color.lerp(air.targets[i], 0.08));
-    if (moving > 0) { controls.target.lerp(aim.target, 0.07); camera.position.lerp(aim.pos, 0.07); moving--; }
-    controls.update(); renderer.render(scene, camera);
-  });
-}
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+    addEventListener('message', function (e) { if (e.source === frame.contentWindow && e.data === 'snappy-ready') send(); });
+    show(0);
+  })();
 </script>
 </body>
 </html>
