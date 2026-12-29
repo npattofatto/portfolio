@@ -509,9 +509,9 @@
       <div class="firsts" aria-label="New for the team this season">
         <p class="firsts-label">New for the team this season</p>
         <ul>
+          <li><b>Wing–fuselage fillet</b><span>Against root separation at high angle of attack.</span></li>
           <li><b>MRF propellers</b><span>Spinning propellers simulated on the complete aircraft.</span></li>
           <li><b>Fowler flaps</b><span>Designed in-house: gap, overlap and second element over 140 2D simulations, γ–Re<sub>θ</sub> transition.</span></li>
-          <li><b>Wing–fuselage fillet</b><span>Against root separation at high angle of attack.</span></li>
           <li><b>Winglets</b><span>Ready in time to be laminated with the wing, not 3D-printed.</span></li>
         </ul>
       </div>
@@ -612,8 +612,8 @@
 
       <div class="sub design" id="design">
         <p class="meta">Design studies, autumn 2026</p>
-        <h3>Designing Iris: Fillet, Winglets, Propellers and Fowler Flaps</h3>
-        <p class="design-role"><strong>My role.</strong> I worked on the fillet, winglet and propeller studies directly, from the setup of the cases to the results.</p>
+        <h3>Designing Iris: Fillet, Propellers, Fowler Flaps and Winglets</h3>
+        <p class="design-role"><strong>My role.</strong> I worked on the fillet, propeller and winglet studies directly, from the setup of the cases to the results.</p>
 
         <div class="study" id="fillet">
           <figure>
@@ -639,22 +639,6 @@
           </div>
         </div>
 
-        <div class="study" id="winglets">
-          <figure>
-            <a href="img/iris-winglets-v2.png" class="study-chart tall"><img src="img/iris-winglets-v2.png" alt="Drag reduction of thirteen winglet geometries against the wing without winglets: best −1.67% with 120 mm span, 30 degrees cant, 30 degrees sweep, Clark airfoil" loading="lazy"></a>
-            <figcaption>Drag reduction of each geometry against the same wing without winglets.</figcaption>
-          </figure>
-          <div class="study-text">
-            <p class="study-n">02</p>
-            <h4>Winglets</h4>
-            <p class="result">−1.67% drag of the wing.</p>
-            <p class="text">Thirteen geometries in three iterations, each simulated in RANS on the complete wing and compared with the same wing without winglets. The best: 120 mm span, 30° cant, 30° sweep, Clark airfoil.</p>
-            <p class="text">Longer winglets (160 mm) and steeper cant (45°) did worse, and 30° of sweep beat 45°. On the best geometry, 2° of toe-out came close, 2° of toe-in lost about a third of the gain, and the PSU airfoil did slightly worse than the Clark.</p>
-            <a href="img/iris-winglet-cad.jpg" class="study-cad side"><img src="img/iris-winglet-cad.jpg" alt="CAD model of Iris: the upturned winglet at the wing tip, the motor mounts on the wing and the nose" loading="lazy"></a>
-            <p class="side-cap">The chosen winglet on the CAD model of Iris.</p>
-          </div>
-        </div>
-
         <div class="study" id="propellers">
           <figure>
             <a href="img/iris-prop-sweep-v2.png" class="study-chart"><img src="img/iris-prop-sweep-v2.png" alt="Mid-fidelity sweep: change in drag against mount height for four spanwise positions; drag falls as the mount rises; the four positions run in RANS are circled" loading="lazy"></a>
@@ -665,7 +649,7 @@
             <figcaption>RANS with the propellers in MRF: Q-criterion isosurface 1000, coloured by total pressure coefficient, C<sub>pT</sub>. Drag to rotate, click and scroll to zoom.</figcaption>
           </figure>
           <div class="study-text">
-            <p class="study-n">03</p>
+            <p class="study-n">02</p>
             <h4>Propeller Placement</h4>
             <p class="result">RANS reversed the sweep: raising the mount from 60 to 75 mm costs 15% drag, to 100 mm 59%.</p>
             <ol class="flow">
@@ -689,8 +673,8 @@
         </div>
         <figure class="lift-row">
           <div class="lift-pair">
-            <a href="img/iris-lift-noprops.jpg"><img src="img/iris-lift-noprops.jpg" alt="Spanwise lift distribution without propellers, 17.7% from elliptical" loading="lazy"></a>
-            <a href="img/iris-lift-props.jpg"><img src="img/iris-lift-props.jpg" alt="Spanwise lift distribution with propellers, 23.4% from elliptical, with two peaks behind the propellers" loading="lazy"></a>
+            <a href="img/iris-lift-noprops-v2.png"><img src="img/iris-lift-noprops-v2.png" alt="Spanwise lift distribution without propellers, 17.7% from elliptical" loading="lazy"></a>
+            <a href="img/iris-lift-props-v2.png"><img src="img/iris-lift-props-v2.png" alt="Spanwise lift distribution with propellers, 23.4% from elliptical, with two peaks behind the propellers" loading="lazy"></a>
           </div>
           <figcaption>Spanwise lift in RANS, without (left) and with the propellers (right), against the elliptical distribution with the same lift.</figcaption>
         </figure>
@@ -703,7 +687,7 @@
         <figcaption>Efficiency over gap and overlap, near stall: 11.3° angle of attack, 12 m/s, flap at 25°. Dots: 38 of the 140 simulations.</figcaption>
         </figure>
         <div class="study-text">
-        <p class="study-n">04</p>
+        <p class="study-n">03</p>
         <h4>Fowler Flaps</h4>
         <p class="result">+38% lift and −49% drag against a plain flap, both deflected by 25°.</p>
         <p class="text">Iris has to fly slowly at the water drop without stalling, and take off in 20 m: both need more lift at low speed. At the same deflection, Fowler flaps give over a third more lift than traditional ones, with double the efficiency. The blowing effect by the gap between the two elements delays the boundary layer's separation, drastically reducing drag.</p>
@@ -720,6 +704,26 @@
         <a href="img/iris-fowler-cfd-plain.jpg"><img src="img/iris-fowler-cfd-plain.jpg" alt="Velocity field with the plain flap: separated flow over the flap and a wide, oscillating wake" loading="lazy"></a>
         <a href="img/iris-fowler-cfd-slotted.jpg"><img src="img/iris-fowler-cfd-slotted.jpg" alt="Velocity field with the Fowler flap: the flow follows the flap and the wake is thin" loading="lazy"></a></div>
         <figcaption>Velocity magnitude with the plain flap (left) and the Fowler flap (right). Blue: slow flow, thick and separated behind the plain flap.</figcaption></figure>
+
+        <div class="study" id="winglets">
+          <figure>
+            <div class="fillet-3d">
+              <iframe src="img/iris-winglet-3d.html" title="Interactive 3D model of the Iris wing tip, without the winglet on the left and with it on the right: vorticity just behind the trailing edge" loading="lazy"></iframe>
+            </div>
+            <figcaption>Streamwise vorticity on a plane just behind the wing tip. Without the winglet it gathers in one tip vortex; with it, it spreads along the winglet and the vortex core carries about 30% less circulation. Drag to rotate, click and scroll to zoom.</figcaption>
+            <a href="img/iris-winglet-gain.png" class="study-chart"><img src="img/iris-winglet-gain.png" alt="Best winglet against the wing without: drag −1.67%, lift +0.6%, lift-to-drag ratio +2.3%" loading="lazy"></a>
+            <figcaption>The best winglet against the wing without, in RANS on the wing at α = 0° and 20.6 m/s.</figcaption>
+          </figure>
+          <div class="study-text">
+            <p class="study-n">04</p>
+            <h4>Winglets</h4>
+            <p class="result">−1.67% drag of the wing.</p>
+            <p class="text">Thirteen geometries in three iterations, each simulated in RANS on the complete wing and compared with the same wing without winglets. The best: 120 mm span, 30° cant, 30° sweep, Clark airfoil.</p>
+            <p class="text">Longer winglets (160 mm) and steeper cant (45°) did worse, and 30° of sweep beat 45°. On the best geometry, 2° of toe-out came close, 2° of toe-in lost about a third of the gain, and the PSU airfoil did slightly worse than the Clark.</p>
+            <a href="img/iris-winglets-v2.png" class="study-chart tall side"><img src="img/iris-winglets-v2.png" alt="Drag reduction of thirteen winglet geometries against the wing without winglets: best −1.67% with 120 mm span, 30 degrees cant, 30 degrees sweep, Clark airfoil" loading="lazy"></a>
+            <p class="side-cap">Drag reduction of each geometry against the same wing without winglets.</p>
+          </div>
+        </div>
       </div>
 
       <div class="sub" id="department">
