@@ -200,6 +200,9 @@
   .firsts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .firsts li { padding: 4px 24px 0 0; border-top: 2px solid var(--accent); padding-top: 14px; margin-right: 20px; }
   .firsts li b { display: block; font: 400 1.25rem/1.2 var(--display); letter-spacing: -0.015em; color: var(--ink); margin-bottom: 8px; }
+  .firsts li a { display: block; color: inherit; text-decoration: none; border: 0; }
+  .firsts li b::after { content: " ↓"; font-size: 0.8em; color: var(--accent); }
+  .firsts li a:hover b, .firsts li a:focus-visible b { color: var(--accent); }
   .firsts li span { display: block; font-size: 0.9rem; line-height: 1.5; color: var(--body); }
   @media (max-width: 900px) { .firsts ul { grid-template-columns: 1fr 1fr; row-gap: 24px; } }
   @media (max-width: 520px) { .firsts ul { grid-template-columns: 1fr; } }
@@ -509,10 +512,10 @@
       <div class="firsts" aria-label="New for the team this season">
         <p class="firsts-label">New for the team this season</p>
         <ul>
-          <li><b>Wing–fuselage fillet</b><span>Against root separation at high angle of attack.</span></li>
-          <li><b>MRF propellers</b><span>Spinning propellers simulated on the complete aircraft.</span></li>
-          <li><b>Fowler flaps</b><span>Designed in-house: gap, overlap and second element over 140 2D simulations, γ–Re<sub>θ</sub> transition.</span></li>
-          <li><b>Winglets</b><span>Ready in time to be laminated with the wing, not 3D-printed.</span></li>
+          <li><a href="#fillet"><b>Wing–fuselage fillet</b><span>Against root separation at high angle of attack.</span></a></li>
+          <li><a href="#propellers"><b>MRF propellers</b><span>Spinning propellers simulated on the complete aircraft.</span></a></li>
+          <li><a href="#fowler"><b>Fowler flaps</b><span>Designed in-house: gap, overlap and second element over 140 2D simulations, γ–Re<sub>θ</sub> transition.</span></a></li>
+          <li><a href="#winglets"><b>Winglets</b><span>Ready in time to be laminated with the wing, not 3D-printed.</span></a></li>
         </ul>
       </div>
 
