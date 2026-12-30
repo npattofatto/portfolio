@@ -248,6 +248,8 @@
   .study .compare { aspect-ratio: 16 / 9 !important; }
   .fillet-3d { aspect-ratio: 16 / 9; background: var(--frame); border-radius: 2px; overflow: hidden; }
   .fillet-3d[hidden] { display: none; }
+  #cmp-3d, #cmp-cfx { aspect-ratio: 3 / 2; }
+  @media (max-width: 520px) { #cmp-3d, #cmp-cfx { aspect-ratio: 1.1; } }
   .prop-3d { margin-top: 22px; }
   .fillet-3d iframe { display: block; width: 100%; height: 100%; border: 0; }
   .study-tabs { margin: 12px 0 0; }
@@ -551,17 +553,17 @@
         <div class="study" id="fillet">
           <figure>
             <div class="fillet-3d" id="cmp-3d">
-              <iframe src="img/iris-fillet-3d.html?v=4" title="Interactive 3D model of Iris: left half without the fillet, right half with it, with the low-energy wake of each" loading="lazy"></iframe>
+              <iframe src="img/iris-fillet-3d.html?v=6" title="Interactive 3D model of Iris without the fillet on the left and with it on the right. A plane moves from the nose to the tail and shows the wake" loading="lazy"></iframe>
             </div>
             <div class="fillet-3d" id="cmp-cfx" hidden>
               <iframe src="img/iris-fillet-cfx.html?v=6" title="Iris without the fillet on the left and with it on the right, coloured by the streamwise wall shear stress, with skin-friction lines" loading="lazy"></iframe>
             </div>
             <div class="pv-steps study-tabs" role="tablist" aria-label="Field shown">
-              <button type="button" class="pv-step is-on" data-show="cmp-3d" role="tab" aria-selected="true">Wake in 3D</button>
+              <button type="button" class="pv-step is-on" data-show="cmp-3d" role="tab" aria-selected="true">Wake along the aircraft</button>
               <button type="button" class="pv-step" data-show="cmp-cfx" role="tab" aria-selected="false">Wall shear stress</button>
             </div>
             <div class="caps">
-            <figcaption data-for="cmp-3d">C<sub>pT</sub> isosurface 0.6, at 8.5° and 12 m/s. Drag to rotate, click and scroll to zoom.</figcaption>
+            <figcaption data-for="cmp-3d">Total pressure coefficient, C<sub>pT</sub>, on a plane that moves from nose to tail, at 8.5° and 12 m/s. Light: low total pressure, the wake. Drag to rotate, click and scroll to zoom, use the slider to move the plane.</figcaption>
             <figcaption data-for="cmp-cfx" hidden>Streamwise wall shear stress, C<sub>f,x</sub>, at 8.5° and 12 m/s, with skin-friction lines. Blue: reversed flow. Drag to rotate, click and scroll to zoom.</figcaption>
             </div>
           </figure>
