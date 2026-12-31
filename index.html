@@ -527,6 +527,14 @@
 
       <div class="firsts">
         <div>
+          <h3>Tools I made</h3>
+          <ul>
+            <li><a href="#meshing"><b>snappyTune</b><span>sets snappyHexMeshDict by itself from the CAD</span></a></li>
+            <li><a href="#multifidelity"><b>Multi-fidelity model</b><span>lift and drag of a new wing in seconds</span></a></li>
+            <li><a href="#viewer"><b>Postpro Viewer</b><span>a 50-million-cell run on a laptop</span></a></li>
+          </ul>
+        </div>
+        <div>
           <h3>New for the team this season</h3>
           <ul>
             <li><a href="#fillet"><b>Wing–fuselage fillet</b><span>against root separation at high angle of attack</span></a></li>
@@ -535,15 +543,156 @@
             <li><a href="#winglets"><b>Winglets</b><span>laminated with the wing, not 3D-printed</span></a></li>
           </ul>
         </div>
-        <div>
-          <h3>Tools I made</h3>
-          <ul>
-            <li><a href="#multifidelity"><b>Multi-fidelity model</b><span>lift and drag of a new wing in seconds</span></a></li>
-            <li><a href="#meshing"><b>snappyTune</b><span>sets snappyHexMeshDict by itself from the CAD</span></a></li>
-            <li><a href="#viewer"><b>Postpro Viewer</b><span>a 50-million-cell run on a laptop</span></a></li>
-          </ul>
-        </div>
       </div>
+
+      <div class="tools-head" id="tools">
+        <h3>Tools I Made</h3>
+      </div>
+
+      <article class="paper" id="meshing">
+        <figure>
+          <div class="patch-viewer" id="patch-viewer">
+            <div class="fillet-3d">
+              <iframe src="img/iris-snappytune-steps.html?v=1" id="pv-frame" title="Interactive 3D animation of how snappyTune meshes Iris: sections measured on the CAD, refinement levels, prism layers on the real mesh, final check" loading="lazy"></iframe>
+            </div>
+            <div class="pv-bar">
+              <div class="pv-steps" role="tablist" aria-label="What the view shows">
+                <button type="button" class="pv-step is-on" data-step="0" role="tab" aria-selected="true">1. Measure</button>
+                <button type="button" class="pv-step" data-step="1" role="tab" aria-selected="false">2. Refine</button>
+                <button type="button" class="pv-step" data-step="2" role="tab" aria-selected="false">3. Grow the layers</button>
+                <button type="button" class="pv-step" data-step="3" role="tab" aria-selected="false">4. Check</button>
+              </div>
+              <ul class="pv-legend" id="pv-legend"></ul>
+            </div>
+            <p class="pv-cap" id="pv-cap">The tool cuts wing, winglets and tail into sections and measures each one: chord, leading-edge radius, trailing-edge thickness. Every setting of the mesh starts from these numbers. Drag to rotate, click and scroll to zoom.</p>
+          </div>
+          <div class="mesh-stats">
+            <dl class="stats">
+              <div><dt>Mesh, half aircraft with motor mounts and winglets</dt><dd>33.1 million cells</dd></div>
+              <div><dt>First layer</dt><dd>28 µm, set for y+ ≈ 1</dd></div>
+              <div><dt>Layers kept, wing, fuselage and motor mounts</dt><dd>12 of 12</dd></div>
+              <div><dt>Layers kept, tail and winglets</dt><dd>9 of 9</dd></div>
+              <div><dt>Wall area with the full stack</dt><dd>99.9%</dd></div>
+              <div><dt>Stack thickness reached, by patch</dt><dd>86–97%</dd></div>
+              <div><dt>Quality check</dt><dd>checkMesh OK; max skewness 3.8</dd></div>
+              <div><dt>Meshing time</dt><dd>17 min on 112 cores</dd></div>
+            </dl>
+            <p class="stats-note">Mesh of Iris generated on 31 December 2026 with version 8.2 of the tool, with no hand edits. The production mesh of the previous version had 51.8 million cells and kept 11.6 to 11.8 of 12 layers on wing and fuselage.</p>
+          </div>
+        </figure>
+        <div class="body">
+          <p class="meta">Mesh tool of the Fly-Mi CFD setup, October–December 2026, in use</p>
+          <h3>snappyTune: Mesh Refinement Set by the Geometry</h3>
+          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="lede">A 33-million-cell mesh of Iris with no refinement written by hand: up to 12 prism layers from a first cell sized for y+ ≈ 1, all kept on 99.9% of the wall.</p>
+          <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, directing LLM tools to write the code; members of the department helped extend it to the fuselage.</p>
+          <p class="text">snappyHexMesh, the OpenFOAM mesher, needs every refinement level, refinement strip and boundary-layer setting written by hand for each geometry. For Heméra I did that myself, case by case. With twenty people and new geometries every week, that step had to go. snappyTune reads the surface of the aircraft, recognises fuselage, wing, winglets, tail and motor mounts, and cuts every lifting surface into about 120 sections. From the radius of the leading edge, the thickness of the trailing edge and the curvature of the skin it decides where the cells must be small. It then writes the mesh dictionary, with the prism layers and the force groups of each component, and estimates the number of cells before anything is run. It runs inside the launch command, so nobody edits the dictionary.</p>
+          <p class="text">The current version rests on one idea: a single thick stack of layers on wide wall cells. Where the surface is flat, a wall cell can be up to 60 times wider than the first layer is high; the cells saved there pay for a full stack on every component, with no strip or zone on a shorter one. Only edges, junctions and tight curves are refined, by one or two levels.</p>
+          <details class="more"><summary>How the first cell and the layer stack are set</summary>
+          <p class="text">The first cell is set by the physics of the run. From the highest speed of the polar, the tool computes the Reynolds number of each component on its own length, estimates the wall shear stress with a turbulent flat-plate law, and sizes the first layer for y+ = 1. The smallest value, 28 µm, is used on the whole aircraft. Each layer is 1.24 times the one below, so 12 layers make 1.41 mm. Tail and winglets take the first 9 layers of the same stack, because they are tilted against the grid, by 34° and 24°, and their trailing edges are thinner.</p>
+          <p class="text">These numbers come from tests on pieces cut out of the aircraft. The 0.8 mm trailing edge sets the limit: at 8° of incidence, 12 layers are lost on 0.3% of the wing piece, 13 on 1.5%, 14 on 7%. The tests also showed why layers used to disappear around the edges: one strict cell-quality check rejected a handful of faces, and the mesher then removed the layers for about 10 mm around them. The check stays strict on the base mesh and is relaxed only while the layers are added; on the leading-edge piece the area lost went from 5.9% to zero.</p>
+          </details>
+          <p class="text"><strong>Results.</strong> On the full aircraft every component keeps the layers it was given: 12 on wing, fuselage and motor mounts, 9 on tail and winglets. Fewer layers remain on 12 cm² out of 1.23 m² of wall, shown in red in the last view. The mesh has 33.1 million cells, against an estimate of 34 million made by the tool before meshing. The next step is the first flow solution on this mesh, to measure its y+. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
+          <div class="mesh-side">
+            <a class="yplus-thumb" href="img/iris-yplus-v2.png"><img src="img/iris-yplus-v2.png?v=2" alt="Wall y+ on Iris with its motor mounts, colour scale 0 to 5: almost all the surface at the low end, scattered peaks along the leading edge, on the nose and at the junctions" loading="lazy"></a>
+            <figcaption>Wall y+ on Iris with its motor mounts, from a RANS run on a mesh set entirely by the previous version of the tool. Scale from 0 to 5: almost all the surface sits at the low end, with isolated peaks along the leading edge, on the nose and at the junctions.</figcaption>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper" id="multifidelity">
+        <figure>
+          <div class="mf-diagram">
+            <svg viewBox="0 0 420 250" role="img" aria-label="Structure of the model: Flow5 and DATCOM are each corrected toward RANS by a Gaussian process and the two corrected predictions are fused into one prediction with an uncertainty band">
+              <defs><marker id="mfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#858e9c"/></marker></defs>
+              <g font-family="Inter Tight, system-ui, sans-serif" font-size="13" fill="#c7cdd7">
+                <rect x="10" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="57" text-anchor="middle">Flow5</text>
+                <rect x="10" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="177" text-anchor="middle">DATCOM</text>
+                <rect x="160" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="50" text-anchor="middle">GP correction</text><text x="215" y="66" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
+                <rect x="160" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="170" text-anchor="middle">GP correction</text><text x="215" y="186" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
+                <rect x="310" y="90" width="100" height="44" rx="3" fill="#11161e" stroke="#eef1f5"/><text x="360" y="110" text-anchor="middle">fused</text><text x="360" y="126" text-anchor="middle" font-size="11" fill="#858e9c">CL, CD ± band</text>
+                <text x="215" y="236" text-anchor="middle" font-size="11" fill="#858e9c">trained on 30 RANS cases, 4 configurations of 3 wings</text>
+              </g>
+              <g stroke="#858e9c" stroke-width="1.4" fill="none" marker-end="url(#mfa)">
+                <path d="M120 52H156"/><path d="M120 172H156"/><path d="M270 52C292 52 290 104 306 108"/><path d="M270 172C292 172 290 120 306 116"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Structure of the model. Each low-fidelity solver is corrected toward the RANS, and the two corrections are fused with an uncertainty band.</figcaption>
+                  
+          <a href="img/mf-cl-alpha-v2.png"><img src="img/mf-cl-alpha-v2.png" alt="Lift coefficient of the iteration-12 wing against angle: raw Flow5 and DATCOM curves above the RANS points, the model curve with its uncertainty band through them" loading="lazy"></a>
+          <figcaption class="mf-cl">Lift curve of the wing of design iteration 12, predicted only from the other two wings: none of its RANS points enters the model. Flow5 stops where its viscous analysis does not converge.</figcaption>
+                  </figure>
+        <div class="body">
+          <p class="meta">Own project, 2026, in progress</p>
+          <h3>Correcting Low-Fidelity Solvers toward RANS with Gaussian Processes</h3>
+          <p class="authors">N. Pattofatto</p>
+          <p class="lede">Mean error of 1.2% in lift and 1.7% in drag against RANS, on wings the model has not seen, from solvers that run in seconds.</p>
+          <p class="text"><strong>My role.</strong> Own project, started because the low-fidelity solvers of the team were far from the CFD in value while their trends resembled it. I built the model and its database from the RANS simulations of Iris, Fly-Mi's aircraft for the 2026–2027 season.</p>
+          <p class="text">A RANS case of Iris takes hours on 112 cores; Flow5 and DATCOM run in seconds but miss lift and drag by 12–20% on average. Their errors are regular, though: the points of different wings fall on the same curves. The model learns that error from the wings that already have RANS and removes it from a new wing, with an uncertainty band.</p>
+          <details class="more"><summary>How the model works</summary>
+          <p class="text">Each solver is corrected separately, as CFD = ρ · solver + δ, where δ is a Gaussian process: a regression that returns a mean and an uncertainty that grows away from the data. Lift is corrected as a function of the solver's own lift coefficient, which already summarises angle and geometry; drag through a scaling that varies linearly with the angle seen by the wing, plus a residual. The two corrected solvers are fused with weights set by their uncertainty, and their disagreement widens the band. A last term, calibrated by predicting each wing from the others, covers the error a new wing brings of its own. The database is 30 RANS cases on four configurations of three Iris wings, which differ in setting angle, area and twist.</p>
+          </details>
+          <p class="text"><strong>Results.</strong> Three wings, each predicted from the other two: 1.2% mean error in lift and 1.7% in drag, against 5.0% and 3.8% when the RANS of the other wings is simply interpolated in angle; 97% of the RANS values fall inside the ±2σ band. On Heméra, a different wing at a different Reynolds number, the model missed lift and drag and its band did not cover the CFD: the band depends only on the solvers' integrated coefficients and the angle of attack. Whether the low-fidelity solution of a new design can tell how far its correction can be trusted is the question I want to work on next. Errors are relative to the RANS, whose own accuracy is not known.</p>
+        </div>
+      </article>
+      <div class="mf-figs">
+        <figure>
+          <a href="img/mf-polar-v2.png"><img src="img/mf-polar-v2.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
+          <figcaption>Drag polar of the same wing. The crosses on the model are ±2σ on lift and drag.</figcaption>
+        </figure>
+        <figure>
+          <a href="img/mf-errors-v2.png"><img src="img/mf-errors-v2.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
+          <figcaption>Mean error against RANS over the 30 RANS cases of the three wings, each wing predicted from the other two.</figcaption>
+        </figure>
+      </div>
+
+      <article class="paper" id="viewer">
+        <figure>
+          <div class="fillet-3d vw-3d">
+            <iframe src="img/iris-viewer-3d.html" title="Interactive 3D model of Iris with propellers: pressure on the surface and a plane of total pressure that moves along the aircraft" loading="lazy"></iframe>
+          </div>
+          <figcaption>Iris with propellers at 0° and 20.6 m/s, 49.7 million cells: C<sub>p</sub> on the surface and C<sub>pT</sub> on a plane that moves along the aircraft. Red: energy lost by the flow. Blue: energy added by the propellers. Drag to turn, use the slider to move the plane.</figcaption>
+          <a href="img/iris-viewer-export.webp" style="margin-top:28px"><img src="img/iris-viewer-export.webp" alt="Six pictures of the pressure coefficient around the wing section at y = −0.75 m, from 0 to 8.5 degrees, with the same framing, the same scale and the title block of the team" loading="lazy" width="1920" height="1080"></a>
+          <figcaption>The export standard: same section, framing and scale for every run, with the title block of the team. Here C<sub>p</sub> at y = −0.75 m, from 0° to 8.5°.</figcaption>
+          <div class="mf-diagram vw-flow">
+            <svg viewBox="0 0 420 160" role="img" aria-label="How the data move: the 19 GB solution stays on the HPC, where the Python reader reduces it to 283 MB; only those are downloaded and opened in the viewer on a laptop">
+              <defs><marker id="vwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#858e9c"/></marker></defs>
+              <rect x="4" y="26" width="258" height="124" rx="3" fill="none" stroke="#3a4352" stroke-dasharray="4 4"/>
+              <g font-family="Inter Tight, system-ui, sans-serif" font-size="13" fill="#c7cdd7" text-anchor="middle">
+                <text x="133" y="16" font-size="11" fill="#858e9c">on the HPC</text><text x="367" y="16" font-size="11" fill="#858e9c">on a laptop</text>
+                <rect x="16" y="60" width="104" height="56" rx="3" fill="#11161e" stroke="#3a4352"/><text x="68" y="84">Solution</text><text x="68" y="102" font-size="11" fill="#858e9c">19 GB</text>
+                <rect x="150" y="60" width="104" height="56" rx="3" fill="#11161e" stroke="#d1495b"/><text x="202" y="84">Python reader</text><text x="202" y="102" font-size="11" fill="#858e9c">on all the cores</text>
+                <rect x="320" y="60" width="96" height="56" rx="3" fill="#11161e" stroke="#eef1f5"/><text x="368" y="84">Viewer</text><text x="368" y="102" font-size="11" fill="#858e9c">in the browser</text>
+                <text x="291" y="78" font-size="12" fill="#dd6273">283 MB</text>
+              </g>
+              <g stroke="#858e9c" stroke-width="1.4" fill="none" marker-end="url(#vwa)"><path d="M120 88H146"/><path d="M254 88H316"/></g>
+            </svg>
+          </div>
+          <figcaption>The solution stays on the HPC: only what the viewer needs is downloaded.</figcaption>
+        </figure>
+        <div class="body">
+          <p class="meta">Post-processing tool of the Fly-Mi CFD setup, December 2026</p>
+          <h3>Postpro Viewer: CFD Results without Downloading the Solution</h3>
+          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
+          <p class="lede">A 19 GB solution becomes 283 MB, 67 times less, and every run is looked at in the same way.</p>
+          <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, from the reading of the OpenFOAM fields to the pictures it exports.</p>
+          <p class="text"><strong>What it is.</strong> A post-processing program in two parts. A Python reader runs on the HPC, next to the solution, and does the calculations on the mesh. The viewer runs on your own computer and shows the result.</p>
+          <p class="text"><strong>How it opens.</strong> <code>postpro</code> and the name of the run download the data, <code>viewer</code> starts the program from the terminal. A small Python server starts in the background and the interface opens in a browser window, drawn by the graphics card. Everything stays on that computer: no website, no account, and Python is the only thing it needs.</p>
+          <p class="text"><strong>What it does.</strong></p>
+          <ul class="vw-list">
+            <li><b>Slices and 3D views</b> of pressure, velocity, vorticity, skin friction and y+, with streamlines and isosurfaces.</li>
+            <li><b>Two runs side by side</b>, or their difference, with the same view and scale.</li>
+            <li><b>Charts</b>: lift distribution, pressure along the sections, polars, convergence.</li>
+            <li><b>Forces</b> split by component, and loads for the structural team.</li>
+            <li><b>Export</b>: a saved template makes the same pictures, videos and charts for any run, with one command.</li>
+          </ul>
+          <details class="more"><summary>How the reader works on the mesh</summary>
+          <p class="text">It opens the OpenFOAM files of every processor directly, in parallel and without ParaView. Cell values are carried to the mesh points, and the points shared by more processors are summed together, so no seams appear between them. Every cell is then split into tetrahedra, on which the fields vary linearly, and sampled on regular grids: over 300 slices, the isosurfaces and a coarser volume. The slices sit at the same positions in every run, so two designs can be subtracted from each other. On the walls nothing is interpolated: they keep the faces and the values of the solver.</p>
+          </details>
+          <p class="text">The interactive 3D views of the fillet and propeller studies on this page start from its exports.</p>
+        </div>
+      </article>
 
       <div class="sub design" id="design">
         <p class="meta">Design studies, autumn 2026</p>
@@ -662,155 +811,6 @@
           </div>
         </div>
       </div>
-
-      <div class="tools-head" id="tools">
-        <h3>Tools I Made</h3>
-      </div>
-
-      <article class="paper" id="multifidelity">
-        <figure>
-          <div class="mf-diagram">
-            <svg viewBox="0 0 420 250" role="img" aria-label="Structure of the model: Flow5 and DATCOM are each corrected toward RANS by a Gaussian process and the two corrected predictions are fused into one prediction with an uncertainty band">
-              <defs><marker id="mfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#858e9c"/></marker></defs>
-              <g font-family="Inter Tight, system-ui, sans-serif" font-size="13" fill="#c7cdd7">
-                <rect x="10" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="57" text-anchor="middle">Flow5</text>
-                <rect x="10" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#3a4352"/><text x="65" y="177" text-anchor="middle">DATCOM</text>
-                <rect x="160" y="30" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="50" text-anchor="middle">GP correction</text><text x="215" y="66" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
-                <rect x="160" y="150" width="110" height="44" rx="3" fill="#11161e" stroke="#d1495b"/><text x="215" y="170" text-anchor="middle">GP correction</text><text x="215" y="186" text-anchor="middle" font-size="11" fill="#858e9c">toward RANS</text>
-                <rect x="310" y="90" width="100" height="44" rx="3" fill="#11161e" stroke="#eef1f5"/><text x="360" y="110" text-anchor="middle">fused</text><text x="360" y="126" text-anchor="middle" font-size="11" fill="#858e9c">CL, CD ± band</text>
-                <text x="215" y="236" text-anchor="middle" font-size="11" fill="#858e9c">trained on 30 RANS cases, 4 configurations of 3 wings</text>
-              </g>
-              <g stroke="#858e9c" stroke-width="1.4" fill="none" marker-end="url(#mfa)">
-                <path d="M120 52H156"/><path d="M120 172H156"/><path d="M270 52C292 52 290 104 306 108"/><path d="M270 172C292 172 290 120 306 116"/>
-              </g>
-            </svg>
-          </div>
-          <figcaption>Structure of the model. Each low-fidelity solver is corrected toward the RANS, and the two corrections are fused with an uncertainty band.</figcaption>
-                  
-          <a href="img/mf-cl-alpha-v2.png"><img src="img/mf-cl-alpha-v2.png" alt="Lift coefficient of the iteration-12 wing against angle: raw Flow5 and DATCOM curves above the RANS points, the model curve with its uncertainty band through them" loading="lazy"></a>
-          <figcaption class="mf-cl">Lift curve of the wing of design iteration 12, predicted only from the other two wings: none of its RANS points enters the model. Flow5 stops where its viscous analysis does not converge.</figcaption>
-                  </figure>
-        <div class="body">
-          <p class="meta">Own project, 2026, in progress</p>
-          <h3>Correcting Low-Fidelity Solvers toward RANS with Gaussian Processes</h3>
-          <p class="authors">N. Pattofatto</p>
-          <p class="lede">Mean error of 1.2% in lift and 1.7% in drag against RANS, on wings the model has not seen, from solvers that run in seconds.</p>
-          <p class="text"><strong>My role.</strong> Own project, started because the low-fidelity solvers of the team were far from the CFD in value while their trends resembled it. I built the model and its database from the RANS simulations of Iris, Fly-Mi's aircraft for the 2026–2027 season.</p>
-          <p class="text">A RANS case of Iris takes hours on 112 cores; Flow5 and DATCOM run in seconds but miss lift and drag by 12–20% on average. Their errors are regular, though: the points of different wings fall on the same curves. The model learns that error from the wings that already have RANS and removes it from a new wing, with an uncertainty band.</p>
-          <details class="more"><summary>How the model works</summary>
-          <p class="text">Each solver is corrected separately, as CFD = ρ · solver + δ, where δ is a Gaussian process: a regression that returns a mean and an uncertainty that grows away from the data. Lift is corrected as a function of the solver's own lift coefficient, which already summarises angle and geometry; drag through a scaling that varies linearly with the angle seen by the wing, plus a residual. The two corrected solvers are fused with weights set by their uncertainty, and their disagreement widens the band. A last term, calibrated by predicting each wing from the others, covers the error a new wing brings of its own. The database is 30 RANS cases on four configurations of three Iris wings, which differ in setting angle, area and twist.</p>
-          </details>
-          <p class="text"><strong>Results.</strong> Three wings, each predicted from the other two: 1.2% mean error in lift and 1.7% in drag, against 5.0% and 3.8% when the RANS of the other wings is simply interpolated in angle; 97% of the RANS values fall inside the ±2σ band. On Heméra, a different wing at a different Reynolds number, the model missed lift and drag and its band did not cover the CFD: the band depends only on the solvers' integrated coefficients and the angle of attack. Whether the low-fidelity solution of a new design can tell how far its correction can be trusted is the question I want to work on next. Errors are relative to the RANS, whose own accuracy is not known.</p>
-        </div>
-      </article>
-      <div class="mf-figs">
-        <figure>
-          <a href="img/mf-polar-v2.png"><img src="img/mf-polar-v2.png" alt="Drag polar of the same wing: raw Flow5 and DATCOM polars to the left of the RANS points, the model polar with ±2σ bars on lift and drag through them" loading="lazy"></a>
-          <figcaption>Drag polar of the same wing. The crosses on the model are ±2σ on lift and drag.</figcaption>
-        </figure>
-        <figure>
-          <a href="img/mf-errors-v2.png"><img src="img/mf-errors-v2.png" alt="Mean error against RANS: raw Flow5 about 12%, raw DATCOM 16 to 20%, interpolated RANS of the other wings 4 to 5%, model 1.2% in lift and 1.7% in drag" loading="lazy"></a>
-          <figcaption>Mean error against RANS over the 30 RANS cases of the three wings, each wing predicted from the other two.</figcaption>
-        </figure>
-      </div>
-
-      <article class="paper" id="meshing">
-        <figure>
-          <div class="patch-viewer" id="patch-viewer">
-            <div class="fillet-3d">
-              <iframe src="img/iris-snappytune-steps.html?v=1" id="pv-frame" title="Interactive 3D animation of how snappyTune meshes Iris: sections measured on the CAD, refinement levels, prism layers on the real mesh, final check" loading="lazy"></iframe>
-            </div>
-            <div class="pv-bar">
-              <div class="pv-steps" role="tablist" aria-label="What the view shows">
-                <button type="button" class="pv-step is-on" data-step="0" role="tab" aria-selected="true">1. Measure</button>
-                <button type="button" class="pv-step" data-step="1" role="tab" aria-selected="false">2. Refine</button>
-                <button type="button" class="pv-step" data-step="2" role="tab" aria-selected="false">3. Grow the layers</button>
-                <button type="button" class="pv-step" data-step="3" role="tab" aria-selected="false">4. Check</button>
-              </div>
-              <ul class="pv-legend" id="pv-legend"></ul>
-            </div>
-            <p class="pv-cap" id="pv-cap">The tool cuts wing, winglets and tail into sections and measures each one: chord, leading-edge radius, trailing-edge thickness. Every setting of the mesh starts from these numbers. Drag to rotate, click and scroll to zoom.</p>
-          </div>
-          <div class="mesh-stats">
-            <dl class="stats">
-              <div><dt>Mesh, half aircraft with motor mounts and winglets</dt><dd>33.1 million cells</dd></div>
-              <div><dt>First layer</dt><dd>28 µm, set for y+ ≈ 1</dd></div>
-              <div><dt>Layers kept, wing, fuselage and motor mounts</dt><dd>12 of 12</dd></div>
-              <div><dt>Layers kept, tail and winglets</dt><dd>9 of 9</dd></div>
-              <div><dt>Wall area with the full stack</dt><dd>99.9%</dd></div>
-              <div><dt>Stack thickness reached, by patch</dt><dd>86–97%</dd></div>
-              <div><dt>Quality check</dt><dd>checkMesh OK; max skewness 3.8</dd></div>
-              <div><dt>Meshing time</dt><dd>17 min on 112 cores</dd></div>
-            </dl>
-            <p class="stats-note">Mesh of Iris generated on 31 December 2026 with version 8.2 of the tool, with no hand edits. The production mesh of the previous version had 51.8 million cells and kept 11.6 to 11.8 of 12 layers on wing and fuselage.</p>
-          </div>
-        </figure>
-        <div class="body">
-          <p class="meta">Mesh tool of the Fly-Mi CFD setup, October–December 2026, in use</p>
-          <h3>snappyTune: Mesh Refinement Set by the Geometry</h3>
-          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
-          <p class="lede">A 33-million-cell mesh of Iris with no refinement written by hand: up to 12 prism layers from a first cell sized for y+ ≈ 1, all kept on 99.9% of the wall.</p>
-          <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, directing LLM tools to write the code; members of the department helped extend it to the fuselage.</p>
-          <p class="text">snappyHexMesh, the OpenFOAM mesher, needs every refinement level, refinement strip and boundary-layer setting written by hand for each geometry. For Heméra I did that myself, case by case. With twenty people and new geometries every week, that step had to go. snappyTune reads the surface of the aircraft, recognises fuselage, wing, winglets, tail and motor mounts, and cuts every lifting surface into about 120 sections. From the radius of the leading edge, the thickness of the trailing edge and the curvature of the skin it decides where the cells must be small. It then writes the mesh dictionary, with the prism layers and the force groups of each component, and estimates the number of cells before anything is run. It runs inside the launch command, so nobody edits the dictionary.</p>
-          <p class="text">The current version rests on one idea: a single thick stack of layers on wide wall cells. Where the surface is flat, a wall cell can be up to 60 times wider than the first layer is high; the cells saved there pay for a full stack on every component, with no strip or zone on a shorter one. Only edges, junctions and tight curves are refined, by one or two levels.</p>
-          <details class="more"><summary>How the first cell and the layer stack are set</summary>
-          <p class="text">The first cell is set by the physics of the run. From the highest speed of the polar, the tool computes the Reynolds number of each component on its own length, estimates the wall shear stress with a turbulent flat-plate law, and sizes the first layer for y+ = 1. The smallest value, 28 µm, is used on the whole aircraft. Each layer is 1.24 times the one below, so 12 layers make 1.41 mm. Tail and winglets take the first 9 layers of the same stack, because they are tilted against the grid, by 34° and 24°, and their trailing edges are thinner.</p>
-          <p class="text">These numbers come from tests on pieces cut out of the aircraft. The 0.8 mm trailing edge sets the limit: at 8° of incidence, 12 layers are lost on 0.3% of the wing piece, 13 on 1.5%, 14 on 7%. The tests also showed why layers used to disappear around the edges: one strict cell-quality check rejected a handful of faces, and the mesher then removed the layers for about 10 mm around them. The check stays strict on the base mesh and is relaxed only while the layers are added; on the leading-edge piece the area lost went from 5.9% to zero.</p>
-          </details>
-          <p class="text"><strong>Results.</strong> On the full aircraft every component keeps the layers it was given: 12 on wing, fuselage and motor mounts, 9 on tail and winglets. Fewer layers remain on 12 cm² out of 1.23 m² of wall, shown in red in the last view. The mesh has 33.1 million cells, against an estimate of 34 million made by the tool before meshing. The next step is the first flow solution on this mesh, to measure its y+. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
-          <div class="mesh-side">
-            <a class="yplus-thumb" href="img/iris-yplus-v2.png"><img src="img/iris-yplus-v2.png?v=2" alt="Wall y+ on Iris with its motor mounts, colour scale 0 to 5: almost all the surface at the low end, scattered peaks along the leading edge, on the nose and at the junctions" loading="lazy"></a>
-            <figcaption>Wall y+ on Iris with its motor mounts, from a RANS run on a mesh set entirely by the previous version of the tool. Scale from 0 to 5: almost all the surface sits at the low end, with isolated peaks along the leading edge, on the nose and at the junctions.</figcaption>
-          </div>
-        </div>
-      </article>
-
-      <article class="paper" id="viewer">
-        <figure>
-          <div class="fillet-3d vw-3d">
-            <iframe src="img/iris-viewer-3d.html" title="Interactive 3D model of Iris with propellers: pressure on the surface and a plane of total pressure that moves along the aircraft" loading="lazy"></iframe>
-          </div>
-          <figcaption>Iris with propellers at 0° and 20.6 m/s, 49.7 million cells: C<sub>p</sub> on the surface and C<sub>pT</sub> on a plane that moves along the aircraft. Red: energy lost by the flow. Blue: energy added by the propellers. Drag to turn, use the slider to move the plane.</figcaption>
-          <a href="img/iris-viewer-export.webp" style="margin-top:28px"><img src="img/iris-viewer-export.webp" alt="Six pictures of the pressure coefficient around the wing section at y = −0.75 m, from 0 to 8.5 degrees, with the same framing, the same scale and the title block of the team" loading="lazy" width="1920" height="1080"></a>
-          <figcaption>The export standard: same section, framing and scale for every run, with the title block of the team. Here C<sub>p</sub> at y = −0.75 m, from 0° to 8.5°.</figcaption>
-          <div class="mf-diagram vw-flow">
-            <svg viewBox="0 0 420 160" role="img" aria-label="How the data move: the 19 GB solution stays on the HPC, where the Python reader reduces it to 283 MB; only those are downloaded and opened in the viewer on a laptop">
-              <defs><marker id="vwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#858e9c"/></marker></defs>
-              <rect x="4" y="26" width="258" height="124" rx="3" fill="none" stroke="#3a4352" stroke-dasharray="4 4"/>
-              <g font-family="Inter Tight, system-ui, sans-serif" font-size="13" fill="#c7cdd7" text-anchor="middle">
-                <text x="133" y="16" font-size="11" fill="#858e9c">on the HPC</text><text x="367" y="16" font-size="11" fill="#858e9c">on a laptop</text>
-                <rect x="16" y="60" width="104" height="56" rx="3" fill="#11161e" stroke="#3a4352"/><text x="68" y="84">Solution</text><text x="68" y="102" font-size="11" fill="#858e9c">19 GB</text>
-                <rect x="150" y="60" width="104" height="56" rx="3" fill="#11161e" stroke="#d1495b"/><text x="202" y="84">Python reader</text><text x="202" y="102" font-size="11" fill="#858e9c">on all the cores</text>
-                <rect x="320" y="60" width="96" height="56" rx="3" fill="#11161e" stroke="#eef1f5"/><text x="368" y="84">Viewer</text><text x="368" y="102" font-size="11" fill="#858e9c">in the browser</text>
-                <text x="291" y="78" font-size="12" fill="#dd6273">283 MB</text>
-              </g>
-              <g stroke="#858e9c" stroke-width="1.4" fill="none" marker-end="url(#vwa)"><path d="M120 88H146"/><path d="M254 88H316"/></g>
-            </svg>
-          </div>
-          <figcaption>The solution stays on the HPC: only what the viewer needs is downloaded.</figcaption>
-        </figure>
-        <div class="body">
-          <p class="meta">Post-processing tool of the Fly-Mi CFD setup, December 2026</p>
-          <h3>Postpro Viewer: CFD Results without Downloading the Solution</h3>
-          <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
-          <p class="lede">A 19 GB solution becomes 283 MB, 67 times less, and every run is looked at in the same way.</p>
-          <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, from the reading of the OpenFOAM fields to the pictures it exports.</p>
-          <p class="text"><strong>What it is.</strong> A post-processing program in two parts. A Python reader runs on the HPC, next to the solution, and does the calculations on the mesh. The viewer runs on your own computer and shows the result.</p>
-          <p class="text"><strong>How it opens.</strong> <code>postpro</code> and the name of the run download the data, <code>viewer</code> starts the program from the terminal. A small Python server starts in the background and the interface opens in a browser window, drawn by the graphics card. Everything stays on that computer: no website, no account, and Python is the only thing it needs.</p>
-          <p class="text"><strong>What it does.</strong></p>
-          <ul class="vw-list">
-            <li><b>Slices and 3D views</b> of pressure, velocity, vorticity, skin friction and y+, with streamlines and isosurfaces.</li>
-            <li><b>Two runs side by side</b>, or their difference, with the same view and scale.</li>
-            <li><b>Charts</b>: lift distribution, pressure along the sections, polars, convergence.</li>
-            <li><b>Forces</b> split by component, and loads for the structural team.</li>
-            <li><b>Export</b>: a saved template makes the same pictures, videos and charts for any run, with one command.</li>
-          </ul>
-          <details class="more"><summary>How the reader works on the mesh</summary>
-          <p class="text">It opens the OpenFOAM files of every processor directly, in parallel and without ParaView. Cell values are carried to the mesh points, and the points shared by more processors are summed together, so no seams appear between them. Every cell is then split into tetrahedra, on which the fields vary linearly, and sampled on regular grids: over 300 slices, the isosurfaces and a coarser volume. The slices sit at the same positions in every run, so two designs can be subtracted from each other. On the walls nothing is interpolated: they keep the faces and the values of the solver.</p>
-          </details>
-          <p class="text">The interactive 3D views of the fillet and propeller studies on this page start from its exports.</p>
-        </div>
-      </article>
 
       <div class="sub" id="department">
         <p class="meta">Head of Aerodynamics, 2026</p>
