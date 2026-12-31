@@ -1206,11 +1206,11 @@
     var BODY = '#474e59', GREY = '#868f9f', RED = '#d1495b', PALE = '#f6c2c8', HOW = ' Drag to rotate, click and scroll to zoom.';
     var LEGENDS = [
       [[RED, 'Section being measured'], [GREY, 'Sections measured']],
-      [[BODY, '1.56 mm cells'], [GREY, '0.78 mm'], [RED, '0.39 mm'], [PALE, '0.20 mm']],
+      [[BODY, 'Wall cells of 1.56 mm'], [GREY, '0.78 mm'], [RED, '0.39 mm'], [PALE, '0.20 mm']],
       [[RED, 'Prism layers'], [GREY, 'Volume cells']],
       [[BODY, '12 layers'], [GREY, '9 layers'], [RED, 'Fewer than asked']]];
     var CAPS = [cap.textContent,
-      'Size of the cells on the wall of the final mesh, in the order in which the tool decides it: wide cells on the flat walls, then leading edges, trailing edges, junctions and tight curves.' + HOW,
+      'Colours show the size of the wall cells in the final mesh, not the components, in the order in which the tool decides it: wide cells on the flat walls, then leading edges, trailing edges, junctions and tight curves.' + HOW,
       'A section of the real mesh, cell by cell. The layers grow from the wall and push the volume cells outwards: the first is set to 28 µm, the stack to 1.41 mm, and it goes around the 0.8 mm trailing edge. Zoom in to see the first layer.' + HOW,
       'Every wall face of the final mesh, checked for the number of layers. The full stack is there on 99.9% of the wall; the few faces with fewer layers are in red.' + HOW];
     function send() { frame.contentWindow.postMessage({ step: step }, '*'); }
