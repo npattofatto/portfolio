@@ -320,16 +320,10 @@
   .pv-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .paper figure .patch-viewer { margin: 0 0 4px; }
   .pv-bar .pv-steps { flex-wrap: wrap; }
-  a.yplus-thumb { margin-top: 26px; }
   .pv-cap { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; line-height: 1.45; max-width: 90ch; }
   .paper#meshing { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
   #patch-viewer .fillet-3d { aspect-ratio: 1.08; height: auto; }
-  .mesh-side { margin-top: 28px; }
   .mesh-stats { margin-top: 26px; }
-  .mesh-side a.yplus-thumb { margin-top: 0; }
-  .mesh-side a.yplus-thumb { display: block; margin-top: 0; background: var(--frame); border-radius: 2px; overflow: hidden; }
-  .mesh-side a.yplus-thumb img { width: 100%; display: block; }
-  .mesh-side figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
   @media (max-width: 900px) { .paper#meshing { grid-template-columns: 1fr; } }
   .mf-diagram { background: var(--frame); border-radius: 2px; padding: 18px 14px; }
   .mf-diagram svg { display: block; width: 100%; height: auto; }
@@ -553,7 +547,7 @@
         <figure>
           <div class="patch-viewer" id="patch-viewer">
             <div class="fillet-3d">
-              <iframe src="img/iris-snappytune-steps.html?v=1" id="pv-frame" title="Interactive 3D animation of how snappyTune meshes Iris: sections measured on the CAD, refinement levels, prism layers on the real mesh, final check" loading="lazy"></iframe>
+              <iframe src="img/iris-snappytune-steps.html?v=2" id="pv-frame" title="Interactive 3D animation of how snappyTune meshes Iris: sections measured on the CAD, refinement levels, prism layers on the real mesh, final check, y+ measured on the wall" loading="lazy"></iframe>
             </div>
             <div class="pv-bar">
               <div class="pv-steps" role="tablist" aria-label="What the view shows">
@@ -561,6 +555,7 @@
                 <button type="button" class="pv-step" data-step="1" role="tab" aria-selected="false">2. Refine</button>
                 <button type="button" class="pv-step" data-step="2" role="tab" aria-selected="false">3. Grow the layers</button>
                 <button type="button" class="pv-step" data-step="3" role="tab" aria-selected="false">4. Check</button>
+                <button type="button" class="pv-step" data-step="4" role="tab" aria-selected="false">5. Measure y+</button>
               </div>
               <ul class="pv-legend" id="pv-legend"></ul>
             </div>
@@ -574,17 +569,20 @@
               <div><dt>Layers kept, tail and winglets</dt><dd>9 of 9</dd></div>
               <div><dt>Wall area with the full stack</dt><dd>99.9%</dd></div>
               <div><dt>Stack thickness reached, by patch</dt><dd>86–97%</dd></div>
+              <div><dt>Mean y+ on the wall</dt><dd>0.71</dd></div>
+              <div><dt>Highest y+</dt><dd>12.1, at the winglet tip</dd></div>
+              <div><dt>Wall area with y+ of 1 or more</dt><dd>7.3%</dd></div>
               <div><dt>Quality check</dt><dd>checkMesh OK; max skewness 3.8</dd></div>
               <div><dt>Meshing time</dt><dd>17 min on 112 cores</dd></div>
             </dl>
-            <p class="stats-note">Mesh of Iris generated on 31 December 2026 with version 8.2 of the tool, with no hand edits. The production mesh of the previous version had 51.8 million cells and kept 11.6 to 11.8 of 12 layers on wing and fuselage.</p>
+            <p class="stats-note">Mesh of Iris generated on 31 December 2026 with version 8.2 of the tool, with no hand edits. y+ is weighted by area and comes from the wall shear stress of a RANS run at 3° and 16.5 m/s, on a mesh of 33.0 million cells made the same day with version 8.2.1. The production mesh of the previous version had 51.8 million cells and kept 11.6 to 11.8 of 12 layers on wing and fuselage.</p>
           </div>
         </figure>
         <div class="body">
           <p class="meta">Mesh tool of the Fly-Mi CFD setup, October–December 2026, in use</p>
           <h3>snappyTune: Mesh Refinement Set by the Geometry</h3>
           <p class="authors">N. Pattofatto, Fly-Mi EUROAVIA Milano, Aerodynamics Department</p>
-          <p class="lede">A 33-million-cell mesh of Iris with no refinement written by hand: up to 12 prism layers from a first cell sized for y+ ≈ 1, all kept on 99.9% of the wall.</p>
+          <p class="lede">A 33-million-cell mesh of Iris with no refinement written by hand: up to 12 prism layers from a first cell sized for y+ ≈ 1, all kept on 99.9% of the wall. In the flow run the mean y+ is 0.71.</p>
           <p class="text"><strong>My role.</strong> I designed the tool in my third year of the BSc, directing LLM tools to write the code; members of the department helped extend it to the fuselage.</p>
           <p class="text">snappyHexMesh, the OpenFOAM mesher, needs every refinement level, refinement strip and boundary-layer setting written by hand for each geometry. For Heméra I did that myself, case by case. With twenty people and new geometries every week, that step had to go. snappyTune reads the surface of the aircraft, recognises fuselage, wing, winglets, tail and motor mounts, and cuts every lifting surface into about 120 sections. From the radius of the leading edge, the thickness of the trailing edge and the curvature of the skin it decides where the cells must be small. It then writes the mesh dictionary, with the prism layers and the force groups of each component, and estimates the number of cells before anything is run. It runs inside the launch command, so nobody edits the dictionary.</p>
           <p class="text">The current version rests on one idea: a single thick stack of layers on wide wall cells. Where the surface is flat, a wall cell can be up to 60 times wider than the first layer is high; the cells saved there pay for a full stack on every component, with no strip or zone on a shorter one. Only edges, junctions and tight curves are refined, by one or two levels.</p>
@@ -592,11 +590,7 @@
           <p class="text">The first cell is set by the physics of the run. From the highest speed of the polar, the tool computes the Reynolds number of each component on its own length, estimates the wall shear stress with a turbulent flat-plate law, and sizes the first layer for y+ = 1. The smallest value, 28 µm, is used on the whole aircraft. Each layer is 1.24 times the one below, so 12 layers make 1.41 mm. Tail and winglets take the first 9 layers of the same stack, because they are tilted against the grid, by 34° and 24°, and their trailing edges are thinner.</p>
           <p class="text">These numbers come from tests on pieces cut out of the aircraft. The 0.8 mm trailing edge sets the limit: at 8° of incidence, 12 layers are lost on 0.3% of the wing piece, 13 on 1.5%, 14 on 7%. The tests also showed why layers used to disappear around the edges: one strict cell-quality check rejected a handful of faces, and the mesher then removed the layers for about 10 mm around them. The check stays strict on the base mesh and is relaxed only while the layers are added; on the leading-edge piece the area lost went from 5.9% to zero.</p>
           </details>
-          <p class="text"><strong>Results.</strong> On the full aircraft every component keeps the layers it was given: 12 on wing, fuselage and motor mounts, 9 on tail and winglets. Fewer layers remain on 12 cm² out of 1.23 m² of wall, shown in red in the last view. The mesh has 33.1 million cells, against an estimate of 34 million made by the tool before meshing. The next step is the first flow solution on this mesh, to measure its y+. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
-          <div class="mesh-side">
-            <a class="yplus-thumb" href="img/iris-yplus-v2.png"><img src="img/iris-yplus-v2.png?v=2" alt="Wall y+ on Iris with its motor mounts, colour scale 0 to 5: almost all the surface at the low end, scattered peaks along the leading edge, on the nose and at the junctions" loading="lazy"></a>
-            <figcaption>Wall y+ on Iris with its motor mounts, from a RANS run on a mesh set entirely by the previous version of the tool. Scale from 0 to 5: almost all the surface sits at the low end, with isolated peaks along the leading edge, on the nose and at the junctions.</figcaption>
-          </div>
+          <p class="text"><strong>Results.</strong> On the full aircraft every component keeps the layers it was given: 12 on wing, fuselage and motor mounts, 9 on tail and winglets. Fewer layers remain on 12 cm² out of 1.23 m² of wall, shown in red in the fourth view. The mesh has 33.1 million cells, against an estimate of 34 million made by the tool before meshing. In a flow run at 3° and 16.5 m/s the mean y+ is 0.71 and 92.7% of the wall stays below 1. The other 7.3% is mostly on the front of wing and tail, where friction peaks; only 0.05% of the wall reaches 2, and the highest value, 12.1, is on a spot of a few millimetres at the tip of the winglet. The first layer was sized for 20.6 m/s, the top speed of the polar, which helps keep the mean below 1 here. The tool also reads the CAD export before anything is meshed, and flags open surfaces and leading edges tessellated too coarsely, which still have to be fixed by hand.</p>
         </div>
       </article>
 
@@ -1208,11 +1202,13 @@
       [[RED, 'Section being measured'], [GREY, 'Sections measured']],
       [[BODY, 'Wall cells of 1.56 mm'], [GREY, '0.78 mm'], [RED, '0.39 mm'], [PALE, '0.20 mm']],
       [[RED, 'Prism layers'], [GREY, 'Volume cells']],
-      [[BODY, '12 layers'], [GREY, '9 layers'], [RED, 'Fewer than asked']]];
+      [[BODY, '12 layers'], [GREY, '9 layers'], [RED, 'Fewer than asked']],
+      [[BODY, 'y+ of 0.3 or less'], [GREY, 'just below 1'], [RED, '1 or more'], [PALE, '2 or more']]];
     var CAPS = [cap.textContent,
       'Colours show the size of the wall cells in the final mesh, not the components, in the order in which the tool decides it: wide cells on the flat walls, then leading edges, trailing edges, junctions and tight curves.' + HOW,
       'A section of the real mesh, cell by cell. The layers grow from the wall and push the volume cells outwards: the first is set to 28 µm, the stack to 1.41 mm, and it goes around the 0.8 mm trailing edge. Zoom in to see the first layer.' + HOW,
-      'Every wall face of the final mesh, checked for the number of layers. The full stack is there on 99.9% of the wall; the few faces with fewer layers are in red.' + HOW];
+      'Every wall face of the final mesh, checked for the number of layers. The full stack is there on 99.9% of the wall; the few faces with fewer layers are in red.' + HOW,
+      'y+ of the first cell on every wall face, from a RANS run at 3° and 16.5 m/s. Grey is below 1, lighter as it rises; red is 1 or more. Halfway through, only the wall above a rising limit stays lit, until the limit reaches 1.' + HOW];
     function send() { frame.contentWindow.postMessage({ step: step }, '*'); }
     function show(k) {
       step = k;
